@@ -43,13 +43,7 @@ Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
             "python": """import sys
 
 def two_sum(nums, target):
-    # Time Complexity: O(N), Space Complexity: O(N)
-    lookup = {}
-    for i, num in enumerate(nums):
-        complement = target - num
-        if complement in lookup:
-            return [lookup[complement], i]
-        lookup[num] = i
+    # TODO: Return the two zero-based indices adding up to target in O(N) time.
     return []
 
 if __name__ == '__main__':
@@ -58,19 +52,15 @@ if __name__ == '__main__':
         target = int(raw[0])
         nums = [int(x) for x in raw[1:]]
         ans = two_sum(nums, target)
-        print(f"{ans[0]} {ans[1]}")
+        if len(ans) == 2:
+            print(f"{ans[0]} {ans[1]}")
+        else:
+            print("")
 """,
             "javascript": """const fs = require('fs');
 
 function twoSum(nums, target) {
-  const map = new Map();
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
-    if (map.has(complement)) {
-      return [map.get(complement), i];
-    }
-    map.set(nums[i], i);
-  }
+  // TODO: Return the two zero-based indices adding up to target in O(N) time.
   return [];
 }
 
@@ -79,20 +69,13 @@ if (input.length >= 2) {
   const target = parseInt(input[0], 10);
   const nums = input.slice(1).map(Number);
   const res = twoSum(nums, target);
-  console.log(`${res[0]} ${res[1]}`);
+  if (res.length === 2) console.log(`${res[0]} ${res[1]}`);
 }
 """,
             "typescript": """import * as fs from 'node:fs';
 
 function twoSum(nums: number[], target: number): [number, number] | [] {
-  const map = new Map<number, number>();
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
-    if (map.has(complement)) {
-      return [map.get(complement)!, i];
-    }
-    map.set(nums[i], i);
-  }
+  // TODO: Return the two zero-based indices adding up to target in O(N) time.
   return [];
 }
 
@@ -106,8 +89,12 @@ if (input.length >= 2) {
 """,
             "cpp": """#include <iostream>
 #include <vector>
-#include <unordered_map>
 using namespace std;
+
+pair<int, int> twoSum(const vector<int>& nums, int target) {
+    // TODO: Return the two zero-based indices adding up to target in O(N) time.
+    return {-1, -1};
+}
 
 int main() {
     int target;
@@ -115,16 +102,8 @@ int main() {
     vector<int> nums;
     int val;
     while (cin >> val) nums.push_back(val);
-
-    unordered_map<int, int> seen;
-    for (int i = 0; i < (int)nums.size(); ++i) {
-        int comp = target - nums[i];
-        if (seen.count(comp)) {
-            cout << seen[comp] << " " << i << "\\n";
-            return 0;
-        }
-        seen[nums[i]] = i;
-    }
+    auto ans = twoSum(nums, target);
+    if (ans.first != -1) cout << ans.first << " " << ans.second << "\\n";
     return 0;
 }
 """,
@@ -176,25 +155,19 @@ Both `get` and `put` must run in **O(1)** average time complexity.""",
         ],
         "starter_code": {
             "python": """import sys
-from collections import OrderedDict
 
 class LRUCache:
     def __init__(self, capacity: int):
+        # TODO: Initialize O(1) cache structures with max capacity.
         self.capacity = capacity
-        self.cache = OrderedDict()
 
     def get(self, key: int) -> int:
-        if key not in self.cache:
-            return -1
-        self.cache.move_to_end(key)
-        return self.cache[key]
+        # TODO: Return cached value and mark as most recently used, or -1.
+        return -1
 
     def put(self, key: int, value: int) -> None:
-        if key in self.cache:
-            self.cache.move_to_end(key)
-        self.cache[key] = value
-        if len(self.cache) > self.capacity:
-            self.cache.popitem(last=False)
+        # TODO: Insert or update key/value and evict LRU entry when over capacity.
+        pass
 
 if __name__ == '__main__':
     lines = sys.stdin.read().splitlines()
@@ -217,25 +190,17 @@ if __name__ == '__main__':
 
 class LRUCache {
   constructor(capacity) {
+    // TODO: Initialize O(1) cache structures with max capacity.
     this.capacity = capacity;
-    this.cache = new Map();
   }
 
   get(key) {
-    if (!this.cache.has(key)) return -1;
-    const val = this.cache.get(key);
-    this.cache.delete(key);
-    this.cache.set(key, val);
-    return val;
+    // TODO: Return cached value and mark as most recently used, or -1.
+    return -1;
   }
 
   put(key, value) {
-    if (this.cache.has(key)) this.cache.delete(key);
-    this.cache.set(key, value);
-    if (this.cache.size > this.capacity) {
-      const firstKey = this.cache.keys().next().value;
-      this.cache.delete(firstKey);
-    }
+    // TODO: Insert or update key/value and evict LRU entry when over capacity.
   }
 }
 
@@ -256,28 +221,21 @@ if (input.length > 0 && input[0]) {
 
 class LRUCache {
   private capacity: number;
-  private cache: Map<number, number>;
 
   constructor(capacity: number) {
+    // TODO: Initialize O(1) cache structures with max capacity.
     this.capacity = capacity;
-    this.cache = new Map<number, number>();
   }
 
   get(key: number): number {
-    if (!this.cache.has(key)) return -1;
-    const val = this.cache.get(key)!;
-    this.cache.delete(key);
-    this.cache.set(key, val);
-    return val;
+    // TODO: Return cached value and mark as most recently used, or -1.
+    return -1;
   }
 
   put(key: number, value: number): void {
-    if (this.cache.has(key)) this.cache.delete(key);
-    this.cache.set(key, value);
-    if (this.cache.size > this.capacity) {
-      const oldestKey = this.cache.keys().next().value;
-      if (oldestKey !== undefined) this.cache.delete(oldestKey);
-    }
+    // TODO: Insert or update key/value and evict LRU entry when over capacity.
+    void key;
+    void value;
   }
 }
 
@@ -295,36 +253,23 @@ if (input.length > 0 && input[0]) {
 }
 """,
             "cpp": """#include <iostream>
-#include <list>
-#include <unordered_map>
 #include <string>
 using namespace std;
 
 class LRUCache {
     int cap;
-    list<pair<int, int>> order;
-    unordered_map<int, list<pair<int, int>>::iterator> lookup;
 public:
-    LRUCache(int capacity) : cap(capacity) {}
+    LRUCache(int capacity) : cap(capacity) {
+        // TODO: Initialize O(1) cache structures.
+    }
 
     int get(int key) {
-        if (!lookup.count(key)) return -1;
-        order.splice(order.begin(), order, lookup[key]);
-        return lookup[key]->second;
+        // TODO: Return cached value and mark as most recently used, or -1.
+        return -1;
     }
 
     void put(int key, int value) {
-        if (lookup.count(key)) {
-            lookup[key]->second = value;
-            order.splice(order.begin(), order, lookup[key]);
-            return;
-        }
-        order.emplace_front(key, value);
-        lookup[key] = order.begin();
-        if ((int)lookup.size() > cap) {
-            lookup.erase(order.back().first);
-            order.pop_back();
-        }
+        // TODO: Insert or update key/value and evict LRU entry when over capacity.
     }
 };
 
@@ -394,25 +339,8 @@ Explanation: The elevation map traps 6 units of rain water.
             "python": """import sys
 
 def trap(height):
-    if not height:
-        return 0
-    left, right = 0, len(height) - 1
-    left_max, right_max = 0, 0
-    water = 0
-    while left < right:
-        if height[left] < height[right]:
-            if height[left] >= left_max:
-                left_max = height[left]
-            else:
-                water += left_max - height[left]
-            left += 1
-        else:
-            if height[right] >= right_max:
-                right_max = height[right]
-            else:
-                water += right_max - height[right]
-            right -= 1
-    return water
+    # TODO: Compute total units of rainwater trapped using O(1) auxiliary space.
+    return 0
 
 if __name__ == '__main__':
     nums = [int(x) for x in sys.stdin.read().split()]
@@ -421,18 +349,8 @@ if __name__ == '__main__':
             "javascript": """const fs = require('fs');
 
 function trap(height) {
-  let left = 0, right = height.length - 1;
-  let leftMax = 0, rightMax = 0, water = 0;
-  while (left < right) {
-    if (height[left] < height[right]) {
-      leftMax = Math.max(leftMax, height[left]);
-      water += leftMax - height[left++];
-    } else {
-      rightMax = Math.max(rightMax, height[right]);
-      water += rightMax - height[right--];
-    }
-  }
-  return water;
+  // TODO: Compute total units of rainwater trapped using O(1) auxiliary space.
+  return 0;
 }
 
 const raw = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/).filter(Boolean).map(Number);
@@ -441,21 +359,8 @@ console.log(trap(raw));
             "typescript": """import * as fs from 'node:fs';
 
 function trap(height: number[]): number {
-  let left = 0;
-  let right = height.length - 1;
-  let leftMax = 0;
-  let rightMax = 0;
-  let water = 0;
-  while (left < right) {
-    if (height[left] < height[right]) {
-      leftMax = Math.max(leftMax, height[left]);
-      water += leftMax - height[left++];
-    } else {
-      rightMax = Math.max(rightMax, height[right]);
-      water += rightMax - height[right--];
-    }
-  }
-  return water;
+  // TODO: Compute total units of rainwater trapped using O(1) auxiliary space.
+  return 0;
 }
 
 const raw: number[] = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/).filter(Boolean).map(Number);
@@ -463,26 +368,18 @@ console.log(trap(raw));
 """,
             "cpp": """#include <iostream>
 #include <vector>
-#include <algorithm>
 using namespace std;
+
+long long trap(const vector<int>& h) {
+    // TODO: Compute total units of rainwater trapped using O(1) auxiliary space.
+    return 0;
+}
 
 int main() {
     vector<int> h;
     int x;
     while (cin >> x) h.push_back(x);
-    int left = 0, right = (int)h.size() - 1;
-    int leftMax = 0, rightMax = 0;
-    long long water = 0;
-    while (left < right) {
-        if (h[left] < h[right]) {
-            leftMax = max(leftMax, h[left]);
-            water += leftMax - h[left++];
-        } else {
-            rightMax = max(rightMax, h[right]);
-            water += rightMax - h[right--];
-        }
-    }
-    cout << water << "\\n";
+    cout << trap(h) << "\\n";
     return 0;
 }
 """,
@@ -526,26 +423,8 @@ An island is surrounded by water and is formed by connecting adjacent lands hori
             "python": """import sys
 
 def num_islands(grid):
-    if not grid or not grid[0]:
-        return 0
-    m, n = len(grid), len(grid[0])
-    count = 0
-
-    def dfs(r, c):
-        stack = [(r, c)]
-        while stack:
-            cr, cc = stack.pop()
-            if cr < 0 or cr >= m or cc < 0 or cc >= n or grid[cr][cc] != '1':
-                continue
-            grid[cr][cc] = '0'
-            stack.extend([(cr + 1, cc), (cr - 1, cc), (cr, cc + 1), (cr, cc - 1)])
-
-    for r in range(m):
-        for c in range(n):
-            if grid[r][c] == '1':
-                count += 1
-                dfs(r, c)
-    return count
+    # TODO: Count connected components of '1's using DFS or BFS.
+    return 0
 
 if __name__ == '__main__':
     tokens = sys.stdin.read().split()
@@ -560,24 +439,8 @@ if __name__ == '__main__':
             "javascript": """const fs = require('fs');
 
 function numIslands(grid) {
-  if (!grid.length) return 0;
-  const m = grid.length, n = grid[0].length;
-  let count = 0;
-  const sink = (r, c) => {
-    const stack = [[r, c]];
-    while (stack.length) {
-      const [cr, cc] = stack.pop();
-      if (cr < 0 || cr >= m || cc < 0 || cc >= n || grid[cr][cc] !== '1') continue;
-      grid[cr][cc] = '0';
-      stack.push([cr + 1, cc], [cr - 1, cc], [cr, cc + 1], [cr, cc - 1]);
-    }
-  };
-  for (let r = 0; r < m; r++) {
-    for (let c = 0; c < n; c++) {
-      if (grid[r][c] === '1') { count++; sink(r, c); }
-    }
-  }
-  return count;
+  // TODO: Count connected components of '1's using DFS or BFS.
+  return 0;
 }
 
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
@@ -591,25 +454,8 @@ if (tokens.length >= 2) {
             "typescript": """import * as fs from 'node:fs';
 
 function numIslands(grid: string[][]): number {
-  if (!grid.length) return 0;
-  const m = grid.length;
-  const n = grid[0].length;
-  let count = 0;
-  const sink = (r: number, c: number) => {
-    const stack: [number, number][] = [[r, c]];
-    while (stack.length) {
-      const [cr, cc] = stack.pop()!;
-      if (cr < 0 || cr >= m || cc < 0 || cc >= n || grid[cr][cc] !== '1') continue;
-      grid[cr][cc] = '0';
-      stack.push([cr + 1, cc], [cr - 1, cc], [cr, cc + 1], [cr, cc - 1]);
-    }
-  };
-  for (let r = 0; r < m; r++) {
-    for (let c = 0; c < n; c++) {
-      if (grid[r][c] === '1') { count++; sink(r, c); }
-    }
-  }
-  return count;
+  // TODO: Count connected components of '1's using DFS or BFS.
+  return 0;
 }
 
 const tokens: string[] = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
@@ -622,8 +468,12 @@ if (tokens.length >= 2) {
 """,
             "cpp": """#include <iostream>
 #include <vector>
-#include <stack>
 using namespace std;
+
+int numIslands(vector<vector<int>>& g) {
+    // TODO: Count connected components of 1s using DFS or BFS.
+    return 0;
+}
 
 int main() {
     int m, n;
@@ -632,24 +482,7 @@ int main() {
     for (int i = 0; i < m; ++i)
         for (int j = 0; j < n; ++j)
             cin >> g[i][j];
-    int count = 0;
-    int dr[4] = {1, -1, 0, 0}, dc[4] = {0, 0, 1, -1};
-    for (int r = 0; r < m; ++r) {
-        for (int c = 0; c < n; ++c) {
-            if (g[r][c] == 1) {
-                count++;
-                stack<pair<int,int>> st;
-                st.push({r, c});
-                while (!st.empty()) {
-                    auto [cr, cc] = st.top(); st.pop();
-                    if (cr < 0 || cr >= m || cc < 0 || cc >= n || g[cr][cc] != 1) continue;
-                    g[cr][cc] = 0;
-                    for (int k = 0; k < 4; ++k) st.push({cr + dr[k], cc + dc[k]});
-                }
-            }
-        }
-    }
-    cout << count << "\\n";
+    cout << numIslands(g) << "\\n";
     return 0;
 }
 """,
@@ -698,16 +531,8 @@ After `epochs` updates, output the final weight `w` and bias `b` rounded to 2 de
             "python": """import sys
 
 def train_linear_regression(X, Y, alpha, epochs):
-    n = len(X)
     w, b = 0.0, 0.0
-    for _ in range(epochs):
-        dw, db = 0.0, 0.0
-        for i in range(n):
-            err = (w * X[i] + b) - Y[i]
-            dw += err * X[i]
-            db += err
-        w -= alpha * (dw / n)
-        b -= alpha * (db / n)
+    # TODO: Run batch gradient descent for `epochs` steps and return (round(w, 2), round(b, 2)).
     return round(w, 2), round(b, 2)
 
 if __name__ == '__main__':
@@ -723,9 +548,14 @@ if __name__ == '__main__':
 """,
             "javascript": """const fs = require('fs');
 
-function solve() {
-  const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
-  if (tokens.length < 3) return;
+function trainLinearRegression(X, Y, alpha, epochs) {
+  let w = 0.0, b = 0.0;
+  // TODO: Run batch gradient descent for `epochs` steps and return [w, b].
+  return [w, b];
+}
+
+const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
+if (tokens.length >= 3) {
   const n = parseInt(tokens[0], 10);
   const alpha = parseFloat(tokens[1]);
   const epochs = parseInt(tokens[2], 10);
@@ -735,38 +565,20 @@ function solve() {
     X.push(parseFloat(tokens[idx++]));
     Y.push(parseFloat(tokens[idx++]));
   }
-  let w = 0.0, b = 0.0;
-  for (let ep = 0; ep < epochs; ep++) {
-    let dw = 0.0, db = 0.0;
-    for (let i = 0; i < n; i++) {
-      const err = (w * X[i] + b) - Y[i];
-      dw += err * X[i];
-      db += err;
-    }
-    w -= alpha * (dw / n);
-    b -= alpha * (db / n);
-  }
+  const [w, b] = trainLinearRegression(X, Y, alpha, epochs);
   console.log(`${w.toFixed(2)} ${b.toFixed(2)}`);
 }
-solve();
 """,
             "typescript": """import * as fs from 'node:fs';
 
 function trainLinearRegression(X: number[], Y: number[], alpha: number, epochs: number): [number, number] {
-  const n = X.length;
   let w = 0.0;
   let b = 0.0;
-  for (let ep = 0; ep < epochs; ep++) {
-    let dw = 0.0;
-    let db = 0.0;
-    for (let i = 0; i < n; i++) {
-      const err = (w * X[i] + b) - Y[i];
-      dw += err * X[i];
-      db += err;
-    }
-    w -= alpha * (dw / n);
-    b -= alpha * (db / n);
-  }
+  // TODO: Run batch gradient descent for `epochs` steps and return [w, b].
+  void X;
+  void Y;
+  void alpha;
+  void epochs;
   return [w, b];
 }
 
@@ -798,16 +610,7 @@ int main() {
     vector<double> X(n), Y(n);
     for (int i = 0; i < n; ++i) cin >> X[i] >> Y[i];
     double w = 0.0, b = 0.0;
-    for (int ep = 0; ep < epochs; ++ep) {
-        double dw = 0.0, db = 0.0;
-        for (int i = 0; i < n; ++i) {
-            double err = (w * X[i] + b) - Y[i];
-            dw += err * X[i];
-            db += err;
-        }
-        w -= alpha * (dw / n);
-        b -= alpha * (db / n);
-    }
+    // TODO: Run batch gradient descent for `epochs` steps updating w and b.
     cout << fixed << setprecision(2) << w << " " << b << "\\n";
     return 0;
 }
@@ -858,12 +661,8 @@ Output the predicted probability distribution array and the computed loss rounde
 import math
 
 def stable_softmax_and_loss(logits, target_idx):
-    max_z = max(logits)
-    exp_shifted = [math.exp(z - max_z) for z in logits]
-    sum_exp = sum(exp_shifted)
-    probs = [e / sum_exp for e in exp_shifted]
-    loss = -math.log(max(1e-15, probs[target_idx]))
-    return probs, loss
+    # TODO: Compute numerically stable softmax probabilities and -log(p[target_idx]).
+    return [0.0] * len(logits), 0.0
 
 if __name__ == '__main__':
     raw = sys.stdin.read().split()
@@ -877,40 +676,41 @@ if __name__ == '__main__':
 """,
             "javascript": """const fs = require('fs');
 
+function stableSoftmaxAndLoss(logits, targetIdx) {
+  // TODO: Return { probs, loss } using numerically stable softmax.
+  return { probs: new Array(logits.length).fill(0), loss: 0 };
+}
+
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
 if (tokens.length >= 2) {
   const k = parseInt(tokens[0], 10);
   const target = parseInt(tokens[1], 10);
   const logits = tokens.slice(2, 2 + k).map(Number);
-  const maxZ = Math.max(...logits);
-  const exps = logits.map((z) => Math.exp(z - maxZ));
-  const sumExp = exps.reduce((a, b) => a + b, 0);
-  const probs = exps.map((e) => e / sumExp);
-  const loss = -Math.log(Math.max(1e-15, probs[target]));
+  const { probs, loss } = stableSoftmaxAndLoss(logits, target);
   console.log(probs.map((p) => p.toFixed(4)).join(' '));
   console.log(loss.toFixed(4));
 }
 """,
             "typescript": """import * as fs from 'node:fs';
 
+function stableSoftmaxAndLoss(logits: number[], targetIdx: number): { probs: number[]; loss: number } {
+  // TODO: Return { probs, loss } using numerically stable softmax.
+  void targetIdx;
+  return { probs: new Array(logits.length).fill(0), loss: 0 };
+}
+
 const tokens: string[] = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
 if (tokens.length >= 2) {
   const k = parseInt(tokens[0], 10);
   const target = parseInt(tokens[1], 10);
   const logits: number[] = tokens.slice(2, 2 + k).map(Number);
-  const maxZ = Math.max(...logits);
-  const exps = logits.map((z) => Math.exp(z - maxZ));
-  const sumExp = exps.reduce((a, b) => a + b, 0);
-  const probs = exps.map((e) => e / sumExp);
-  const loss = -Math.log(Math.max(1e-15, probs[target]));
+  const { probs, loss } = stableSoftmaxAndLoss(logits, target);
   console.log(probs.map((p) => p.toFixed(4)).join(' '));
   console.log(loss.toFixed(4));
 }
 """,
             "cpp": """#include <iostream>
 #include <vector>
-#include <cmath>
-#include <algorithm>
 #include <iomanip>
 using namespace std;
 
@@ -919,18 +719,12 @@ int main() {
     if (!(cin >> k >> target)) return 0;
     vector<double> z(k);
     for (int i = 0; i < k; ++i) cin >> z[i];
-    double maxZ = *max_element(z.begin(), z.end());
-    vector<double> exps(k);
-    double sumExp = 0.0;
-    for (int i = 0; i < k; ++i) {
-        exps[i] = exp(z[i] - maxZ);
-        sumExp += exps[i];
-    }
+    vector<double> probs(k, 0.0);
+    double loss = 0.0;
+    // TODO: Compute numerically stable softmax probabilities and cross-entropy loss.
     cout << fixed << setprecision(4);
-    for (int i = 0; i < k; ++i) {
-        cout << (i ? " " : "") << (exps[i] / sumExp);
-    }
-    cout << "\\n" << -log(max(1e-15, exps[target] / sumExp)) << "\\n";
+    for (int i = 0; i < k; ++i) cout << (i ? " " : "") << probs[i];
+    cout << "\\n" << loss << "\\n";
     return 0;
 }
 """,
@@ -982,26 +776,8 @@ Where:
 import math
 
 def attention(Q, K, V, S, d_k):
-    scale = math.sqrt(d_k)
-    weights = []
-    for i in range(S):
-        row = []
-        for j in range(S):
-            dot = sum(Q[i][c] * K[j][c] for c in range(d_k))
-            row.append(dot / scale)
-        max_val = max(row)
-        exps = [math.exp(x - max_val) for x in row]
-        sum_e = sum(exps)
-        weights.append([e / sum_e for e in exps])
-
-    out = []
-    for i in range(S):
-        out_row = []
-        for c in range(d_k):
-            val = sum(weights[i][j] * V[j][c] for j in range(S))
-            out_row.append(round(val, 2))
-        out.append(out_row)
-    return out
+    # TODO: Return Softmax((Q @ K^T) / sqrt(d_k)) @ V as an S x d_k matrix.
+    return [[0.0] * d_k for _ in range(S)]
 
 if __name__ == '__main__':
     raw = sys.stdin.read().split()
@@ -1021,6 +797,11 @@ if __name__ == '__main__':
 """,
             "javascript": """const fs = require('fs');
 
+function attention(Q, K, V, S, dk) {
+  // TODO: Return Softmax((Q @ K^T) / sqrt(dk)) @ V as an S x dk matrix.
+  return Array.from({ length: S }, () => new Array(dk).fill(0));
+}
+
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
 if (tokens.length >= 2) {
   const S = parseInt(tokens[0], 10);
@@ -1036,29 +817,20 @@ if (tokens.length >= 2) {
     return m;
   };
   const Q = readMat(), K = readMat(), V = readMat();
-  const scale = Math.sqrt(dk);
-  for (let i = 0; i < S; i++) {
-    const scores = [];
-    for (let j = 0; j < S; j++) {
-      let dot = 0;
-      for (let c = 0; c < dk; c++) dot += Q[i][c] * K[j][c];
-      scores.push(dot / scale);
-    }
-    const maxS = Math.max(...scores);
-    const exps = scores.map((x) => Math.exp(x - maxS));
-    const sumE = exps.reduce((a, b) => a + b, 0);
-    const w = exps.map((e) => e / sumE);
-    const outRow = [];
-    for (let c = 0; c < dk; c++) {
-      let val = 0;
-      for (let j = 0; j < S; j++) val += w[j] * V[j][c];
-      outRow.push(val.toFixed(2));
-    }
-    console.log(outRow.join(' '));
+  for (const row of attention(Q, K, V, S, dk)) {
+    console.log(row.map((v) => v.toFixed(2)).join(' '));
   }
 }
 """,
             "typescript": """import * as fs from 'node:fs';
+
+function attention(Q: number[][], K: number[][], V: number[][], S: number, dk: number): number[][] {
+  // TODO: Return Softmax((Q @ K^T) / sqrt(dk)) @ V as an S x dk matrix.
+  void Q;
+  void K;
+  void V;
+  return Array.from({ length: S }, () => new Array(dk).fill(0));
+}
 
 const tokens: string[] = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
 if (tokens.length >= 2) {
@@ -1075,32 +847,13 @@ if (tokens.length >= 2) {
     return m;
   };
   const Q = readMat(), K = readMat(), V = readMat();
-  const scale = Math.sqrt(dk);
-  for (let i = 0; i < S; i++) {
-    const scores: number[] = [];
-    for (let j = 0; j < S; j++) {
-      let dot = 0;
-      for (let c = 0; c < dk; c++) dot += Q[i][c] * K[j][c];
-      scores.push(dot / scale);
-    }
-    const maxS = Math.max(...scores);
-    const exps = scores.map((x) => Math.exp(x - maxS));
-    const sumE = exps.reduce((a, b) => a + b, 0);
-    const w = exps.map((e) => e / sumE);
-    const outRow: string[] = [];
-    for (let c = 0; c < dk; c++) {
-      let val = 0;
-      for (let j = 0; j < S; j++) val += w[j] * V[j][c];
-      outRow.push(val.toFixed(2));
-    }
-    console.log(outRow.join(' '));
+  for (const row of attention(Q, K, V, S, dk)) {
+    console.log(row.map((v) => v.toFixed(2)).join(' '));
   }
 }
 """,
             "cpp": """#include <iostream>
 #include <vector>
-#include <cmath>
-#include <algorithm>
 #include <iomanip>
 using namespace std;
 
@@ -1115,27 +868,11 @@ int main() {
         return m;
     };
     auto Q = readMat(), K = readMat(), V = readMat();
-    double scale = sqrt((double)dk);
+    vector<vector<double>> out(S, vector<double>(dk, 0.0));
+    // TODO: Compute Softmax((Q * K^T) / sqrt(dk)) * V into out.
     cout << fixed << setprecision(2);
     for (int i = 0; i < S; ++i) {
-        vector<double> scores(S);
-        double maxS = -1e18;
-        for (int j = 0; j < S; ++j) {
-            double dot = 0;
-            for (int c = 0; c < dk; ++c) dot += Q[i][c] * K[j][c];
-            scores[j] = dot / scale;
-            maxS = max(maxS, scores[j]);
-        }
-        double sumE = 0;
-        for (int j = 0; j < S; ++j) {
-            scores[j] = exp(scores[j] - maxS);
-            sumE += scores[j];
-        }
-        for (int c = 0; c < dk; ++c) {
-            double val = 0;
-            for (int j = 0; j < S; ++j) val += (scores[j] / sumE) * V[j][c];
-            cout << (c ? " " : "") << val;
-        }
+        for (int c = 0; c < dk; ++c) cout << (c ? " " : "") << out[i][c];
         cout << "\\n";
     }
     return 0;
@@ -1187,24 +924,8 @@ Output the final `K` centroids rounded to 2 decimal places.""",
             "python": """import sys
 
 def kmeans(points, centroids, iters):
-    k = len(centroids)
-    c = [list(pt) for pt in centroids]
-    for _ in range(iters):
-        clusters = [[] for _ in range(k)]
-        for px, py in points:
-            best_idx = 0
-            best_dist = float('inf')
-            for idx, (cx, cy) in enumerate(c):
-                d = (px - cx) ** 2 + (py - cy) ** 2
-                if d < best_dist:
-                    best_dist = d
-                    best_idx = idx
-            clusters[best_idx].append((px, py))
-        for idx in range(k):
-            if clusters[idx]:
-                c[idx][0] = sum(p[0] for p in clusters[idx]) / len(clusters[idx])
-                c[idx][1] = sum(p[1] for p in clusters[idx]) / len(clusters[idx])
-    return c
+    # TODO: Run `iters` K-Means assignment + update iterations and return final centroids.
+    return [list(pt) for pt in centroids]
 
 if __name__ == '__main__':
     tokens = sys.stdin.read().split()
@@ -1224,6 +945,11 @@ if __name__ == '__main__':
 """,
             "javascript": """const fs = require('fs');
 
+function kmeans(points, centroids, iters) {
+  // TODO: Run `iters` K-Means assignment + update iterations and return final centroids.
+  return centroids.map((pt) => [...pt]);
+}
+
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
 if (tokens.length >= 3) {
   const n = parseInt(tokens[0], 10);
@@ -1234,28 +960,17 @@ if (tokens.length >= 3) {
   for (let i = 0; i < n; i++) pts.push([parseFloat(tokens[idx++]), parseFloat(tokens[idx++])]);
   const c = [];
   for (let i = 0; i < k; i++) c.push([parseFloat(tokens[idx++]), parseFloat(tokens[idx++])]);
-
-  for (let it = 0; it < iters; it++) {
-    const groups = Array.from({ length: k }, () => []);
-    for (const [px, py] of pts) {
-      let best = 0, bestD = Infinity;
-      for (let j = 0; j < k; j++) {
-        const d = (px - c[j][0]) ** 2 + (py - c[j][1]) ** 2;
-        if (d < bestD) { bestD = d; best = j; }
-      }
-      groups[best].push([px, py]);
-    }
-    for (let j = 0; j < k; j++) {
-      if (groups[j].length > 0) {
-        c[j][0] = groups[j].reduce((s, p) => s + p[0], 0) / groups[j].length;
-        c[j][1] = groups[j].reduce((s, p) => s + p[1], 0) / groups[j].length;
-      }
-    }
-  }
-  for (const [cx, cy] of c) console.log(`${cx.toFixed(2)} ${cy.toFixed(2)}`);
+  for (const [cx, cy] of kmeans(pts, c, iters)) console.log(`${cx.toFixed(2)} ${cy.toFixed(2)}`);
 }
 """,
             "typescript": """import * as fs from 'node:fs';
+
+function kmeans(points: [number, number][], centroids: [number, number][], iters: number): [number, number][] {
+  // TODO: Run `iters` K-Means assignment + update iterations and return final centroids.
+  void points;
+  void iters;
+  return centroids.map((pt) => [pt[0], pt[1]]);
+}
 
 const tokens: string[] = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
 if (tokens.length >= 3) {
@@ -1267,32 +982,12 @@ if (tokens.length >= 3) {
   for (let i = 0; i < n; i++) pts.push([parseFloat(tokens[idx++]), parseFloat(tokens[idx++])]);
   const c: [number, number][] = [];
   for (let i = 0; i < k; i++) c.push([parseFloat(tokens[idx++]), parseFloat(tokens[idx++])]);
-
-  for (let it = 0; it < iters; it++) {
-    const groups: [number, number][][] = Array.from({ length: k }, () => []);
-    for (const [px, py] of pts) {
-      let best = 0;
-      let bestD = Infinity;
-      for (let j = 0; j < k; j++) {
-        const d = (px - c[j][0]) ** 2 + (py - c[j][1]) ** 2;
-        if (d < bestD) { bestD = d; best = j; }
-      }
-      groups[best].push([px, py]);
-    }
-    for (let j = 0; j < k; j++) {
-      if (groups[j].length > 0) {
-        c[j][0] = groups[j].reduce((s, p) => s + p[0], 0) / groups[j].length;
-        c[j][1] = groups[j].reduce((s, p) => s + p[1], 0) / groups[j].length;
-      }
-    }
-  }
-  for (const [cx, cy] of c) console.log(`${cx.toFixed(2)} ${cy.toFixed(2)}`);
+  for (const [cx, cy] of kmeans(pts, c, iters)) console.log(`${cx.toFixed(2)} ${cy.toFixed(2)}`);
 }
 """,
             "cpp": """#include <iostream>
 #include <vector>
 #include <iomanip>
-#include <limits>
 using namespace std;
 
 int main() {
@@ -1301,25 +996,7 @@ int main() {
     vector<pair<double,double>> pts(n), c(k);
     for (int i = 0; i < n; ++i) cin >> pts[i].first >> pts[i].second;
     for (int i = 0; i < k; ++i) cin >> c[i].first >> c[i].second;
-
-    for (int it = 0; it < iters; ++it) {
-        vector<double> sx(k, 0), sy(k, 0);
-        vector<int> cnt(k, 0);
-        for (auto &[px, py] : pts) {
-            int best = 0;
-            double bestD = numeric_limits<double>::infinity();
-            for (int j = 0; j < k; ++j) {
-                double d = (px - c[j].first) * (px - c[j].first) + (py - c[j].second) * (py - c[j].second);
-                if (d < bestD) { bestD = d; best = j; }
-            }
-            sx[best] += px;
-            sy[best] += py;
-            cnt[best]++;
-        }
-        for (int j = 0; j < k; ++j) {
-            if (cnt[j] > 0) { c[j].first = sx[j] / cnt[j]; c[j].second = sy[j] / cnt[j]; }
-        }
-    }
+    // TODO: Run `iters` K-Means assignment + centroid update iterations.
     cout << fixed << setprecision(2);
     for (auto &[cx, cy] : c) cout << cx << " " << cy << "\\n";
     return 0;
@@ -1372,24 +1049,21 @@ def _challenge_from_dict(c_data: Dict[str, Any]) -> Challenge:
 def seed_initial_challenges(db: Session):
     all_challenges = SEED_CHALLENGES + generate_all_bank_challenges()
     core_ids = {c["id"] for c in SEED_CHALLENGES}
-    existing_ids = {row[0] for row in db.query(Challenge.id).all()}
-    existing_core = {
-        c.id: c
-        for c in db.query(Challenge).filter(Challenge.id.in_(list(core_ids))).all()
-    }
+    existing_map = {c.id: c for c in db.query(Challenge).all()}
 
     to_insert: List[Challenge] = []
     for c_data in all_challenges:
         cid = c_data["id"]
-        if cid in existing_core:
-            existing = existing_core[cid]
-            existing.test_cases = c_data["test_cases"]
-            existing.examples = c_data["examples"]
+        if cid in existing_map:
+            existing = existing_map[cid]
+            if cid in core_ids:
+                existing.test_cases = c_data["test_cases"]
+                existing.examples = c_data["examples"]
+                existing.description = c_data["description"]
             existing.starter_code = c_data["starter_code"]
-            existing.description = c_data["description"]
-        elif cid not in existing_ids:
+        else:
             to_insert.append(_challenge_from_dict(c_data))
-            existing_ids.add(cid)
+            existing_map[cid] = None  # track inserted id
 
     if to_insert:
         db.add_all(to_insert)

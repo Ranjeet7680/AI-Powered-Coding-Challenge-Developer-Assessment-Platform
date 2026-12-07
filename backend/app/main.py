@@ -56,8 +56,12 @@ def ensure_initial_seed(db: Session) -> None:
             db.rollback()
 
     # Fast-path: avoid re-seeding 368 rows on every cold worker once DB is already populated
+    # and migrated to unsolved starter code stubs.
     if db.query(Challenge.id).count() >= 360:
-        return
+        sample = db.query(Challenge).filter(Challenge.id == "ctf-359").first()
+        py_starter = (sample.starter_code or {}).get("python", "") if sample else ""
+        if "TODO" in py_starter:
+            return
 
     try:
         challenges.seed_initial_challenges(db)

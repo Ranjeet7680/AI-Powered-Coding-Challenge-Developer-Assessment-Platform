@@ -366,10 +366,11 @@ def test_challenge_bank_scale_stats_and_execution(client: TestClient):
     assert len(page2) == 15
     assert {c["id"] for c in page1}.isdisjoint({c["id"] for c in page2})
 
-    for sample_id in ("ctf-001", "ctf-120", "ctf-240", "ctf-360"):
+    for sample_id in ("c1-two-sum", "ctf-001", "ctf-120", "ctf-240", "ctf-359", "ctf-360"):
         ch = client.get(f"/api/challenges/{sample_id}").json()
         for lang in ("python", "javascript", "typescript", "cpp"):
             assert lang in ch["starter_code"] and len(ch["starter_code"][lang]) > 20
+            assert "TODO" in ch["starter_code"][lang], (sample_id, lang)
         run = client.post(
             "/api/run-code",
             headers=headers,
@@ -380,7 +381,36 @@ def test_challenge_bank_scale_stats_and_execution(client: TestClient):
             },
         )
         assert run.status_code == 200
-        assert run.json()["status"] == "Accepted", (sample_id, run.json())
+        assert run.json()["status"] == "Wrong Answer", (sample_id, run.json())
+
+    # Verify solving a bank challenge cleanly returns Accepted
+    pair_solution = """import sys
+def count_pairs_le(nums, target):
+    nums.sort()
+    l, r = 0, len(nums) - 1
+    cnt = 0
+    while l < r:
+        if nums[l] + nums[r] <= target:
+            cnt += r - l
+            l += 1
+        else:
+            r -= 1
+    return cnt
+t = sys.stdin.read().split()
+n, target = int(t[0]), int(t[1])
+print(count_pairs_le([int(x) for x in t[2:2+n]], target))
+"""
+    solved_run = client.post(
+        "/api/run-code",
+        headers=headers,
+        json={
+            "language": "python",
+            "code": pair_solution,
+            "challenge_id": "ctf-359",
+        },
+    )
+    assert solved_run.status_code == 200
+    assert solved_run.json()["status"] == "Accepted", solved_run.json()
 
 
 def test_certificates_detailing_verify_and_pdf(client: TestClient):

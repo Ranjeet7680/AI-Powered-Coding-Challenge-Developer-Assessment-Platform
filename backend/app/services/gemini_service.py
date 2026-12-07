@@ -88,10 +88,10 @@ Return a valid JSON object matching EXACTLY this structure:
     }}
   ],
   "starter_code": {{
-    "python": "...",
-    "javascript": "...",
-    "typescript": "...",
-    "cpp": "..."
+    "python": "unsolved starter boilerplate reading stdin with a TODO function stub (DO NOT include the solution)",
+    "javascript": "unsolved starter boilerplate reading stdin with a TODO function stub (DO NOT include the solution)",
+    "typescript": "unsolved starter boilerplate reading stdin with a TODO function stub (DO NOT include the solution)",
+    "cpp": "unsolved starter boilerplate reading stdin with a TODO function stub (DO NOT include the solution)"
   }},
   "test_cases": [
     {{
@@ -177,10 +177,8 @@ def _dp_template(topic: str, difficulty: str, problem_type: str, count: int, tim
     py = """import sys
 
 def max_non_adjacent_sum(nums):
-    prev2, prev1 = 0, 0
-    for x in nums:
-        prev2, prev1 = prev1, max(prev1, prev2 + x)
-    return prev1
+    # TODO: Return max sum without selecting two adjacent elements in O(N) time, O(1) space.
+    return 0
 
 if __name__ == '__main__':
     tokens = sys.stdin.read().split()
@@ -194,13 +192,8 @@ if __name__ == '__main__':
     js = """const fs = require('fs');
 
 function maxNonAdjacentSum(nums) {
-  let prev2 = 0, prev1 = 0;
-  for (const x of nums) {
-    const next = Math.max(prev1, prev2 + x);
-    prev2 = prev1;
-    prev1 = next;
-  }
-  return prev1;
+  // TODO: Return max sum without selecting two adjacent elements in O(N) time, O(1) space.
+  return 0;
 }
 
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
@@ -215,14 +208,9 @@ if (!tokens[0]) {
     ts = """import * as fs from 'node:fs';
 
 function maxNonAdjacentSum(nums: number[]): number {
-  let prev2 = 0;
-  let prev1 = 0;
-  for (const x of nums) {
-    const next = Math.max(prev1, prev2 + x);
-    prev2 = prev1;
-    prev1 = next;
-  }
-  return prev1;
+  // TODO: Return max sum without selecting two adjacent elements in O(N) time, O(1) space.
+  void nums;
+  return 0;
 }
 
 const tokens: string[] = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
@@ -236,21 +224,19 @@ if (!tokens[0]) {
 """
     cpp = """#include <iostream>
 #include <vector>
-#include <algorithm>
 using namespace std;
+
+long long maxNonAdjacentSum(const vector<long long>& nums) {
+    // TODO: Return max sum without selecting two adjacent elements in O(N) time, O(1) space.
+    return 0;
+}
 
 int main() {
     int n;
     if (!(cin >> n)) { cout << 0 << "\\n"; return 0; }
-    long long prev2 = 0, prev1 = 0;
-    for (int i = 0; i < n; ++i) {
-        long long x;
-        cin >> x;
-        long long next = max(prev1, prev2 + x);
-        prev2 = prev1;
-        prev1 = next;
-    }
-    cout << prev1 << "\\n";
+    vector<long long> nums(n);
+    for (int i = 0; i < n; ++i) cin >> nums[i];
+    cout << maxNonAdjacentSum(nums) << "\\n";
     return 0;
 }
 """
@@ -299,16 +285,8 @@ def _sliding_window_template(topic: str, difficulty: str, problem_type: str, cou
     py = """import sys
 
 def longest_subarray_within_budget(nums, k):
-    left = 0
-    curr_sum = 0
-    best = 0
-    for right, val in enumerate(nums):
-        curr_sum += val
-        while curr_sum > k and left <= right:
-            curr_sum -= nums[left]
-            left += 1
-        best = max(best, right - left + 1)
-    return best
+    # TODO: Return max contiguous window length with sum <= k in O(N) time.
+    return 0
 
 if __name__ == '__main__':
     tokens = sys.stdin.read().split()
@@ -320,15 +298,8 @@ if __name__ == '__main__':
     js = """const fs = require('fs');
 
 function longestSubarrayWithinBudget(nums, k) {
-  let left = 0, curr = 0, best = 0;
-  for (let right = 0; right < nums.length; right++) {
-    curr += nums[right];
-    while (curr > k && left <= right) {
-      curr -= nums[left++];
-    }
-    best = Math.max(best, right - left + 1);
-  }
-  return best;
+  // TODO: Return max contiguous window length with sum <= k in O(N) time.
+  return 0;
 }
 
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
@@ -342,8 +313,12 @@ if (tokens.length >= 2) {
     ts = js.replace("function longestSubarrayWithinBudget(nums, k)", "function longestSubarrayWithinBudget(nums: number[], k: number): number")
     cpp = """#include <iostream>
 #include <vector>
-#include <algorithm>
 using namespace std;
+
+int longestSubarrayWithinBudget(const vector<long long>& nums, long long k) {
+    // TODO: Return max contiguous window length with sum <= k in O(N) time.
+    return 0;
+}
 
 int main() {
     int n;
@@ -351,14 +326,7 @@ int main() {
     if (!(cin >> n >> k)) return 0;
     vector<long long> nums(n);
     for (int i = 0; i < n; ++i) cin >> nums[i];
-    int left = 0, best = 0;
-    long long curr = 0;
-    for (int right = 0; right < n; ++right) {
-        curr += nums[right];
-        while (curr > k && left <= right) curr -= nums[left++];
-        best = max(best, right - left + 1);
-    }
-    cout << best << "\\n";
+    cout << longestSubarrayWithinBudget(nums, k) << "\\n";
     return 0;
 }
 """
@@ -399,27 +367,10 @@ def _graph_components_template(topic: str, difficulty: str, problem_type: str, c
     ], count)
 
     py = """import sys
-from collections import deque
 
 def count_clusters(n, edges):
-    adj = [[] for _ in range(n)]
-    for u, v in edges:
-        adj[u].append(v)
-        adj[v].append(u)
-    visited = [False] * n
-    clusters = 0
-    for start in range(n):
-        if not visited[start]:
-            clusters += 1
-            q = deque([start])
-            visited[start] = True
-            while q:
-                node = q.popleft()
-                for nxt in adj[node]:
-                    if not visited[nxt]:
-                        visited[nxt] = True
-                        q.append(nxt)
-    return clusters
+    # TODO: Count isolated connected components using BFS, DFS, or Union-Find.
+    return 0
 
 if __name__ == '__main__':
     tokens = sys.stdin.read().split()
@@ -431,30 +382,8 @@ if __name__ == '__main__':
     js = """const fs = require('fs');
 
 function countClusters(n, edges) {
-  const adj = Array.from({ length: n }, () => []);
-  for (const [u, v] of edges) {
-    adj[u].push(v);
-    adj[v].push(u);
-  }
-  const visited = new Array(n).fill(false);
-  let clusters = 0;
-  for (let i = 0; i < n; i++) {
-    if (!visited[i]) {
-      clusters++;
-      const queue = [i];
-      visited[i] = true;
-      for (let head = 0; head < queue.length; head++) {
-        const node = queue[head];
-        for (const nxt of adj[node]) {
-          if (!visited[nxt]) {
-            visited[nxt] = true;
-            queue.push(nxt);
-          }
-        }
-      }
-    }
-  }
-  return clusters;
+  // TODO: Count isolated connected components using BFS, DFS, or Union-Find.
+  return 0;
 }
 
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
@@ -471,36 +400,19 @@ if (tokens.length >= 2) {
     ts = js.replace("function countClusters(n, edges)", "function countClusters(n: number, edges: number[][]): number")
     cpp = """#include <iostream>
 #include <vector>
-#include <queue>
 using namespace std;
+
+int countClusters(int n, const vector<pair<int, int>>& edges) {
+    // TODO: Count isolated connected components using BFS, DFS, or Union-Find.
+    return 0;
+}
 
 int main() {
     int n, m;
     if (!(cin >> n >> m)) return 0;
-    vector<vector<int>> adj(n);
-    for (int i = 0; i < m; ++i) {
-        int u, v;
-        cin >> u >> v;
-        adj[u].push_back(v);
-        adj[v].push_back(u);
-    }
-    vector<bool> vis(n, false);
-    int clusters = 0;
-    for (int i = 0; i < n; ++i) {
-        if (!vis[i]) {
-            clusters++;
-            queue<int> q;
-            q.push(i);
-            vis[i] = true;
-            while (!q.empty()) {
-                int u = q.front(); q.pop();
-                for (int v : adj[u]) {
-                    if (!vis[v]) { vis[v] = true; q.push(v); }
-                }
-            }
-        }
-    }
-    cout << clusters << "\\n";
+    vector<pair<int, int>> edges(m);
+    for (int i = 0; i < m; ++i) cin >> edges[i].first >> edges[i].second;
+    cout << countClusters(n, edges) << "\\n";
     return 0;
 }
 """
@@ -543,12 +455,8 @@ def _ml_cosine_template(topic: str, difficulty: str, problem_type: str, count: i
 import math
 
 def cosine_similarity(a, b):
-    dot = sum(x * y for x, y in zip(a, b))
-    norm_a = math.sqrt(sum(x * x for x in a))
-    norm_b = math.sqrt(sum(y * y for y in b))
-    if norm_a == 0.0 or norm_b == 0.0:
-        return 0.0
-    return dot / (norm_a * norm_b)
+    # TODO: Return dot(a, b) / (||a|| * ||b||), returning 0.0 safely for zero vectors.
+    return 0.0
 
 if __name__ == '__main__':
     tokens = sys.stdin.read().split()
@@ -561,14 +469,8 @@ if __name__ == '__main__':
     js = """const fs = require('fs');
 
 function cosineSimilarity(a, b) {
-  let dot = 0, na = 0, nb = 0;
-  for (let i = 0; i < a.length; i++) {
-    dot += a[i] * b[i];
-    na += a[i] * a[i];
-    nb += b[i] * b[i];
-  }
-  const denom = Math.sqrt(na) * Math.sqrt(nb);
-  return denom === 0 ? 0 : dot / denom;
+  // TODO: Return dot(a, b) / (||a|| * ||b||), returning 0 safely for zero vectors.
+  return 0;
 }
 
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
@@ -582,9 +484,13 @@ if (tokens[0]) {
     ts = js.replace("function cosineSimilarity(a, b)", "function cosineSimilarity(a: number[], b: number[]): number")
     cpp = """#include <iostream>
 #include <vector>
-#include <cmath>
 #include <iomanip>
 using namespace std;
+
+double cosineSimilarity(const vector<double>& a, const vector<double>& b) {
+    // TODO: Return dot(a, b) / (||a|| * ||b||), returning 0.0 safely for zero vectors.
+    return 0.0;
+}
 
 int main() {
     int d;
@@ -592,14 +498,7 @@ int main() {
     vector<double> a(d), b(d);
     for (int i = 0; i < d; ++i) cin >> a[i];
     for (int i = 0; i < d; ++i) cin >> b[i];
-    double dot = 0, na = 0, nb = 0;
-    for (int i = 0; i < d; ++i) {
-        dot += a[i] * b[i];
-        na += a[i] * a[i];
-        nb += b[i] * b[i];
-    }
-    double denom = sqrt(na) * sqrt(nb);
-    cout << fixed << setprecision(4) << (denom == 0.0 ? 0.0 : dot / denom) << "\\n";
+    cout << fixed << setprecision(4) << cosineSimilarity(a, b) << "\\n";
     return 0;
 }
 """
@@ -641,20 +540,10 @@ def _rate_limiter_template(topic: str, difficulty: str, problem_type: str, count
     ], count)
 
     py = """import sys
-from collections import deque
 
 def rate_limit(limit, window, timestamps):
-    q = deque()
-    out = []
-    for t in timestamps:
-        while q and q[0] <= t - window:
-            q.popleft()
-        if len(q) < limit:
-            q.append(t)
-            out.append("1")
-        else:
-            out.append("0")
-    return " ".join(out)
+    # TODO: Return space-separated '1' (allowed) / '0' (throttled) decisions.
+    return " ".join(["0"] * len(timestamps))
 
 if __name__ == '__main__':
     tokens = sys.stdin.read().split()
@@ -666,19 +555,8 @@ if __name__ == '__main__':
     js = """const fs = require('fs');
 
 function rateLimit(limit, windowSize, timestamps) {
-  const q = [];
-  let head = 0;
-  const out = [];
-  for (const t of timestamps) {
-    while (head < q.length && q[head] <= t - windowSize) head++;
-    if (q.length - head < limit) {
-      q.push(t);
-      out.push('1');
-    } else {
-      out.push('0');
-    }
-  }
-  return out.join(' ');
+  // TODO: Return space-separated '1' (allowed) / '0' (throttled) decisions.
+  return new Array(timestamps.length).fill('0').join(' ');
 }
 
 const tokens = fs.readFileSync(0, 'utf-8').trim().split(/\\s+/);
@@ -691,26 +569,17 @@ if (tokens.length >= 2) {
 """
     ts = js.replace("function rateLimit(limit, windowSize, timestamps)", "function rateLimit(limit: number, windowSize: number, timestamps: number[]): string")
     cpp = """#include <iostream>
-#include <deque>
+#include <vector>
 using namespace std;
 
 int main() {
     int limit;
-    long long window;
+    long long window, t;
     if (!(cin >> limit >> window)) return 0;
-    deque<long long> q;
-    long long t;
-    bool first = true;
-    while (cin >> t) {
-        while (!q.empty() && q.front() <= t - window) q.pop_front();
-        if ((int)q.size() < limit) {
-            q.push_back(t);
-            cout << (first ? "" : " ") << 1;
-        } else {
-            cout << (first ? "" : " ") << 0;
-        }
-        first = false;
-    }
+    vector<long long> ts;
+    while (cin >> t) ts.push_back(t);
+    // TODO: Print space-separated 1 (allowed) or 0 (throttled) per request timestamp.
+    for (size_t i = 0; i < ts.size(); ++i) cout << (i ? " " : "") << 0;
     cout << "\\n";
     return 0;
 }
@@ -753,12 +622,7 @@ def _equilibrium_template(topic: str, difficulty: str, problem_type: str, count:
     py = """import sys
 
 def pivot_index(nums):
-    total = sum(nums)
-    left_sum = 0
-    for i, val in enumerate(nums):
-        if left_sum == total - left_sum - val:
-            return i
-        left_sum += val
+    # TODO: Return the leftmost equilibrium index where left sum == right sum, or -1.
     return -1
 
 if __name__ == '__main__':
@@ -771,12 +635,7 @@ if __name__ == '__main__':
     js = """const fs = require('fs');
 
 function pivotIndex(nums) {
-  const total = nums.reduce((a, b) => a + b, 0);
-  let left = 0;
-  for (let i = 0; i < nums.length; i++) {
-    if (left === total - left - nums[i]) return i;
-    left += nums[i];
-  }
+  // TODO: Return the leftmost equilibrium index where left sum == right sum, or -1.
   return -1;
 }
 
@@ -790,21 +649,19 @@ if (tokens[0]) {
     ts = js.replace("function pivotIndex(nums)", "function pivotIndex(nums: number[]): number")
     cpp = """#include <iostream>
 #include <vector>
-#include <numeric>
 using namespace std;
+
+int pivotIndex(const vector<long long>& nums) {
+    // TODO: Return the leftmost equilibrium index where left sum == right sum, or -1.
+    return -1;
+}
 
 int main() {
     int n;
     if (!(cin >> n)) return 0;
     vector<long long> nums(n);
-    long long total = 0;
-    for (int i = 0; i < n; ++i) { cin >> nums[i]; total += nums[i]; }
-    long long left = 0;
-    for (int i = 0; i < n; ++i) {
-        if (left == total - left - nums[i]) { cout << i << "\\n"; return 0; }
-        left += nums[i];
-    }
-    cout << -1 << "\\n";
+    for (int i = 0; i < n; ++i) cin >> nums[i];
+    cout << pivotIndex(nums) << "\\n";
     return 0;
 }
 """
