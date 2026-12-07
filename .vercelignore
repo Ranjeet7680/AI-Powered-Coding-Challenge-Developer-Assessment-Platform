@@ -22,3 +22,9 @@ demo_walkthrough.py
 run_factory.py
 run_mutation_testing.py
 validate_tasks.py
+*.mp4
+*.srt
+/coding-task-factory-demo
+/coding-task-factory-short-40s
+/Coding_Task_Factory_Recording_Artifacts
+/Coding_Task_Factory_*
