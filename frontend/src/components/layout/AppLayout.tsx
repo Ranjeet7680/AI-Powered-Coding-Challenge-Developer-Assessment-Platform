@@ -28,10 +28,8 @@ import {
   X,
   User as UserIcon,
   Video,
-  BrainCircuit,
   GraduationCap,
   BookOpen,
-  Briefcase,
   Flame,
   Keyboard,
   PanelLeftClose,
@@ -67,16 +65,7 @@ const NAV_SECTIONS: NavSectionConfig[] = [
     id: 'lms',
     label: 'Academies',
     items: [
-      { name: 'Courses hub', path: '/app/lms', icon: BookOpen },
-      { name: 'ML course', path: '/app/ml-course', icon: BrainCircuit, meta: '106' },
-      { name: 'Stanford DL', path: '/app/dl-course', icon: GraduationCap, meta: '21' },
-      { name: 'Data Science', path: '/app/ds-course', icon: BarChart3, meta: '14' },
-      { name: 'IITM Business', path: '/app/biz-course', icon: Briefcase, meta: '66' },
-      { name: 'Agentic AI', path: '/app/agentic-course', icon: Cpu, meta: '23' },
-      { name: 'LLMs from Scratch', path: '/app/llm-course', icon: Layers, meta: '43' },
-      { name: 'IITM Economics', path: '/app/econ-course', icon: Briefcase, meta: '54' },
-      { name: 'R Programming', path: '/app/r-course', icon: BarChart3, meta: '35' },
-      { name: 'Java & DSA', path: '/app/javadsa-course', icon: Code2, meta: '39' },
+      { name: 'Courses hub', path: '/app/lms', icon: BookOpen, meta: '9' },
       { name: 'Video library', path: '/app/videos', icon: Video },
     ],
   },
@@ -96,6 +85,30 @@ const NAV_SECTIONS: NavSectionConfig[] = [
     items: [{ name: 'Platform wiki', path: '/wiki', icon: BookOpen }],
   },
 ];
+
+const COURSE_ROUTES = [
+  '/app/lms',
+  '/app/ml-course',
+  '/app/dl-course',
+  '/app/ds-course',
+  '/app/biz-course',
+  '/app/agentic-course',
+  '/app/llm-course',
+  '/app/econ-course',
+  '/app/r-course',
+  '/app/javadsa-course',
+];
+
+function isNavItemActive(itemPath: string, pathname: string): boolean {
+  if (itemPath === '/app/lms') {
+    return COURSE_ROUTES.some((prefix) => pathname.startsWith(prefix));
+  }
+  if (itemPath === '/wiki') {
+    return pathname.startsWith('/wiki');
+  }
+  const basePrefix = itemPath.startsWith('/app/workspace') ? '/app/workspace' : itemPath;
+  return pathname.startsWith(basePrefix);
+}
 
 const EASE_UI = [0.22, 1, 0.36, 1] as const;
 
@@ -209,12 +222,20 @@ export const AppLayout: React.FC = () => {
   const getBreadcrumbs = () => {
     const path = location.pathname;
     if (path.includes('/dashboard')) return ['Workspace', 'Overview'];
+    if (path.includes('/lms/javadsa')) return ['Workspace', 'LMS hub', 'Java & DSA'];
+    if (path.includes('/lms/r')) return ['Workspace', 'LMS hub', 'R Programming'];
+    if (path.includes('/lms/econ')) return ['Workspace', 'LMS hub', 'IITM Economics'];
+    if (path.includes('/lms/llm')) return ['Workspace', 'LMS hub', 'LLMs from Scratch'];
     if (path.includes('/lms/agentic')) return ['Workspace', 'LMS hub', 'Agentic AI'];
     if (path.includes('/lms/biz')) return ['Workspace', 'LMS hub', 'IITM Business'];
     if (path.includes('/lms/ds')) return ['Workspace', 'LMS hub', 'Data Science'];
     if (path.includes('/lms/dl')) return ['Workspace', 'LMS hub', 'Stanford DL'];
     if (path.includes('/lms/ml')) return ['Workspace', 'LMS hub', 'ML course'];
     if (path.includes('/lms')) return ['Workspace', 'LMS courses hub'];
+    if (path.includes('/javadsa-course')) return ['Workspace', 'Academies', 'Java & DSA'];
+    if (path.includes('/r-course')) return ['Workspace', 'Academies', 'R Programming'];
+    if (path.includes('/econ-course')) return ['Workspace', 'Academies', 'IITM Economics'];
+    if (path.includes('/llm-course')) return ['Workspace', 'Academies', 'LLMs from Scratch'];
     if (path.includes('/ml-course')) return ['Workspace', 'Academies', 'ML course'];
     if (path.includes('/dl-course')) return ['Workspace', 'Academies', 'Stanford DL'];
     if (path.includes('/ds-course')) return ['Workspace', 'Academies', 'Data Science'];
@@ -328,13 +349,7 @@ export const AppLayout: React.FC = () => {
                   <div className="space-y-0.5">
                     {section.items.map((item) => {
                       const Icon = item.icon;
-                      const basePrefix = item.path.startsWith('/app/workspace')
-                        ? '/app/workspace'
-                        : item.path;
-                      const isActive =
-                        item.path === '/wiki'
-                          ? location.pathname.startsWith('/wiki')
-                          : location.pathname.startsWith(basePrefix);
+                      const isActive = isNavItemActive(item.path, location.pathname);
 
                       return (
                         <NavLink
@@ -713,14 +728,15 @@ export const AppLayout: React.FC = () => {
                   <div className="px-2.5 pb-1 text-xs text-[#85858b]">{section.label}</div>
                   {section.items.map((item) => {
                     const Icon = item.icon;
+                    const active = isNavItemActive(item.path, location.pathname);
                     return (
                       <NavLink
                         key={item.path}
                         to={item.path}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={({ isActive }) =>
+                        className={() =>
                           `h-9 flex items-center gap-2.5 px-2.5 rounded-lg text-sm transition-colors ${
-                            isActive
+                            active
                               ? 'surface-active text-[#ededed] font-medium'
                               : 'text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b]'
                           }`
