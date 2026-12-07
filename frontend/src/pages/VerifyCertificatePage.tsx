@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   Award,
@@ -14,8 +14,8 @@ import { BrandLogo } from '../components/common/BrandLogo';
 import { Footer } from '../components/layout/Footer';
 import { CertificateVerification } from '../types';
 import { useToast } from '../context/useContexts';
+import { VerificationQrCode } from '../components/common/VerificationQrCode';
 import {
-  buildQrMatrixCells,
   formatCertificateDate,
   getVerificationUrl,
 } from '../utils/certificateShare';
@@ -47,11 +47,6 @@ export const VerifyCertificatePage: React.FC = () => {
       active = false;
     };
   }, [credentialId]);
-
-  const qrCells = useMemo(
-    () => (cert ? buildQrMatrixCells(`${cert.credential_id}:${cert.credential_hash || ''}`, 15) : []),
-    [cert]
-  );
 
   const handleCopyVerifyLink = () => {
     if (!cert) return;
@@ -241,21 +236,10 @@ export const VerifyCertificatePage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="p-2 rounded-lg bg-[#ededed] shrink-0">
-                    <div
-                      className="grid gap-[1px]"
-                      style={{ gridTemplateColumns: `repeat(${qrCells.length}, 4px)` }}
-                    >
-                      {qrCells.flatMap((row, r) =>
-                        row.map((on, c) => (
-                          <div
-                            key={`${r}-${c}`}
-                            className={`w-[4px] h-[4px] ${on ? 'bg-[#141415]' : 'bg-transparent'}`}
-                          />
-                        ))
-                      )}
-                    </div>
-                  </div>
+                  <VerificationQrCode
+                    value={getVerificationUrl(cert.credential_id)}
+                    size={112}
+                  />
                 </div>
               </div>
             </div>

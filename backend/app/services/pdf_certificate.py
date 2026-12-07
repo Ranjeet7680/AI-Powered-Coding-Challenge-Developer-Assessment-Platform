@@ -6,8 +6,10 @@ security hashes, deterministic verification QR matrix, skill badges, and signato
 import datetime
 import hashlib
 import io
+import os
 from typing import Any, Dict, List
 
+from reportlab.graphics.barcode import qr
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.pagesizes import A4, landscape
@@ -155,48 +157,32 @@ def default_certificate_metadata(
     }
 
 
-def _draw_qr_matrix(c: canvas.Canvas, x: float, y: float, size: float, seed_hex: str) -> None:
-    """Draw a deterministic 15x15 verification matrix QR emblem seeded from SHA-256."""
-    n = 15
-    pad = 4.0
+def _draw_qr_matrix(c: canvas.Canvas, x: float, y: float, size: float, verify_payload: str) -> None:
+    """Draw a spec-compliant ISO/IEC 18004 verification QR code with quiet zone."""
+    widget = qr.QrCodeWidget(verify_payload, barLevel="M", barBorder=0)
+    widget.qr.make()
+    modules = widget.qr.modules or []
+    n = len(modules)
+    if n == 0:
+        return
+
+    quiet = 3
+    total = n + quiet * 2
+    cell = size / total
+
     c.saveState()
-    c.setFillColor(colors.HexColor("#F8FAFC"))
+    c.setFillColor(colors.HexColor("#FFFFFF"))
     c.setStrokeColor(colors.HexColor("#475569"))
     c.setLineWidth(0.8)
     c.roundRect(x, y, size, size, 4, stroke=1, fill=1)
 
-    cell = (size - 2 * pad) / n
-    digest = hashlib.sha256(seed_hex.encode("utf-8")).digest()
-
-    def is_finder(r: int, col: int) -> int:
-        # Three 5x5 finder patterns at top-left, top-right, bottom-left
-        corners = [(0, 0), (0, n - 5), (n - 5, 0)]
-        for cr, cc in corners:
-            if cr <= r < cr + 5 and cc <= col < cc + 5:
-                dr, dc = r - cr, col - cc
-                if dr in (0, 4) or dc in (0, 4) or (1 <= dr <= 3 and 1 <= dc <= 3 and not ((dr in (1, 3) and dc in (1, 3)) or (dr == 2 and dc == 2))):
-                    pass
-                if dr in (0, 4) or dc in (0, 4) or (dr == 2 and dc == 2):
-                    return 1
-                return 0
-        return -1
-
-    c.setFillColor(colors.HexColor("#090D16"))
-    for r in range(n):
-        for col in range(n):
-            f = is_finder(r, col)
-            if f == 1:
-                filled = True
-            elif f == 0:
-                filled = False
-            else:
-                idx = r * n + col
-                byte_val = digest[idx % len(digest)]
-                filled = ((byte_val >> (idx % 8)) & 1) == 1 or ((r + col) % 7 == 0)
+    c.setFillColor(colors.HexColor("#000000"))
+    for r, row in enumerate(modules):
+        for col, filled in enumerate(row):
             if filled:
-                cx = x + pad + col * cell
-                cy = y + size - pad - (r + 1) * cell
-                c.rect(cx, cy, cell * 0.92, cell * 0.92, stroke=0, fill=1)
+                cx = x + (col + quiet) * cell
+                cy = y + size - (r + quiet + 1) * cell
+                c.rect(cx, cy, cell + 0.04, cell + 0.04, stroke=0, fill=1)
     c.restoreState()
 
 
@@ -454,14 +440,23 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
     c.setFont("Helvetica", 7.3)
     c.drawString(left_x, 51, f"Verify authenticity online: /verify/{credential_id}")
 
-    # Center Footer: QR Matrix
-    qr_size = 64
+    # Center Footer: Real Scannable Verification QR Code
+    public_base = (
+        os.getenv("PUBLIC_APP_URL")
+        or os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
+        or "https://coding-task-factory.vercel.app"
+    ).strip()
+    if not public_base.startswith("http"):
+        public_base = f"https://{public_base}"
+    verify_url = f"{public_base.rstrip('/')}/verify/{credential_id}"
+
+    qr_size = 68
     qr_x = width / 2 - qr_size / 2
-    qr_y = 54
-    _draw_qr_matrix(c, qr_x, qr_y, qr_size, f"{credential_id}:{cred_hash}")
+    qr_y = 52
+    _draw_qr_matrix(c, qr_x, qr_y, qr_size, verify_url)
     c.setFillColor(colors.HexColor("#94A3B8"))
     c.setFont("Helvetica-Bold", 6.2)
-    c.drawCentredString(width / 2, 44, "SCAN TO VERIFY")
+    c.drawCentredString(width / 2, 43, "SCAN TO VERIFY")
 
     # Right Footer: Signature & Seal
     seal_cx = width - margin - 68

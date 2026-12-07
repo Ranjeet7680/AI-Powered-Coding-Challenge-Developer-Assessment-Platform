@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { Certificate } from '../types';
@@ -18,18 +18,19 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
+import { VerificationQrCode } from '../components/common/VerificationQrCode';
 import {
   SocialPlatform,
   buildFacebookShareUrl,
   buildLinkedInAddToProfileUrl,
   buildLinkedInFeedShareUrl,
-  buildQrMatrixCells,
   buildSocialPostMessage,
   buildWhatsAppShareUrl,
   downloadSocialCardPng,
   formatCertificateDate,
   getVerificationUrl,
 } from '../utils/certificateShare';
+import { generateQrMatrix } from '../utils/qrCode';
 
 const PlatformBadgeIcon: React.FC<{ platform: SocialPlatform; className?: string }> = ({
   platform,
@@ -101,14 +102,6 @@ export const CertificatesPage: React.FC = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  const qrCells = useMemo(() => {
-    if (!selectedCert) return [];
-    return buildQrMatrixCells(
-      `${selectedCert.credential_id}:${selectedCert.credential_hash || ''}`,
-      15
-    );
-  }, [selectedCert]);
-
   const openCertificateModal = (
     cert: Certificate,
     initialTab: 'diploma' | 'share' = 'diploma',
@@ -149,6 +142,22 @@ export const CertificatesPage: React.FC = () => {
     const dateStr = formatCertificateDate(cert.issue_date);
     const skillsLine = (cert.skills_verified || [cert.category]).slice(0, 4).join('  ·  ').replace(/[<>&]/g, '');
     const hashShort = cert.credential_hash ? `0x${cert.credential_hash.slice(0, 28)}...` : 'VERIFIED';
+    const verifyUrl = getVerificationUrl(cert.credential_id);
+    const qrMatrix = generateQrMatrix(verifyUrl);
+    const qrN = qrMatrix.length;
+    const qrQuiet = 4;
+    const qrTotal = qrN + qrQuiet * 2;
+    const qrSizePx = 92;
+    const qrCellPx = qrSizePx / qrTotal;
+    const qrRects = qrMatrix
+      .flatMap((row, r) =>
+        row.map((on, c) =>
+          on
+            ? `<rect x="${(434 + (c + qrQuiet) * qrCellPx).toFixed(2)}" y="${(472 + (r + qrQuiet) * qrCellPx).toFixed(2)}" width="${(qrCellPx + 0.05).toFixed(2)}" height="${(qrCellPx + 0.05).toFixed(2)}" fill="#000000"/>`
+            : ''
+        )
+      )
+      .join('');
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
   <rect width="960" height="600" rx="16" fill="#141415" stroke="#e5a00d" stroke-width="2"/>
@@ -165,6 +174,8 @@ export const CertificatesPage: React.FC = () => {
   <line x1="70" y1="455" x2="890" y2="455" stroke="#2c2c30" stroke-width="1"/>
   <text x="70" y="492" fill="#85858b" font-family="monospace" font-size="12">Issued: ${dateStr}</text>
   <text x="70" y="516" fill="#4cc38a" font-family="monospace" font-size="11">SHA-256: ${hashShort}</text>
+  <rect x="434" y="472" width="${qrSizePx}" height="${qrSizePx}" rx="6" fill="#ffffff"/>
+  ${qrRects}
   <text x="890" y="492" text-anchor="end" fill="#ededed" font-family="monospace" font-size="13">Credential ID: ${cert.credential_id}</text>
   <text x="890" y="516" text-anchor="end" fill="#a1a1a6" font-family="sans-serif" font-size="12">Signed: ${(cert.signatory_name || 'Dr. Aris Thorne').replace(/[<>&]/g, '')}</text>
 </svg>`;
@@ -476,22 +487,11 @@ export const CertificatesPage: React.FC = () => {
                       </div>
 
                       <div className="flex flex-col items-center justify-center">
-                        <div className="p-1.5 rounded-md bg-[#ededed]">
-                          <div
-                            className="grid gap-[1px]"
-                            style={{ gridTemplateColumns: `repeat(${qrCells.length}, 3.5px)` }}
-                          >
-                            {qrCells.flatMap((row, r) =>
-                              row.map((on, c) => (
-                                <div
-                                  key={`${r}-${c}`}
-                                  className={`w-[3.5px] h-[3.5px] ${on ? 'bg-[#141415]' : 'bg-transparent'}`}
-                                />
-                              ))
-                            )}
-                          </div>
-                        </div>
-                        <span className="text-[10px] text-[#85858b] mt-1">Scan to verify</span>
+                        <VerificationQrCode
+                          value={getVerificationUrl(selectedCert.credential_id)}
+                          size={108}
+                        />
+                        <span className="text-[10px] text-[#85858b] mt-1.5">Scan to verify</span>
                       </div>
 
                       <div className="sm:text-right space-y-0.5">

@@ -1,4 +1,5 @@
 import { Certificate } from '../types';
+import { drawQrCodeToCanvas, generateQrMatrix } from './qrCode';
 
 export type SocialPlatform = 'linkedin' | 'instagram' | 'facebook' | 'whatsapp';
 
@@ -127,49 +128,9 @@ export function buildWhatsAppShareUrl(message: string): string {
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
-/** Deterministic 15x15 QR matrix seeded from credential ID / SHA-256 hash. */
-export function buildQrMatrixCells(seed: string, size = 15): boolean[][] {
-  let h = 2166136261;
-  for (let i = 0; i < seed.length; i += 1) {
-    h ^= seed.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-
-  const corners: [number, number][] = [
-    [0, 0],
-    [0, size - 5],
-    [size - 5, 0],
-  ];
-
-  const isFinderCell = (r: number, c: number): number => {
-    for (const [cr, cc] of corners) {
-      if (r >= cr && r < cr + 5 && c >= cc && c < cc + 5) {
-        const dr = r - cr;
-        const dc = c - cc;
-        if (dr === 0 || dr === 4 || dc === 0 || dc === 4 || (dr === 2 && dc === 2)) {
-          return 1;
-        }
-        return 0;
-      }
-    }
-    return -1;
-  };
-
-  const grid: boolean[][] = [];
-  for (let r = 0; r < size; r += 1) {
-    const row: boolean[] = [];
-    for (let c = 0; c < size; c += 1) {
-      const f = isFinderCell(r, c);
-      if (f !== -1) {
-        row.push(f === 1);
-      } else {
-        const mixed = Math.imul(h ^ (r * 31 + c * 17), 2246822519) >>> 0;
-        row.push((mixed & 1) === 1 || (r + c) % 7 === 0);
-      }
-    }
-    grid.push(row);
-  }
-  return grid;
+/** Standard ISO/IEC 18004 QR code boolean matrix for a verification URL or credential payload. */
+export function buildQrMatrixCells(text: string): boolean[][] {
+  return generateQrMatrix(text);
 }
 
 function drawRoundedRect(
@@ -392,23 +353,13 @@ export async function downloadSocialCardPng(
   ctx.font = '13px monospace';
   ctx.fillText(`Signed by ${cert.signatory_name || 'Dr. Aris Thorne'} · Coding Task Factory`, innerX, footerY + 86);
 
-  const qrBox = 84;
+  const qrBox = 94;
   const qx = innerRight - qrBox;
-  const qy = footerY + 14;
-  drawRoundedRect(ctx, qx, qy, qrBox, qrBox, 6);
-  ctx.fillStyle = '#ededed';
+  const qy = footerY + 9;
+  drawRoundedRect(ctx, qx - 2, qy - 2, qrBox + 4, qrBox + 4, 6);
+  ctx.fillStyle = '#ffffff';
   ctx.fill();
-
-  const matrix = buildQrMatrixCells(`${cert.credential_id}:${cert.credential_hash || ''}`, 15);
-  const cell = (qrBox - 12) / 15;
-  ctx.fillStyle = '#141415';
-  matrix.forEach((row, r) => {
-    row.forEach((filled, c) => {
-      if (filled) {
-        ctx.fillRect(qx + 6 + c * cell, qy + 6 + r * cell, cell * 0.9, cell * 0.9);
-      }
-    });
-  });
+  drawQrCodeToCanvas(ctx, getVerificationUrl(cert.credential_id), qx, qy, qrBox, '#000000', '#ffffff');
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((b) => {
