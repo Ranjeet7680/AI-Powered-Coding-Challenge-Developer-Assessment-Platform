@@ -4,7 +4,9 @@ Parameterized Multi-Course LMS Router:
   `/api/dl-course` ([Stanford X Coding Task Factory Academy] 21-video Deep Learning LMS),
   `/api/ds-course` (Python Data Science & Big Data 14-video LMS),
   `/api/biz-course` ([IIT Madras X Coding Task Factory Academy] 66-video Business Fundamentals LMS),
-  and `/api/agentic-course` (Agentic AI Engineering & MCP 23-video LMS).
+  `/api/agentic-course` (Agentic AI Engineering & MCP 23-video LMS),
+  `/api/llm-course` (Building LLMs from Scratch 43-video LMS),
+  and `/api/econ-course` ([IIT Madras X Coding Task Factory Academy] 54-video Managerial Economics LMS).
 - Handles:
   * Advanced structured module syllabi & privacy-enhanced In-LMS playback URLs
   * Per-lesson completion tracking (+15 XP) and persistent cloud study notes
@@ -81,6 +83,22 @@ from ..services.ds_course_catalog import (
     get_ds_final_exam_questions,
     get_ds_lesson_by_id,
     get_ds_quiz_bank,
+)
+from ..services.econ_course_catalog import (
+    ECON_COURSE_ID,
+    ECON_COURSE_TITLE,
+    get_econ_course_catalog,
+    get_econ_final_exam_questions,
+    get_econ_lesson_by_id,
+    get_econ_quiz_bank,
+)
+from ..services.llm_course_catalog import (
+    LLM_COURSE_ID,
+    LLM_COURSE_TITLE,
+    get_llm_course_catalog,
+    get_llm_final_exam_questions,
+    get_llm_lesson_by_id,
+    get_llm_quiz_bank,
 )
 from ..services.ml_course_catalog import (
     COURSE_ID as ML_COURSE_ID,
@@ -227,6 +245,52 @@ AGENTIC_TRACK = CourseTrackConfig(
     get_exam_questions=get_agentic_final_exam_questions,
 )
 
+LLM_TRACK = CourseTrackConfig(
+    course_id=LLM_COURSE_ID,
+    course_title=LLM_COURSE_TITLE,
+    exam_id="llm-proctored-final-exam",
+    exam_title="Building LLMs from Scratch — Proctored Final Exam",
+    exam_duration_minutes=35,
+    cert_prefix="CTF-LLM-",
+    cert_category="Large Language Models & Transformers",
+    cert_skills=[
+        "BPE Tokenization & Embeddings",
+        "Causal & Multi-Head Attention",
+        "GPT-2 Transformer Architecture",
+        "Pre-Training Loop & Decoding",
+        "Classification & Alpaca Fine-Tuning",
+    ],
+    completion_hours=38,
+    use_legacy_ml_table=False,
+    get_catalog=get_llm_course_catalog,
+    get_lesson=get_llm_lesson_by_id,
+    get_quiz_bank=get_llm_quiz_bank,
+    get_exam_questions=get_llm_final_exam_questions,
+)
+
+ECON_TRACK = CourseTrackConfig(
+    course_id=ECON_COURSE_ID,
+    course_title=ECON_COURSE_TITLE,
+    exam_id="econ-proctored-final-exam",
+    exam_title="[IIT Madras X Coding Task Factory Academy] Managerial Economics — Proctored Exam",
+    exam_duration_minutes=40,
+    cert_prefix="CTF-ECON-",
+    cert_category="Managerial Economics & Market Strategy",
+    cert_skills=[
+        "Opportunity Cost & Marginal Analysis",
+        "Cost Minimization & Supply",
+        "Consumer Utility & Elasticity",
+        "Monopoly, Oligopoly & Game Theory",
+        "Risk, Asymmetric Info & Platforms",
+    ],
+    completion_hours=36,
+    use_legacy_ml_table=False,
+    get_catalog=get_econ_course_catalog,
+    get_lesson=get_econ_lesson_by_id,
+    get_quiz_bank=get_econ_quiz_bank,
+    get_exam_questions=get_econ_final_exam_questions,
+)
+
 _SEED_REVIEWS_BY_COURSE: Dict[str, List[Dict[str, Any]]] = {
     ML_COURSE_ID: [
         {
@@ -356,6 +420,58 @@ _SEED_REVIEWS_BY_COURSE: Dict[str, List[Dict[str, Any]]] = {
             "headline": "Best structured Agentic AI + OpenAI Agents SDK syllabus",
             "comment": "Loved building custom JSON-RPC tool contracts and validating everything through the proctored capstone + exam track.",
             "helpful_count": 9,
+        },
+    ],
+    LLM_COURSE_ID: [
+        {
+            "author_name": "Arjun Subramanian",
+            "author_role": "Foundation Model Engineer",
+            "rating": 5,
+            "headline": "Every matrix inside GPT-2 finally makes crystal-clear sense",
+            "comment": "Coding BPE DataLoaders, causal multi-head attention, Pre-LayerNorm Transformer blocks, and OpenAI weight transposition from scratch bridged every intuition gap.",
+            "helpful_count": 27,
+        },
+        {
+            "author_name": "Claire Lindqvist",
+            "author_role": "ML Systems Researcher",
+            "rating": 5,
+            "headline": "The Alpaca collate masking (-100) and Ollama judge modules are gold",
+            "comment": "Going cleanly from 124M pre-training loops with temperature/top-k sampling to spam classification and 355M instruction fine-tuning saved months of guesswork.",
+            "helpful_count": 19,
+        },
+        {
+            "author_name": "Devansh Patel",
+            "author_role": "Senior Deep Learning Engineer",
+            "rating": 5,
+            "headline": "Vizuara's first-principles derivations + LMS quizzes work brilliantly",
+            "comment": "Having LaTeX math notes, PyTorch snippets, capstones, and the camera-proctored LLM final exam in one workspace kept me accountable through all 43 lectures.",
+            "helpful_count": 13,
+        },
+    ],
+    ECON_COURSE_ID: [
+        {
+            "author_name": "Meenakshi Sundaram",
+            "author_role": "Product Pricing & Strategy Lead",
+            "rating": 5,
+            "headline": "IIT Madras B.S. microeconomic rigor translated directly into pricing & platform strategy",
+            "comment": "Deriving MRTS tangencies, Lerner monopoly markups, Cournot duopoly reaction curves, and two-sided platform subsidies with Python solvers made every concept stick.",
+            "helpful_count": 23,
+        },
+        {
+            "author_name": "Aditya Narayanan",
+            "author_role": "Quantitative Marketplace Analyst",
+            "rating": 5,
+            "headline": "Risk aversion, asymmetric info & two-sided platforms are standout modules",
+            "comment": "Connecting Expected Utility certainty equivalents, Akerlof lemons screening, and multi-homing bottleneck pricing to real tech marketplaces is phenomenal.",
+            "helpful_count": 16,
+        },
+        {
+            "author_name": "Shreya Kulkarni",
+            "author_role": "Venture & Operations Associate",
+            "rating": 5,
+            "headline": "All 54 IITM lectures with structured LaTeX notes & proctored exam",
+            "comment": "Clear module breakdown from Weeks 1 to 12 with immediate comprehension checks and a verified SHA-256 certificate.",
+            "helpful_count": 11,
         },
     ],
 }
@@ -1161,6 +1277,8 @@ dl_router = _build_course_router("/api/dl-course", "Stanford X CTF Deep Learning
 ds_router = _build_course_router("/api/ds-course", "Python Data Science & Big Data LMS", DS_TRACK)
 biz_router = _build_course_router("/api/biz-course", "IIT Madras X CTF Business Fundamentals LMS", BIZ_TRACK)
 agentic_router = _build_course_router("/api/agentic-course", "Agentic AI Engineering LMS", AGENTIC_TRACK)
+llm_router = _build_course_router("/api/llm-course", "Building LLMs from Scratch LMS", LLM_TRACK)
+econ_router = _build_course_router("/api/econ-course", "IIT Madras X CTF Managerial Economics LMS", ECON_TRACK)
 
 _SHARE_TRACK_MAP: Dict[str, CourseTrackConfig] = {
     "ml": ML_TRACK,
@@ -1168,6 +1286,8 @@ _SHARE_TRACK_MAP: Dict[str, CourseTrackConfig] = {
     "ds": DS_TRACK,
     "biz": BIZ_TRACK,
     "agentic": AGENTIC_TRACK,
+    "llm": LLM_TRACK,
+    "econ": ECON_TRACK,
 }
 
 share_router = APIRouter(prefix="/api/share", tags=["Course Share"])

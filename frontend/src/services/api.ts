@@ -302,7 +302,7 @@ export const api = {
   getVideoWatchContext: (id: string) =>
     request<VideoWatchContextResponse>(`/videos/${encodeURIComponent(id)}/watch-context`),
 
-  // Parameterized LMS Course Client (supports ML, DL, DS, IIT Madras Business & Agentic AI)
+  // Parameterized LMS Course Client (supports ML, DL, DS, IITM Business, Agentic AI, LLMs & IITM Managerial Economics)
   courseLms: (track: CourseTrack) =>
     createCourseClient(COURSE_TRACK_META[track].apiBasePath),
 
@@ -329,7 +329,7 @@ export const api = {
 };
 
 function createCourseClient(
-  basePath: '/ml-course' | '/dl-course' | '/ds-course' | '/biz-course' | '/agentic-course'
+  basePath: '/ml-course' | '/dl-course' | '/ds-course' | '/biz-course' | '/agentic-course' | '/llm-course' | '/econ-course'
 ) {
   return {
     getOverview: () => request<MLCourseOverview>(basePath),

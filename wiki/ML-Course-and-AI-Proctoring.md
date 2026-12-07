@@ -2,13 +2,13 @@
   <img src="../docs/assets/wiki-header.svg" alt="ML and DL Academy LMS Wiki Banner" width="100%" />
 </div>
 
-# 5 LMS Academies (230 Lectures), Course Thumbnail Share & AI Proctoring Architecture
+# 7 LMS Academies (327 Lectures), Course Thumbnail Share & AI Proctoring Architecture
 
 [← Back to Wiki Home](Home.md) · [Proposed Solution Arch & Wireframes →](Proposed-Solution-Architecture-and-Wireframes.md)
 
 ---
 
-## Architecture Overview & 5-Track Ecosystem
+## Architecture Overview & 7-Track Ecosystem
 
 <div align="center">
   <img src="../docs/assets/ml-lms-big-diagrams.svg" alt="3 Big Diagrams for LMS Academies, AI Camera Proctoring, and Curriculum Telemetry Architecture" width="100%" />
@@ -22,9 +22,9 @@ Documents the shared page-by-page classroom lifecycle powered by [`courseTracks.
 
 ```mermaid
 flowchart LR
-  S1["01 · LMS Courses Hub<br/>(/app/lms · 5 Active Tracks)"] --> S2["02 · Course Detail & Syllabus<br/>(/app/lms/:track · Share w/ Thumbnail)"]
+  S1["01 · LMS Courses Hub<br/>(/app/lms · 7 Active Tracks)"] --> S2["02 · Course Detail & Syllabus<br/>(/app/lms/:track · Share w/ Thumbnail)"]
   S2 --> S3["03 · Lecture Theater<br/>(Step 1: Watch In-LMS Video<br/>Step 2: Notes & Code · +15 XP)"]
-  S3 --> S4["04 · Practice Quiz Bank<br/>(230+ Curriculum MCQs)"]
+  S3 --> S4["04 · Practice Quiz Bank<br/>(327+ Curriculum MCQs)"]
   S4 --> S5["05 · Capstone Project Lab<br/>(Rubric-Graded Modeling & Code)"]
   S5 --> S6["06 · Proctored Final Exam<br/>(14–35 Timed Qs · AI Camera Guard)"]
   S6 --> S7["07 · Feedback Survey<br/>(5-Star Rating & Review)"]
@@ -60,18 +60,20 @@ flowchart TB
 
 ---
 
-### Big Diagram 3: 5-Academy Curriculum (`230` Lectures), Shared Catalog Engine & FastAPI Telemetry Architecture
+### Big Diagram 3: 7-Academy Curriculum (`327` Lectures), Shared Catalog Engine & FastAPI Telemetry Architecture
 
-Documents the 5 structured certification tracks, Video Masterclasses theater, and the parameterized FastAPI / SQLite backend (`api.courseLms('ml' | 'dl' | 'ds' | 'biz' | 'agentic')` + `/api/share/course/{track}`).
+Documents the 7 structured certification tracks, Video Masterclasses theater, and the parameterized FastAPI / SQLite backend (`api.courseLms('ml' | 'dl' | 'ds' | 'biz' | 'agentic' | 'llm' | 'econ')` + `/api/share/course/{track}`).
 
 ```mermaid
 flowchart TB
-  subgraph Tracks["5 Certified Academy LMS Tracks (230 Lectures Total)"]
+  subgraph Tracks["7 Certified Academy LMS Tracks (327 Lectures Total)"]
     ML["Machine Learning Mastery<br/>106 Lectures · 7 Modules"]
     DL["Stanford × CTF Deep Learning<br/>21 Lectures · 4 Modules"]
     DS["Python Data Science & Big Data<br/>14 Lectures · 3 Modules"]
     BIZ["IIT Madras × CTF Business Fundamentals<br/>66 Lectures · 6 Modules"]
     AG["Agentic AI & MCP Engineering<br/>23 Lectures · 4 Modules"]
+    LLM["Building LLMs from Scratch<br/>43 Lectures · 6 Modules"]
+    ECON["IIT Madras × CTF Managerial Economics<br/>54 Lectures · 6 Modules"]
   end
 
   subgraph Share["Thumbnail & Social Sharing"]
@@ -98,4 +100,6 @@ flowchart TB
 | **Python Data Science & Big Data** (`/ds-course`) | **3 Modules** | 14 lectures (Jupyter, NumPy, Pandas, CSV/JSON, Matplotlib), 14 quizzes, 3 capstones, 14-Q exam | Proctored exam + `CTF-DS-` PDF certificate + PNG share |
 | **IIT Madras × CTF Business Fundamentals** (`/biz-course`) | **6 Modules** | 66 lectures (Viz, Bayes, Elasticity, VIF, DEA frontiers, Conjoint), 66 quizzes, 3 capstones, 30-Q exam | Proctored exam + `CTF-BIZ-` PDF certificate + PNG share |
 | **Agentic AI & MCP Engineering** (`/agentic-course`) | **4 Modules** | 23 lectures (Reflex/RL Agents, LangGraph, CrewAI, Agno RAG, Custom MCP, OpenAI SDK), 23 quizzes, 3 capstones, 20-Q exam | Proctored exam + `CTF-AG-` PDF certificate + PNG share |
-| **Video Masterclasses Hub** (`/videos`) | **8 Playlists** | 596 embedded playlists with platform video theater & direct share | Linked to coding challenges & all 5 Academy pathways |
+| **Building LLMs from Scratch** (`/llm-course`) | **6 Modules** | 43 lectures (BPE, Causal MHA, 124M GPT-2, Pre-training, Classification & Alpaca SFT, Ollama eval), 43 quizzes, 3 capstones, 25-Q exam | Proctored exam + `CTF-LLM-` PDF certificate + PNG share |
+| **IIT Madras × CTF Managerial Economics** (`/econ-course`) | **6 Modules** | 54 lectures (MRTS, Cost Minimization, Elasticity, Monopoly, Game Theory, Risk, Asymmetric Info & Two-Sided Platforms), 54 quizzes, 3 capstones, 30-Q exam | Proctored exam + `CTF-ECON-` PDF certificate + PNG share |
+| **Video Masterclasses Hub** (`/videos`) | **8 Playlists** | 596 embedded playlists with platform video theater & direct share | Linked to coding challenges & all 7 Academy pathways |

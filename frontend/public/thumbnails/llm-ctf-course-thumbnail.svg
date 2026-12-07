@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#141415" />
+
+  <!-- Subtle Hairline Architectural Grid -->
+  <g stroke="#222225" stroke-width="1">
+    <path d="M0 120 H1280 M0 240 H1280 M0 360 H1280 M0 480 H1280 M0 600 H1280" />
+    <path d="M160 0 V720 M320 0 V720 M480 0 V720 M640 0 V720 M800 0 V720 M960 0 V720 M1120 0 V720" />
+  </g>
+
+  <!-- Precision Graphite Frame -->
+  <rect x="28" y="28" width="1224" height="664" rx="20" fill="#19191b" fill-opacity="0.92" stroke="#2c2c31" stroke-width="1.5" />
+
+  <!-- Right-Side GPT-2 Transformer Decoder Stack Diagram -->
+  <g transform="translate(765, 118)">
+    <rect x="0" y="0" width="435" height="495" rx="18" fill="#141415" stroke="#2c2c31" stroke-width="1.5" />
+
+    <!-- Residual Flow Arrows -->
+    <g stroke="#35353b" stroke-width="2">
+      <line x1="217" y1="88" x2="217" y2="128" />
+      <line x1="217" y1="184" x2="217" y2="220" />
+      <line x1="217" y1="276" x2="217" y2="312" />
+    </g>
+    <g stroke="#e5a00d" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="5 4">
+      <path d="M90 105 H54 V248 H90" fill="none" />
+      <path d="M344 202 H382 V340 H344" fill="none" />
+    </g>
+
+    <!-- Decoder Layers -->
+    <rect x="78" y="38" width="278" height="50" rx="10" fill="#19191b" stroke="#4cc38a" stroke-width="1.5" />
+    <text x="217" y="68" text-anchor="middle" fill="#4cc38a" font-family="ui-monospace, monospace" font-size="14" font-weight="600">Linear Head (768 -&gt; 50,257)</text>
+
+    <rect x="78" y="128" width="278" height="56" rx="10" fill="#19191b" stroke="#85858b" stroke-width="1.5" />
+    <text x="217" y="161" text-anchor="middle" fill="#ededed" font-family="ui-monospace, monospace" font-size="14">Pre-Norm + GELU FFN (4x)</text>
+
+    <rect x="78" y="220" width="278" height="56" rx="10" fill="#19191b" stroke="#e5a00d" stroke-width="1.8" />
+    <text x="217" y="253" text-anchor="middle" fill="#ededed" font-family="ui-monospace, monospace" font-size="14" font-weight="600">Causal Multi-Head Attn (12h)</text>
+
+    <rect x="78" y="312" width="278" height="52" rx="10" fill="#19191b" stroke="#ededed" stroke-width="1.4" />
+    <text x="217" y="343" text-anchor="middle" fill="#ededed" font-family="ui-monospace, monospace" font-size="14">BPE Token + Pos Embeddings</text>
+
+    <!-- Architecture Tags -->
+    <rect x="34" y="384" width="114" height="36" rx="8" fill="#222225" stroke="#35353b" stroke-width="1.2" />
+    <text x="91" y="407" text-anchor="middle" fill="#a1a1a6" font-family="ui-monospace, monospace" font-size="12">124M GPT-2</text>
+
+    <rect x="160" y="384" width="114" height="36" rx="8" fill="#222225" stroke="#35353b" stroke-width="1.2" />
+    <text x="217" y="407" text-anchor="middle" fill="#a1a1a6" font-family="ui-monospace, monospace" font-size="12">Pre-Training</text>
+
+    <rect x="286" y="384" width="114" height="36" rx="8" fill="#222225" stroke="#35353b" stroke-width="1.2" />
+    <text x="343" y="407" text-anchor="middle" fill="#a1a1a6" font-family="ui-monospace, monospace" font-size="12">Alpaca SFT</text>
+
+    <rect x="34" y="438" width="366" height="38" rx="8" fill="#19191b" stroke="#2c2c31" stroke-width="1.2" />
+    <text x="217" y="462" text-anchor="middle" fill="#a1a1a6" font-family="ui-monospace, monospace" font-size="14" font-weight="500">softmax(Q @ K.T / sqrt(d_k) + mask) @ V</text>
+  </g>
+
+  <g transform="translate(74, 84)">
+    <rect x="0" y="0" width="470" height="40" rx="8" fill="#222225" stroke="#35353b" stroke-width="1.2" />
+    <circle cx="22" cy="20" r="5" fill="#e5a00d" />
+    <text x="40" y="25" fill="#ededed" font-family="ui-monospace, monospace" font-size="15" font-weight="500">Coding Task Factory · Foundation Models</text>
+  </g>
+
+  <g transform="translate(74, 160)">
+    <rect x="0" y="0" width="76" height="76" rx="14" fill="#141415" stroke="#35353b" stroke-width="1.5" />
+    <rect x="18" y="18" width="40" height="10" rx="3" stroke="#ededed" stroke-width="2" />
+    <rect x="18" y="33" width="40" height="10" rx="3" stroke="#e5a00d" stroke-width="2" />
+    <rect x="18" y="48" width="40" height="10" rx="3" stroke="#4cc38a" stroke-width="2" />
+    <text x="98" y="30" fill="#e5a00d" font-family="ui-monospace, monospace" font-size="15" font-weight="500">Transformers &amp; GPT Track</text>
+    <text x="98" y="58" fill="#a1a1a6" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="500">Vizuara · Engineering LMS</text>
+  </g>
+
+  <text x="74" y="328" fill="#ededed" font-family="system-ui, -apple-system, sans-serif" font-size="58" font-weight="600">Building LLMs</text>
+  <text x="74" y="396" fill="#a1a1a6" font-family="system-ui, -apple-system, sans-serif" font-size="50" font-weight="600">from Scratch in PyTorch</text>
+  <text x="74" y="454" fill="#85858b" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400">BPE, Causal Multi-Head Attention, 124M GPT-2, Pre-Training &amp; SFT</text>
+
+  <g transform="translate(74, 512)" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">
+    <rect x="0" y="0" width="160" height="52" rx="10" fill="#222225" stroke="#35353b" stroke-width="1.2" />
+    <text x="80" y="32" text-anchor="middle" fill="#ededed">43 lectures</text>
+    <rect x="176" y="0" width="166" height="52" rx="10" fill="#222225" stroke="#35353b" stroke-width="1.2" />
+    <text x="259" y="32" text-anchor="middle" fill="#ededed">43 quizzes</text>
+    <rect x="358" y="0" width="164" height="52" rx="10" fill="#222225" stroke="#35353b" stroke-width="1.2" />
+    <text x="440" y="32" text-anchor="middle" fill="#ededed">Notes &amp; code</text>
+    <rect x="538" y="0" width="184" height="52" rx="10" fill="#222225" stroke="#4cc38a" stroke-opacity="0.45" stroke-width="1.2" />
+    <text x="630" y="32" text-anchor="middle" fill="#4cc38a">Cam proctored</text>
+  </g>
+
+  <g transform="translate(74, 622)">
+    <rect x="0" y="-18" width="6" height="22" rx="3" fill="#4cc38a" />
+    <text x="20" y="0" fill="#85858b" font-family="ui-monospace, monospace" font-size="15" font-weight="400">Proctored final exam · SHA-256 verified certificate &amp; A4 vector PDF</text>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-export type CourseTrack = 'ml' | 'dl' | 'ds' | 'biz' | 'agentic';
+export type CourseTrack = 'ml' | 'dl' | 'ds' | 'biz' | 'agentic' | 'llm' | 'econ';
 
 export const COURSE_TRACK_ORDER: readonly CourseTrack[] = [
   'ml',
@@ -6,6 +6,8 @@ export const COURSE_TRACK_ORDER: readonly CourseTrack[] = [
   'ds',
   'biz',
   'agentic',
+  'llm',
+  'econ',
 ] as const;
 
 export interface CourseTrackMeta {
@@ -17,7 +19,7 @@ export interface CourseTrackMeta {
   hubBadgeText: string;
   cardTitle: string;
   cardSummary: string;
-  apiBasePath: '/ml-course' | '/dl-course' | '/ds-course' | '/biz-course' | '/agentic-course';
+  apiBasePath: '/ml-course' | '/dl-course' | '/ds-course' | '/biz-course' | '/agentic-course' | '/llm-course' | '/econ-course';
   learnBasePath: string;
   lmsDetailPath: string;
   defaultLessonId: string;
@@ -140,6 +142,50 @@ export const COURSE_TRACK_META: Record<CourseTrack, CourseTrackMeta> = {
     searchPlaceholder: 'Find lecture (LangGraph, CrewAI, MCP)...',
     defaultExamQuestions: 20,
     defaultExamMinutes: 30,
+    accentDot: true,
+  },
+  llm: {
+    track: 'llm',
+    shortLabel: 'LLMs from Scratch',
+    switcherLabel: 'LLMs (43)',
+    eyebrowLabel: 'Vizuara × Coding Task Factory',
+    hubCategoryTag: 'Large Language Models & Transformers',
+    hubBadgeText: '43 videos · 43 quizzes · Camera proctored',
+    cardTitle: 'Building LLMs from Scratch',
+    cardSummary: 'BPE tokenization, causal multi-head attention, 124M GPT-2 pre-training, and Alpaca instruction fine-tuning.',
+    apiBasePath: '/llm-course',
+    learnBasePath: '/app/llm-course',
+    lmsDetailPath: '/app/lms/llm',
+    defaultLessonId: 'llm-001',
+    defaultThumbnail: '/thumbnails/llm-ctf-course-thumbnail.svg',
+    lectureCount: 43,
+    quizBankLabel: '43 practice quiz bank',
+    quizBankShort: '43 quiz bank',
+    searchPlaceholder: 'Find lecture (BPE, Causal MHA, GPT-2)...',
+    defaultExamQuestions: 25,
+    defaultExamMinutes: 35,
+    accentDot: true,
+  },
+  econ: {
+    track: 'econ',
+    shortLabel: 'IITM Economics',
+    switcherLabel: 'IITM Econ (54)',
+    eyebrowLabel: 'IIT Madras B.S. × Coding Task Factory',
+    hubCategoryTag: 'IIT Madras B.S. · Managerial Economics',
+    hubBadgeText: '54 videos · 54 quizzes · Camera proctored',
+    cardTitle: 'Managerial Economics (IITM B.S.)',
+    cardSummary: 'Marginal analysis, MRTS cost minimization, elasticity, monopoly, game theory, risk, and two-sided platforms.',
+    apiBasePath: '/econ-course',
+    learnBasePath: '/app/econ-course',
+    lmsDetailPath: '/app/lms/econ',
+    defaultLessonId: 'econ-001',
+    defaultThumbnail: '/thumbnails/iitm-ctf-econ-thumbnail.svg',
+    lectureCount: 54,
+    quizBankLabel: '54 practice quiz bank',
+    quizBankShort: '54 quiz bank',
+    searchPlaceholder: 'Find lecture (MRTS, Elasticity, Nash)...',
+    defaultExamQuestions: 30,
+    defaultExamMinutes: 40,
     accentDot: true,
   },
 };

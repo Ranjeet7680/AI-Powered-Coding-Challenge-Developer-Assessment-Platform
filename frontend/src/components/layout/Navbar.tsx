@@ -15,6 +15,7 @@ import {
   Briefcase,
   Cpu,
   GraduationCap,
+  Layers,
   Video,
 } from 'lucide-react';
 
@@ -31,7 +32,7 @@ const ACADEMY_ITEMS: AcademyItem[] = [
     name: 'LMS Courses Hub',
     desc: 'Structured academies and certification tracks',
     to: '/app/lms',
-    meta: '5 tracks',
+    meta: '7 tracks',
     icon: BookOpen,
   },
   {
@@ -68,6 +69,20 @@ const ACADEMY_ITEMS: AcademyItem[] = [
     to: '/app/agentic-course',
     meta: '23',
     icon: Cpu,
+  },
+  {
+    name: 'Building LLMs from Scratch',
+    desc: '43 lectures on BPE, Causal MHA, 124M GPT-2 & Alpaca SFT',
+    to: '/app/llm-course',
+    meta: '43',
+    icon: Layers,
+  },
+  {
+    name: 'IITM Managerial Economics',
+    desc: '54 lectures on MRTS, elasticity, monopoly, game theory & platforms',
+    to: '/app/econ-course',
+    meta: '54',
+    icon: Briefcase,
   },
   {
     name: 'Video Masterclasses',

@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { BrandLogo } from '../common/BrandLogo';
-import { Terminal, X, ShieldCheck, BookOpen } from 'lucide-react';
+import { Terminal, BookOpen } from 'lucide-react';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -10,55 +10,6 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
-  const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null);
-
-  const legalModalNode = legalModal && (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn no-print"
-      onClick={() => setLegalModal(null)}
-    >
-      <div
-        className="w-full max-w-lg bg-[#19191b] border border-white/[0.12] rounded-2xl p-6 shadow-2xl space-y-4 text-left"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
-          <h3 className="text-sm font-medium text-[#ededed] flex items-center gap-2">
-            <ShieldCheck strokeWidth={1.5} className="w-4 h-4 text-[#a1a1a6]" />
-            <span>{legalModal === 'privacy' ? 'Privacy and data protection' : 'Terms of service'}</span>
-          </h3>
-          <button
-            type="button"
-            onClick={() => setLegalModal(null)}
-            className="p-1.5 text-[#85858b] hover:text-[#ededed] rounded-lg transition-colors"
-            aria-label="Close modal"
-          >
-            <X strokeWidth={1.5} className="w-4 h-4" />
-          </button>
-        </div>
-        <div className="text-sm text-[#a1a1a6] leading-relaxed space-y-3">
-          {legalModal === 'privacy' ? (
-            <>
-              <p>
-                Coding Task Factory stores account credentials using salted PBKDF2-HMAC-SHA256 (100,000 iterations) and signs session tokens with HMAC-SHA256.
-              </p>
-              <p>
-                Optional Gemini API keys saved in Settings are stored server-side solely for your user-initiated generation and review requests and are never returned in plaintext API responses.
-              </p>
-            </>
-          ) : (
-            <>
-              <p>
-                Code executions run in isolated temporary subprocesses with strict execution timeouts. Do not submit payloads designed to exhaust host resources.
-              </p>
-              <p>
-                Assessment credentials and Harbor 0.25 task packages are available under the MIT License for educational, benchmarking, and technical evaluation workflows.
-              </p>
-            </>
-          )}
-        </div>
-      </div>
-    </div>
-  );
 
   if (compact) {
     return (
@@ -84,6 +35,8 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
               <li><Link to="/app/ds-course" className="hover:text-[#ededed] transition-colors">Data Science (14)</Link></li>
               <li><Link to="/app/biz-course" className="hover:text-[#ededed] transition-colors">IITM Business (66)</Link></li>
               <li><Link to="/app/agentic-course" className="hover:text-[#ededed] transition-colors">Agentic AI (23)</Link></li>
+              <li><Link to="/app/llm-course" className="hover:text-[#ededed] transition-colors">LLMs from Scratch (43)</Link></li>
+              <li><Link to="/app/econ-course" className="hover:text-[#ededed] transition-colors">IITM Economics (54)</Link></li>
               <li><Link to="/app/videos" className="hover:text-[#ededed] transition-colors">Video library</Link></li>
               <li><Link to="/app/submissions" className="hover:text-[#ededed] transition-colors">Submissions</Link></li>
             </ul>
@@ -109,16 +62,15 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
                 </Link>
               </li>
               <li><Link to="/app/settings" className="hover:text-[#ededed] transition-colors">Settings</Link></li>
-              <li>
-                <button type="button" onClick={() => setLegalModal('privacy')} className="hover:text-[#ededed] transition-colors text-left">
-                  Privacy policy
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => setLegalModal('terms')} className="hover:text-[#ededed] transition-colors text-left">
-                  Terms of service
-                </button>
-              </li>
+              <li><Link to="/about-us" className="hover:text-[#ededed] transition-colors">About us</Link></li>
+              <li><Link to="/pricing" className="hover:text-[#ededed] transition-colors">Pricing</Link></li>
+              <li><Link to="/privacy-policy" className="hover:text-[#ededed] transition-colors">Privacy policy</Link></li>
+              <li><Link to="/terms-and-conditions" className="hover:text-[#ededed] transition-colors">Terms &amp; conditions</Link></li>
+              <li><Link to="/cancellations-and-refunds" className="hover:text-[#ededed] transition-colors">Cancellations &amp; refunds</Link></li>
+              <li><Link to="/shipping-policy" className="hover:text-[#ededed] transition-colors">Shipping policy</Link></li>
+              <li><Link to="/cookie-policy" className="hover:text-[#ededed] transition-colors">Cookie policy</Link></li>
+              <li><Link to="/grievance-redressal" className="hover:text-[#ededed] transition-colors">Grievance redressal</Link></li>
+              <li><Link to="/contact-us" className="hover:text-[#ededed] transition-colors">Contact us</Link></li>
             </ul>
           </div>
         </div>
@@ -135,7 +87,6 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
             © {CURRENT_YEAR} Coding Task Factory · MIT License
           </p>
         </div>
-        {legalModalNode}
       </footer>
     );
   }
@@ -202,6 +153,8 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
               <li><Link to="/app/ds-course" className="hover:text-[#ededed] transition-colors">Data Science (14)</Link></li>
               <li><Link to="/app/biz-course" className="hover:text-[#ededed] transition-colors">IITM Business (66)</Link></li>
               <li><Link to="/app/agentic-course" className="hover:text-[#ededed] transition-colors">Agentic AI (23)</Link></li>
+              <li><Link to="/app/llm-course" className="hover:text-[#ededed] transition-colors">LLMs from Scratch (43)</Link></li>
+              <li><Link to="/app/econ-course" className="hover:text-[#ededed] transition-colors">IITM Economics (54)</Link></li>
               <li><Link to="/app/videos" className="hover:text-[#ededed] transition-colors">Video library</Link></li>
             </ul>
           </div>
@@ -252,7 +205,8 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
                 </Link>
               </li>
               <li><a href="/#features" className="hover:text-[#ededed] transition-colors">Features</a></li>
-              <li><a href="/#pricing" className="hover:text-[#ededed] transition-colors">Pricing</a></li>
+              <li><Link to="/pricing" className="hover:text-[#ededed] transition-colors">Pricing &amp; plans</Link></li>
+              <li><Link to="/about-us" className="hover:text-[#ededed] transition-colors">About us</Link></li>
             </ul>
           </div>
 
@@ -263,16 +217,14 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
               <li><a href="/#solutions" className="hover:text-[#ededed] transition-colors">Students &amp; bootcamps</a></li>
               <li><a href="/#solutions" className="hover:text-[#ededed] transition-colors">Technical recruiters</a></li>
               <li><a href="/#faq" className="hover:text-[#ededed] transition-colors">FAQ</a></li>
-              <li>
-                <button type="button" onClick={() => setLegalModal('privacy')} className="hover:text-[#ededed] transition-colors text-left">
-                  Privacy policy
-                </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => setLegalModal('terms')} className="hover:text-[#ededed] transition-colors text-left">
-                  Terms of service
-                </button>
-              </li>
+              <li><Link to="/privacy-policy" className="hover:text-[#ededed] transition-colors">Privacy policy</Link></li>
+              <li><Link to="/terms-and-conditions" className="hover:text-[#ededed] transition-colors">Terms &amp; conditions</Link></li>
+              <li><Link to="/cancellations-and-refunds" className="hover:text-[#ededed] transition-colors">Cancellations &amp; refunds</Link></li>
+              <li><Link to="/shipping-policy" className="hover:text-[#ededed] transition-colors">Shipping policy</Link></li>
+              <li><Link to="/cookie-policy" className="hover:text-[#ededed] transition-colors">Cookie policy</Link></li>
+              <li><Link to="/disclaimer" className="hover:text-[#ededed] transition-colors">Disclaimer</Link></li>
+              <li><Link to="/grievance-redressal" className="hover:text-[#ededed] transition-colors">Grievance redressal</Link></li>
+              <li><Link to="/contact-us" className="hover:text-[#ededed] transition-colors">Contact us</Link></li>
             </ul>
           </div>
         </div>
@@ -282,8 +234,6 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
           <p className="font-mono">Python 3 · Node.js · TypeScript · C++20</p>
         </div>
       </div>
-
-      {legalModalNode}
     </footer>
   );
 };

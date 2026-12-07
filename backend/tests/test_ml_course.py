@@ -34,6 +34,16 @@ from app.services.agentic_course_catalog import (  # noqa: E402
     get_agentic_final_exam_questions,
     get_agentic_quiz_bank,
 )
+from app.services.llm_course_catalog import (  # noqa: E402
+    LLM_COURSE_TITLE,
+    get_llm_final_exam_questions,
+    get_llm_quiz_bank,
+)
+from app.services.econ_course_catalog import (  # noqa: E402
+    ECON_COURSE_TITLE,
+    get_econ_final_exam_questions,
+    get_econ_quiz_bank,
+)
 from app.services.ml_course_catalog import (  # noqa: E402
     get_100_quiz_bank,
     get_final_exam_questions,
@@ -785,6 +795,28 @@ def test_ds_course_14_videos_quizzes_capstones_exam_and_certificate(ml_client: T
             get_agentic_final_exam_questions,
             "Stateful LangGraph Router & MCP",
         ),
+        (
+            "/api/llm-course",
+            LLM_COURSE_TITLE,
+            43,
+            6,
+            25,
+            "CTF-LLM-",
+            get_llm_quiz_bank,
+            get_llm_final_exam_questions,
+            "Causal Multi-Head GPT-2 & Alpaca SFT",
+        ),
+        (
+            "/api/econ-course",
+            ECON_COURSE_TITLE,
+            54,
+            6,
+            30,
+            "CTF-ECON-",
+            get_econ_quiz_bank,
+            get_econ_final_exam_questions,
+            "Cournot Duopoly & Two-Sided Platform Pricing",
+        ),
     ],
 )
 def test_biz_and_agentic_courses_end_to_end(
@@ -892,6 +924,8 @@ def test_biz_and_agentic_courses_end_to_end(
         ("ds", "ds-ctf-course-thumbnail.svg"),
         ("biz", "iitm-ctf-biz-thumbnail.svg"),
         ("agentic", "agentic-ctf-course-thumbnail.svg"),
+        ("llm", "llm-ctf-course-thumbnail.svg"),
+        ("econ", "iitm-ctf-econ-thumbnail.svg"),
     ],
 )
 def test_course_share_open_graph_preview_with_thumbnail(

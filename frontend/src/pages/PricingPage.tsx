@@ -1,0 +1,292 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Navbar } from '../components/layout/Navbar';
+import { Footer } from '../components/layout/Footer';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CreditCard,
+  Globe,
+  ShieldCheck,
+} from 'lucide-react';
+
+interface PlanSpec {
+  id: string;
+  name: string;
+  desc: string;
+  monthlyInr: string;
+  annualInr: string;
+  monthlyUsd: string;
+  annualUsd: string;
+  cadence: string;
+  cta: string;
+  ctaTo: string;
+  featured: boolean;
+  perks: string[];
+}
+
+const PLANS: PlanSpec[] = [
+  {
+    id: 'free',
+    name: 'Free',
+    desc: 'Open individual practice across algorithmic tasks & video previews',
+    monthlyInr: '₹0',
+    annualInr: '₹0',
+    monthlyUsd: '$0',
+    annualUsd: '$0',
+    cadence: 'forever',
+    cta: 'Start free',
+    ctaTo: '/register',
+    featured: false,
+    perks: [
+      '368+ curated challenge bank access',
+      '10 AI-generated challenges / month',
+      'Monaco IDE (Python, JS, TS, C++20)',
+      'Global leaderboard & basic analytics',
+    ],
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    desc: 'Full LMS academies, unlimited AI synthesis & verified PDF credentials',
+    monthlyInr: '₹1,499',
+    annualInr: '₹1,199',
+    monthlyUsd: '$19',
+    annualUsd: '$15',
+    cadence: 'per month',
+    cta: 'Upgrade to Pro',
+    ctaTo: '/register',
+    featured: true,
+    perks: [
+      'All 7 LMS Academies (327+ lectures & quizzes)',
+      'Unlimited AI challenge generation & Copilot reviews',
+      'Camera-proctored exams & SHA-256 PDF diplomas',
+      'LinkedIn/IG/FB/WA 1200×630 & 1080×1080 cards',
+      'Custom Google Gemini API key support',
+    ],
+  },
+  {
+    id: 'team',
+    name: 'Team',
+    desc: 'University cohorts, bootcamps & engineering classrooms',
+    monthlyInr: '₹3,999',
+    annualInr: '₹3,199',
+    monthlyUsd: '$49',
+    annualUsd: '$39',
+    cadence: 'per month',
+    cta: 'Choose Team',
+    ctaTo: '/register',
+    featured: false,
+    perks: [
+      'Everything in Pro for up to 20 seats',
+      'Custom timed technical assessment builder',
+      'Cohort analytics & gradebook exports',
+      'Priority email & billing support',
+    ],
+  },
+  {
+    id: 'enterprise',
+    name: 'Enterprise',
+    desc: 'Technical hiring teams & custom Harbor 0.25 benchmark suites',
+    monthlyInr: 'Custom',
+    annualInr: 'Custom',
+    monthlyUsd: 'Custom',
+    annualUsd: 'Custom',
+    cadence: 'annual invoice',
+    cta: 'Contact sales',
+    ctaTo: '/contact-us',
+    featured: false,
+    perks: [
+      'Dedicated sandboxed execution cluster',
+      'ATS workflow integration & webhooks',
+      'Full proctoring audit logs & SLA',
+      'Custom Harbor 0.25 task packages',
+    ],
+  },
+];
+
+export const PricingPage: React.FC = () => {
+  const [annualBilling, setAnnualBilling] = useState(false);
+  const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.title = 'Pricing & Plans — Coding Task Factory';
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#141415] text-[#ededed] flex flex-col">
+      <Navbar />
+
+      <main className="flex-1 pt-24 pb-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#85858b] hover:text-[#ededed] transition-colors"
+            >
+              <ArrowLeft strokeWidth={1.5} className="w-4 h-4" />
+              <span>Back to home</span>
+            </Link>
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#85858b]">
+              <Globe strokeWidth={1.5} className="w-3.5 h-3.5 text-[#4cc38a]" />
+              <span>https://coding-task-factory.vercel.app/pricing</span>
+            </div>
+          </div>
+
+          <header className="rounded-2xl border border-white/[0.08] bg-[#19191b] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <p className="text-xs font-mono text-[#e5a00d]">Transparent SaaS &amp; Academy Pricing</p>
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#ededed]">
+                Plans built for solo developers, cohorts, and hiring teams
+              </h1>
+              <p className="text-sm text-[#a1a1a6] leading-relaxed">
+                Every plan includes instant digital provisioning upon checkout via Razorpay. Cancel anytime before renewal or request an eligible 7-day refund under our published policy.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#141415] border border-white/[0.08]">
+                {(['INR', 'USD'] as const).map((curr) => (
+                  <button
+                    key={curr}
+                    type="button"
+                    onClick={() => setCurrency(curr)}
+                    className={`px-3 py-1.5 text-xs font-mono font-medium rounded-md transition-colors ${
+                      currency === curr
+                        ? 'bg-[#222225] text-[#ededed]'
+                        : 'text-[#85858b] hover:text-[#ededed]'
+                    }`}
+                  >
+                    {curr}
+                  </button>
+                ))}
+              </div>
+
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#141415] border border-white/[0.08]">
+                <button
+                  type="button"
+                  onClick={() => setAnnualBilling(false)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                    !annualBilling ? 'bg-[#222225] text-[#ededed]' : 'text-[#85858b] hover:text-[#ededed]'
+                  }`}
+                >
+                  Monthly
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAnnualBilling(true)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                    annualBilling ? 'bg-[#222225] text-[#ededed]' : 'text-[#85858b] hover:text-[#ededed]'
+                  }`}
+                >
+                  Annual (20% off)
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 tabular-nums">
+            {PLANS.map((plan) => {
+              const displayPrice =
+                currency === 'INR'
+                  ? annualBilling
+                    ? plan.annualInr
+                    : plan.monthlyInr
+                  : annualBilling
+                  ? plan.annualUsd
+                  : plan.monthlyUsd;
+
+              return (
+                <div
+                  key={plan.id}
+                  className={`p-6 rounded-xl bg-[#19191b] border flex flex-col justify-between ${
+                    plan.featured ? 'border-[#e5a00d]/55' : 'border-white/[0.08]'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-base font-medium text-[#ededed]">{plan.name}</h2>
+                      {plan.featured && (
+                        <span className="font-mono text-xs text-[#e5a00d]">Recommended</span>
+                      )}
+                    </div>
+                    <p className="text-xs text-[#85858b] mt-1 leading-relaxed">{plan.desc}</p>
+                    <div className="mt-5 mb-6 flex items-baseline gap-1.5">
+                      <span className="text-3xl font-medium text-[#ededed] font-mono">
+                        {displayPrice}
+                      </span>
+                      <span className="text-xs text-[#85858b]">/ {plan.cadence}</span>
+                    </div>
+                    <ul className="space-y-2.5 text-xs text-[#a1a1a6]">
+                      {plan.perks.map((perk) => (
+                        <li key={perk} className="flex items-start gap-2">
+                          <Check
+                            strokeWidth={1.5}
+                            className="w-3.5 h-3.5 text-[#4cc38a] shrink-0 mt-0.5"
+                          />
+                          <span>{perk}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    to={plan.ctaTo}
+                    className={`mt-8 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-medium text-xs transition-colors ${
+                      plan.featured
+                        ? 'bg-[#ededed] hover:bg-white text-[#141415]'
+                        : 'bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08]'
+                    }`}
+                  >
+                    <span>{plan.cta}</span>
+                    <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              );
+            })}
+          </section>
+
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-xl border border-white/[0.08] bg-[#19191b] p-6 space-y-2.5">
+              <div className="flex items-center gap-2 text-sm font-medium text-[#ededed]">
+                <CreditCard strokeWidth={1.5} className="w-4 h-4 text-[#e5a00d]" />
+                <span>Payment Gateway &amp; Tax Disclosure</span>
+              </div>
+              <p className="text-xs text-[#a1a1a6] leading-relaxed">
+                Payments are processed via Razorpay (UPI, RuPay, Visa, Mastercard, Netbanking). Any applicable statutory taxes (such as GST in India) are itemized prior to checkout confirmation.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/[0.08] bg-[#19191b] p-6 space-y-2.5">
+              <div className="flex items-center gap-2 text-sm font-medium text-[#ededed]">
+                <ShieldCheck strokeWidth={1.5} className="w-4 h-4 text-[#4cc38a]" />
+                <span>Linked Compliance Policies</span>
+              </div>
+              <div className="flex flex-wrap gap-3 text-xs text-[#a1a1a6] pt-1">
+                <Link to="/terms-and-conditions" className="hover:text-[#ededed] underline underline-offset-4">
+                  Terms &amp; Conditions
+                </Link>
+                <Link to="/privacy-policy" className="hover:text-[#ededed] underline underline-offset-4">
+                  Privacy Policy
+                </Link>
+                <Link to="/cancellations-and-refunds" className="hover:text-[#ededed] underline underline-offset-4">
+                  Cancellations &amp; Refunds
+                </Link>
+                <Link to="/shipping-policy" className="hover:text-[#ededed] underline underline-offset-4">
+                  Shipping Policy
+                </Link>
+                <Link to="/grievance-redressal" className="hover:text-[#ededed] underline underline-offset-4">
+                  Grievance Redressal
+                </Link>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+};

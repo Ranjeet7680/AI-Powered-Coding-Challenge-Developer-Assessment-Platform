@@ -73,6 +73,8 @@ const NAV_SECTIONS: NavSectionConfig[] = [
       { name: 'Data Science', path: '/app/ds-course', icon: BarChart3, meta: '14' },
       { name: 'IITM Business', path: '/app/biz-course', icon: Briefcase, meta: '66' },
       { name: 'Agentic AI', path: '/app/agentic-course', icon: Cpu, meta: '23' },
+      { name: 'LLMs from Scratch', path: '/app/llm-course', icon: Layers, meta: '43' },
+      { name: 'IITM Economics', path: '/app/econ-course', icon: Briefcase, meta: '54' },
       { name: 'Video library', path: '/app/videos', icon: Video },
     ],
   },

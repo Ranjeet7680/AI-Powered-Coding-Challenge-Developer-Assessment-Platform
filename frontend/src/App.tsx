@@ -44,6 +44,12 @@ const BizCoursePage = lazy(() =>
 const AgenticCoursePage = lazy(() =>
   import('./pages/MLCoursePage').then((m) => ({ default: m.AgenticCoursePage }))
 );
+const LLMCoursePage = lazy(() =>
+  import('./pages/MLCoursePage').then((m) => ({ default: m.LLMCoursePage }))
+);
+const EconCoursePage = lazy(() =>
+  import('./pages/MLCoursePage').then((m) => ({ default: m.EconCoursePage }))
+);
 const LMSHubPage = lazy(() =>
   import('./pages/LMSHubPage').then((m) => ({ default: m.LMSHubPage }))
 );
@@ -54,6 +60,12 @@ const VerifyCertificatePage = lazy(() =>
   import('./pages/VerifyCertificatePage').then((m) => ({ default: m.VerifyCertificatePage }))
 );
 const WikiPage = lazy(() => import('./pages/WikiPage').then((m) => ({ default: m.WikiPage })));
+const LegalPolicyPage = lazy(() =>
+  import('./pages/LegalPolicyPage').then((m) => ({ default: m.LegalPolicyPage }))
+);
+const PricingPage = lazy(() =>
+  import('./pages/PricingPage').then((m) => ({ default: m.PricingPage }))
+);
 
 const CourseShareRedirect: React.FC = () => {
   const { track } = useParams<{ track?: string }>();
@@ -98,6 +110,24 @@ export const App: React.FC = () => {
                 <Route path="/share/course/:track" element={<CourseShareRedirect />} />
                 <Route path="/wiki" element={<WikiPage />} />
                 <Route path="/wiki/:section" element={<WikiPage />} />
+                <Route path="/privacy-policy" element={<LegalPolicyPage policy="privacy" />} />
+                <Route path="/privacy" element={<LegalPolicyPage policy="privacy" />} />
+                <Route path="/terms-and-conditions" element={<LegalPolicyPage policy="terms" />} />
+                <Route path="/terms" element={<LegalPolicyPage policy="terms" />} />
+                <Route path="/cancellations-and-refunds" element={<LegalPolicyPage policy="refunds" />} />
+                <Route path="/refund-policy" element={<LegalPolicyPage policy="refunds" />} />
+                <Route path="/shipping-policy" element={<LegalPolicyPage policy="shipping" />} />
+                <Route path="/shipping" element={<LegalPolicyPage policy="shipping" />} />
+                <Route path="/contact-us" element={<LegalPolicyPage policy="contact" />} />
+                <Route path="/contact" element={<LegalPolicyPage policy="contact" />} />
+                <Route path="/about-us" element={<LegalPolicyPage policy="about" />} />
+                <Route path="/about" element={<LegalPolicyPage policy="about" />} />
+                <Route path="/cookie-policy" element={<LegalPolicyPage policy="cookies" />} />
+                <Route path="/cookies" element={<LegalPolicyPage policy="cookies" />} />
+                <Route path="/disclaimer" element={<LegalPolicyPage policy="disclaimer" />} />
+                <Route path="/grievance-redressal" element={<LegalPolicyPage policy="grievance" />} />
+                <Route path="/grievance" element={<LegalPolicyPage policy="grievance" />} />
+                <Route path="/pricing" element={<PricingPage />} />
                 <Route
                   path="/onboarding"
                   element={
@@ -130,6 +160,10 @@ export const App: React.FC = () => {
                   <Route path="biz-course/:lessonId" element={<BizCoursePage />} />
                   <Route path="agentic-course" element={<AgenticCoursePage />} />
                   <Route path="agentic-course/:lessonId" element={<AgenticCoursePage />} />
+                  <Route path="llm-course" element={<LLMCoursePage />} />
+                  <Route path="llm-course/:lessonId" element={<LLMCoursePage />} />
+                  <Route path="econ-course" element={<EconCoursePage />} />
+                  <Route path="econ-course/:lessonId" element={<EconCoursePage />} />
                   <Route path="videos" element={<VideosPage />} />
                   <Route path="videos/:videoId" element={<WatchVideoPage />} />
                   <Route path="generator" element={<GeneratorPage />} />

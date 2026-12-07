@@ -59,6 +59,20 @@ CATEGORY_SKILLS_MAP: Dict[str, List[str]] = {
         "Model Context Protocol (MCP)",
         "OpenAI Agents SDK & Cloud Tools",
     ],
+    "Large Language Models & Transformers": [
+        "BPE Tokenization & Embeddings",
+        "Causal & Multi-Head Attention",
+        "GPT-2 Transformer Architecture",
+        "Pre-Training Loop & Decoding",
+        "Classification & Alpaca Fine-Tuning",
+    ],
+    "Managerial Economics & Market Strategy": [
+        "Opportunity Cost & Marginal Analysis",
+        "Cost Minimization & Supply",
+        "Consumer Utility & Elasticity",
+        "Monopoly, Oligopoly & Game Theory",
+        "Risk, Asymmetric Info & Platforms",
+    ],
     "Enterprise Technical Assessment": [
         "Timed Problem Solving",
         "Edge-Case Resilience",
@@ -93,6 +107,10 @@ def default_certificate_metadata(
             skills = CATEGORY_SKILLS_MAP["Entrepreneurial & Business Analytics"]
         elif "agentic" in lowered or "mcp" in lowered or "langgraph" in lowered:
             skills = CATEGORY_SKILLS_MAP["Agentic AI & MCP Systems"]
+        elif "llm" in lowered or "gpt" in lowered or "transformer" in lowered:
+            skills = CATEGORY_SKILLS_MAP["Large Language Models & Transformers"]
+        elif "managerial economics" in lowered or "economics" in lowered or "oligopoly" in lowered:
+            skills = CATEGORY_SKILLS_MAP["Managerial Economics & Market Strategy"]
         elif "data science" in lowered or "big data" in lowered or "pandas" in lowered:
             skills = CATEGORY_SKILLS_MAP["Data Science & Big Data Analytics"]
         elif "ai" in lowered or "ml" in lowered or "machine" in lowered:
