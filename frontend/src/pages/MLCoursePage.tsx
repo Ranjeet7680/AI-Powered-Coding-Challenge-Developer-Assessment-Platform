@@ -911,13 +911,13 @@ const CourseLMSView: React.FC<{ track: CourseTrack }> = ({ track }) => {
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex flex-wrap items-center gap-1 bg-[#141415] p-1 rounded-lg border border-white/[0.08] text-xs">
+        <div className="flex flex-wrap items-center gap-3 min-w-0 max-w-full">
+          <div className="min-w-0 max-w-full overflow-x-auto no-scrollbar flex items-center gap-1 bg-[#141415] p-1 rounded-lg border border-white/[0.08] text-xs tabular-nums">
             {COURSE_TRACK_ORDER.map((id) => (
               <Link
                 key={id}
                 to={COURSE_TRACK_META[id].learnBasePath}
-                className={`px-2 py-1 rounded-md font-medium transition-colors whitespace-nowrap ${
+                className={`shrink-0 px-2 py-1 rounded-md font-medium transition-colors whitespace-nowrap ${
                   track === id ? 'bg-[#ededed] text-[#141415]' : 'text-[#85858b] hover:text-[#ededed]'
                 }`}
               >

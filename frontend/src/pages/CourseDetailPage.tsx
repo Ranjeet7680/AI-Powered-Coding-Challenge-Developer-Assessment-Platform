@@ -99,7 +99,7 @@ export const CourseDetailPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <Link
           to="/app/lms"
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#85858b] hover:text-[#ededed] transition-colors shrink-0 whitespace-nowrap"
@@ -107,12 +107,12 @@ export const CourseDetailPage: React.FC = () => {
           <ArrowLeft strokeWidth={1.5} className="w-4 h-4" />
           <span>All courses</span>
         </Link>
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#19191b] border border-white/[0.08] text-xs font-mono tabular-nums">
+        <div className="min-w-0 max-w-full overflow-x-auto no-scrollbar flex items-center gap-1 p-1 rounded-lg bg-[#19191b] border border-white/[0.08] text-xs font-mono tabular-nums">
           {COURSE_TRACK_ORDER.map((id) => (
             <Link
               key={id}
               to={COURSE_TRACK_META[id].lmsDetailPath}
-              className={`px-2.5 py-1 rounded-md transition-colors whitespace-nowrap border ${
+              className={`shrink-0 px-2.5 py-1 rounded-md transition-colors whitespace-nowrap border ${
                 track === id
                   ? 'bg-[#222225] text-[#ededed] border-[#e5a00d]/50'
                   : 'text-[#85858b] hover:text-[#ededed] border-transparent'

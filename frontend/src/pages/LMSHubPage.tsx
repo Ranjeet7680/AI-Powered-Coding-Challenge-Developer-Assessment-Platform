@@ -147,7 +147,7 @@ export const LMSHubPage: React.FC = () => {
           <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pb-1 tabular-nums">
             {FLOW_STAGES.map((stage, idx) => (
               <React.Fragment key={stage}>
-                <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#141415] border border-white/[0.08] text-xs text-[#a1a1a6] whitespace-nowrap">
+                <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#141415] border border-white/[0.08] hover:border-white/[0.16] text-xs text-[#a1a1a6] hover:text-[#ededed] transition-colors whitespace-nowrap">
                   <span className="font-mono text-[#85858b]">{idx + 1}.</span>
                   <span>{stage}</span>
                 </span>
@@ -161,18 +161,39 @@ export const LMSHubPage: React.FC = () => {
       </motion.div>
 
       {/* Filter & Search Bar */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#19191b] p-4">
-        <div className="relative flex-1 min-w-[220px]">
-          <Search strokeWidth={1.5} className="w-4 h-4 text-[#85858b] absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search courses"
-            className="w-full h-9 pl-9 pr-4 rounded-lg bg-[#141415] border border-white/[0.08] focus:border-[#e5a00d] focus:outline-none text-xs sm:text-sm text-[#ededed] placeholder-[#85858b]"
-          />
+      <div className="space-y-3 rounded-xl border border-white/[0.08] bg-[#19191b] p-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative flex-1 max-w-md">
+            <Search strokeWidth={1.5} className="w-4 h-4 text-[#85858b] absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search courses by title, instructor, or topic"
+              className="w-full h-9 pl-9 pr-4 rounded-lg bg-[#141415] border border-white/[0.08] focus:border-[#e5a00d] focus:outline-none text-xs sm:text-sm text-[#ededed] placeholder-[#85858b] transition-colors"
+            />
+          </div>
+          <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 text-xs font-mono tabular-nums">
+            {(query.trim().length > 0 || filterTrack !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setFilterTrack('all');
+                }}
+                className="text-[#e5a00d] hover:text-[#ededed] transition-colors"
+              >
+                Reset filters
+              </button>
+            )}
+            <span className="text-[#85858b]">
+              {filterTrack === 'all'
+                ? `${COURSE_TRACK_ORDER.length} active tracks`
+                : COURSE_TRACK_META[filterTrack].switcherLabel}
+            </span>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-1 p-1 rounded-lg bg-[#141415] border border-white/[0.08]">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-[#141415] border border-white/[0.08] overflow-x-auto no-scrollbar">
           {[
             { id: 'all' as const, label: `All tracks (${COURSE_TRACK_ORDER.length})` },
             ...COURSE_TRACK_ORDER.map((id) => ({
@@ -184,7 +205,7 @@ export const LMSHubPage: React.FC = () => {
               key={pill.id}
               type="button"
               onClick={() => setFilterTrack(pill.id)}
-              className={`relative px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors tabular-nums whitespace-nowrap border ${
+              className={`relative shrink-0 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors tabular-nums whitespace-nowrap border ${
                 filterTrack === pill.id
                   ? 'text-[#ededed] border-[#e5a00d]/45'
                   : 'text-[#85858b] hover:text-[#ededed] border-transparent'
