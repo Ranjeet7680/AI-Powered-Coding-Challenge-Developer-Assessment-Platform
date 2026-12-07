@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
@@ -32,6 +33,8 @@ interface HubCourseEntry {
   overview: MLCourseOverview;
   reviews: MLCourseReviewsOverview | null;
 }
+
+const EASE_UI = [0.22, 1, 0.36, 1] as const;
 
 const FLOW_STAGES = [
   'Course overview',
@@ -100,7 +103,12 @@ export const LMSHubPage: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="rounded-xl border border-white/[0.08] bg-[#19191b] p-6 space-y-5">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28, ease: EASE_UI }}
+        className="rounded-xl border border-white/[0.08] bg-[#19191b] p-6 space-y-5"
+      >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-3xl">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-[#e5a00d]">
@@ -150,7 +158,7 @@ export const LMSHubPage: React.FC = () => {
             ))}
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Filter & Search Bar */}
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#19191b] p-4">
@@ -176,13 +184,20 @@ export const LMSHubPage: React.FC = () => {
               key={pill.id}
               type="button"
               onClick={() => setFilterTrack(pill.id)}
-              className={`px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors tabular-nums whitespace-nowrap border ${
+              className={`relative px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors tabular-nums whitespace-nowrap border ${
                 filterTrack === pill.id
-                  ? 'bg-[#222225] text-[#ededed] border-[#e5a00d]/45'
+                  ? 'text-[#ededed] border-[#e5a00d]/45'
                   : 'text-[#85858b] hover:text-[#ededed] border-transparent'
               }`}
             >
-              {pill.label}
+              {filterTrack === pill.id && (
+                <motion.span
+                  layoutId="lms-hub-filter-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-md bg-[#222225] -z-0"
+                />
+              )}
+              <span className="relative z-10">{pill.label}</span>
             </button>
           ))}
         </div>
@@ -197,7 +212,7 @@ export const LMSHubPage: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 tabular-nums">
-          {filtered.map((entry) => {
+          {filtered.map((entry, idx) => {
             const ov = entry.overview;
             const completedCount = ov.progress?.completed_lessons?.length || 0;
             const totalLessons = ov.total_lessons;
@@ -209,9 +224,13 @@ export const LMSHubPage: React.FC = () => {
             const learnPath = meta.learnBasePath;
 
             return (
-              <div
+              <motion.div
                 key={ov.id}
-                className="rounded-xl border border-white/[0.08] hover:border-white/[0.14] overflow-hidden bg-[#19191b] flex flex-col justify-between transition-colors"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.26, delay: Math.min(idx * 0.04, 0.28), ease: EASE_UI }}
+                whileHover={{ y: -3 }}
+                className="rounded-xl border border-white/[0.08] hover:border-white/[0.16] overflow-hidden bg-[#19191b] flex flex-col justify-between transition-colors shadow-sm hover:shadow-lg hover:shadow-black/30"
               >
                 <div>
                   <Link
@@ -274,9 +293,11 @@ export const LMSHubPage: React.FC = () => {
                         <span className="font-mono text-[#4cc38a]">{progressPct}%</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-[#222225] overflow-hidden">
-                        <div
-                          className="h-full bg-[#e5a00d] transition-all duration-300"
-                          style={{ width: `${progressPct}%` }}
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${progressPct}%` }}
+                          transition={{ duration: 0.55, ease: EASE_UI }}
+                          className="h-full bg-[#e5a00d]"
                         />
                       </div>
                     </div>
@@ -308,7 +329,7 @@ export const LMSHubPage: React.FC = () => {
                     variant="compact"
                   />
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import {
@@ -559,7 +560,13 @@ export const LegalPolicyPage: React.FC<{ policy: PolicyPageType }> = ({ policy }
             </aside>
 
             {/* Policy Document Body */}
-            <article className="lg:col-span-8 xl:col-span-9 rounded-2xl border border-white/[0.08] bg-[#19191b] p-6 sm:p-8 space-y-8">
+            <motion.article
+              key={policy}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-8 xl:col-span-9 rounded-2xl border border-white/[0.08] bg-[#19191b] p-6 sm:p-8 space-y-8"
+            >
               <header className="space-y-4 border-b border-white/[0.08] pb-6">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#141415] border border-white/[0.08] text-xs font-mono text-[#e5a00d]">
@@ -619,7 +626,7 @@ export const LegalPolicyPage: React.FC<{ policy: PolicyPageType }> = ({ policy }
                   </section>
                 ))}
               </div>
-            </article>
+            </motion.article>
           </div>
         </div>
       </main>

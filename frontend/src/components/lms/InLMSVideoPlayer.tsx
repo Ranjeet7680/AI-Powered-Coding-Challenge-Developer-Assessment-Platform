@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   CheckCircle2,
   Lock,
@@ -163,102 +164,131 @@ export const InLMSVideoPlayer: React.FC<InLMSVideoPlayerProps> = ({
       className="rounded-xl overflow-hidden bg-[#0f0f10] border border-white/[0.08]"
     >
       <div className="relative aspect-video w-full overflow-hidden bg-[#0f0f10]">
-        {!isPlaying ? (
-          <button
-            type="button"
-            onClick={() => setIsPlaying(true)}
-            className="relative w-full h-full group text-left block focus:outline-none"
-            aria-label={`Play Lecture #${lesson.order}: ${lesson.title} inside LMS`}
-          >
-            {/* Darkened, softly blurred cover so bright slides never collide with white headline */}
-            <img
-              src={lesson.thumbnail_url}
-              alt={lesson.title}
-              className="w-full h-full object-cover opacity-25 blur-[2px] scale-105 group-hover:opacity-35 transition-all duration-300"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f10] via-[#141415]/80 to-[#0f0f10]/85" />
+        <AnimatePresence mode="wait">
+          {!isPlaying ? (
+            <motion.button
+              key="poster"
+              type="button"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, scale: 0.99 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsPlaying(true)}
+              className="relative w-full h-full group text-left block focus:outline-none"
+              aria-label={`Play Lecture #${lesson.order}: ${lesson.title} inside LMS`}
+            >
+              {/* Darkened, softly blurred cover so bright slides never collide with white headline */}
+              <img
+                src={lesson.thumbnail_url}
+                alt={lesson.title}
+                className="w-full h-full object-cover opacity-25 blur-[2px] scale-105 group-hover:opacity-35 transition-all duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f10] via-[#141415]/80 to-[#0f0f10]/85" />
 
-            {/* Top Bar Inside Cover */}
-            <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#141415]/95 border border-white/[0.10] text-xs font-medium text-[#ededed] tabular-nums">
-                <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    (accentDot ?? isDL) ? 'bg-[#e5a00d]' : 'bg-[#ededed]/60'
-                  }`}
-                />
-                {badgeText}
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#141415]/95 border border-white/[0.10] text-[11px] font-mono text-[#a1a1a6]">
-                <Lock className="w-3 h-3 text-[#4cc38a]" strokeWidth={1.5} />
-                {playerModeLabel}
-              </span>
-            </div>
-
-            {/* Center Play Trigger */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center gap-3.5">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center bg-[#ededed] text-[#141415] shadow-xl shadow-black/50 ring-4 ring-white/10 group-hover:bg-[#e5a00d] group-hover:scale-105 transition-all">
-                <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-current ml-0.5" strokeWidth={1.5} />
-              </div>
-              <div className="space-y-1.5 max-w-xl">
-                <div className="text-xs font-mono text-[#e5a00d] tracking-wide">
-                  Stream inside classroom
-                </div>
-                <div className="text-sm sm:text-lg font-semibold text-[#ededed] line-clamp-2 drop-shadow-sm">
-                  {lesson.title}
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Readiness Strip */}
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-[#a1a1a6] px-3 py-2 rounded-lg bg-[#141415]/95 border border-white/[0.08]">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#4cc38a]" strokeWidth={1.5} />
-                Privacy-enhanced classroom embed without external redirects
-              </span>
-              {isCompleted && (
-                <span className="inline-flex items-center gap-1 text-[#4cc38a] font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  Watched
+              {/* Top Bar Inside Cover */}
+              <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#141415]/95 border border-white/[0.10] text-xs font-medium text-[#ededed] tabular-nums">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      (accentDot ?? isDL) ? 'bg-[#e5a00d]' : 'bg-[#ededed]/60'
+                    }`}
+                  />
+                  {badgeText}
                 </span>
-              )}
-            </div>
-          </button>
-        ) : (
-          <>
-            <iframe
-              ref={iframeRef}
-              key={lesson.video_id}
-              src={embedSrc}
-              title={lesson.title}
-              onLoad={handleIframeLoad}
-              className="w-full h-full"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-              allowFullScreen
-            />
-            {/* Top shield masking YouTube channel header & top-right share/copy links so learners stay in-LMS */}
-            <div className="absolute top-0 left-0 right-0 h-12 bg-gradient-to-b from-[#0f0f10]/95 via-[#0f0f10]/70 to-transparent px-3 flex items-center justify-between gap-2 select-none">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e5a00d] shrink-0" />
-                <span className="text-xs font-medium text-[#ededed] truncate">
-                  {lesson.title}
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#141415]/95 border border-white/[0.10] text-[11px] font-mono text-[#a1a1a6]">
+                  <Lock className="w-3 h-3 text-[#4cc38a]" strokeWidth={1.5} />
+                  {playerModeLabel}
                 </span>
               </div>
-              <div
-                className="px-2.5 py-1 rounded-md bg-[#141415]/95 border border-white/[0.12] text-[11px] font-mono text-[#a1a1a6] flex items-center gap-1.5 shrink-0"
-                title="Playback locked inside LMS classroom"
-              >
-                <Lock className="w-3 h-3 text-[#4cc38a]" strokeWidth={1.5} />
-                {streamTag}
+
+              {/* Center Play Trigger */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center gap-3.5">
+                <motion.div
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center bg-[#ededed] text-[#141415] shadow-xl shadow-black/50 ring-4 ring-white/10 group-hover:bg-[#e5a00d] transition-colors"
+                >
+                  <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-current ml-0.5" strokeWidth={1.5} />
+                </motion.div>
+                <div className="space-y-1.5 max-w-xl">
+                  <div className="text-xs font-mono text-[#e5a00d] tracking-wide">
+                    Stream inside classroom
+                  </div>
+                  <div className="text-sm sm:text-lg font-semibold text-[#ededed] line-clamp-2 drop-shadow-sm">
+                    {lesson.title}
+                  </div>
+                </div>
               </div>
-            </div>
-          </>
-        )}
+
+              {/* Bottom Readiness Strip */}
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-[#a1a1a6] px-3 py-2 rounded-lg bg-[#141415]/95 border border-white/[0.08]">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#4cc38a]" strokeWidth={1.5} />
+                  Privacy-enhanced classroom embed without external redirects
+                </span>
+                {isCompleted && (
+                  <span className="inline-flex items-center gap-1 text-[#4cc38a] font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Watched
+                  </span>
+                )}
+              </div>
+            </motion.button>
+          ) : (
+            <motion.div
+              key="stream"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.25 }}
+              className="relative w-full h-full"
+            >
+              <iframe
+                ref={iframeRef}
+                key={lesson.video_id}
+                src={embedSrc}
+                title={lesson.title}
+                onLoad={handleIframeLoad}
+                className="w-full h-full"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                allowFullScreen
+              />
+              {/* Top shield masking YouTube channel header & top-right share/copy links so learners stay in-LMS */}
+              <div className="absolute top-0 left-0 right-0 h-12 bg-gradient-to-b from-[#0f0f10]/95 via-[#0f0f10]/70 to-transparent px-3 flex items-center justify-between gap-2 select-none">
+                <div className="flex items-center gap-2 min-w-0">
+                  <motion.span
+                    animate={{ opacity: [1, 0.35, 1] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                    className="w-1.5 h-1.5 rounded-full bg-[#4cc38a] shrink-0"
+                  />
+                  <span className="text-xs font-medium text-[#ededed] truncate">
+                    {lesson.title}
+                  </span>
+                </div>
+                <div
+                  className="px-2.5 py-1 rounded-md bg-[#141415]/95 border border-white/[0.12] text-[11px] font-mono text-[#a1a1a6] flex items-center gap-1.5 shrink-0"
+                  title="Playback locked inside LMS classroom"
+                >
+                  <Lock className="w-3 h-3 text-[#4cc38a]" strokeWidth={1.5} />
+                  {streamTag}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Integrated LMS Playback Control Bar */}
-      {isPlaying && (
-        <div className="px-3.5 py-2.5 bg-[#141415] border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <AnimatePresence>
+        {isPlaying && (
+          <motion.div
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.2 }}
+            className="px-3.5 py-2.5 bg-[#141415] border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs"
+          >
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -333,8 +363,9 @@ export const InLMSVideoPlayer: React.FC<InLMSVideoPlayerProps> = ({
               </button>
             )}
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,6 +28,8 @@ import {
 } from '../constants/courseTracks';
 import { CourseShareButton } from '../components/lms/CourseShareButton';
 import { syncCourseOpenGraphMeta } from '../utils/courseShare';
+
+const EASE_UI = [0.22, 1, 0.36, 1] as const;
 
 export const CourseDetailPage: React.FC = () => {
   const { track: routeTrack } = useParams<{ track?: string }>();
@@ -122,7 +125,12 @@ export const CourseDetailPage: React.FC = () => {
       </div>
 
       {/* Hero Card */}
-      <div className="rounded-xl border border-white/[0.08] bg-[#19191b] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.28, ease: EASE_UI }}
+        className="rounded-xl border border-white/[0.08] bg-[#19191b] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      >
         <div className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
             <span className="text-[#e5a00d]">
@@ -193,7 +201,7 @@ export const CourseDetailPage: React.FC = () => {
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
 
       {/* Main Content + Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -280,35 +288,43 @@ export const CourseDetailPage: React.FC = () => {
                       )}
                     </button>
 
-                    {isOpen && (
-                      <div className="border-t border-white/[0.08] bg-[#141415] divide-y divide-white/[0.06]">
-                        {modLessons.map((lesson) => {
-                          const done = completed.includes(lesson.id);
-                          return (
-                            <Link
-                              key={lesson.id}
-                              to={`${learnBasePath}/${lesson.id}`}
-                              className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#222225]/60 transition-colors group"
-                            >
-                              <div className="flex items-center gap-3 min-w-0">
-                                {done ? (
-                                  <CheckCircle2 strokeWidth={1.5} className="w-4 h-4 text-[#4cc38a] shrink-0" />
-                                ) : (
-                                  <PlayCircle strokeWidth={1.5} className="w-4 h-4 text-[#85858b] group-hover:text-[#ededed] shrink-0" />
-                                )}
-                                <span className="text-xs text-[#a1a1a6] group-hover:text-[#ededed] truncate tabular-nums">
-                                  #{lesson.order}. {lesson.title}
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-[#85858b] tabular-nums">
-                                <span>{lesson.duration_label}</span>
-                                <span className="text-[#a1a1a6]">Quiz</span>
-                              </div>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    )}
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: EASE_UI }}
+                          className="overflow-hidden border-t border-white/[0.08] bg-[#141415] divide-y divide-white/[0.06]"
+                        >
+                          {modLessons.map((lesson) => {
+                            const done = completed.includes(lesson.id);
+                            return (
+                              <Link
+                                key={lesson.id}
+                                to={`${learnBasePath}/${lesson.id}`}
+                                className="px-5 py-3 flex items-center justify-between gap-3 hover:bg-[#222225]/60 transition-colors group"
+                              >
+                                <div className="flex items-center gap-3 min-w-0">
+                                  {done ? (
+                                    <CheckCircle2 strokeWidth={1.5} className="w-4 h-4 text-[#4cc38a] shrink-0" />
+                                  ) : (
+                                    <PlayCircle strokeWidth={1.5} className="w-4 h-4 text-[#85858b] group-hover:text-[#ededed] shrink-0" />
+                                  )}
+                                  <span className="text-xs text-[#a1a1a6] group-hover:text-[#ededed] truncate tabular-nums">
+                                    #{lesson.order}. {lesson.title}
+                                  </span>
+                                </div>
+                                <div className="flex items-center gap-2 shrink-0 text-xs font-mono text-[#85858b] tabular-nums">
+                                  <span>{lesson.duration_label}</span>
+                                  <span className="text-[#a1a1a6]">Quiz</span>
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               })}
@@ -354,7 +370,12 @@ export const CourseDetailPage: React.FC = () => {
               <span className="font-mono text-[#ededed]">{completionPct}%</span>
             </div>
             <div className="h-1.5 rounded-full bg-[#222225] overflow-hidden">
-              <div className="h-full bg-[#e5a00d]" style={{ width: `${completionPct}%` }} />
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${completionPct}%` }}
+                transition={{ duration: 0.55, ease: EASE_UI }}
+                className="h-full bg-[#e5a00d]"
+              />
             </div>
           </div>
 

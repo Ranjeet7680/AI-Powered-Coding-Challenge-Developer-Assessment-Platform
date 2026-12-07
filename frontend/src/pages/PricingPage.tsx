@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import {
@@ -188,7 +189,7 @@ export const PricingPage: React.FC = () => {
           </header>
 
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 tabular-nums">
-            {PLANS.map((plan) => {
+            {PLANS.map((plan, idx) => {
               const displayPrice =
                 currency === 'INR'
                   ? annualBilling
@@ -199,10 +200,14 @@ export const PricingPage: React.FC = () => {
                   : plan.monthlyUsd;
 
               return (
-                <div
+                <motion.div
                   key={plan.id}
-                  className={`p-6 rounded-xl bg-[#19191b] border flex flex-col justify-between ${
-                    plan.featured ? 'border-[#e5a00d]/55' : 'border-white/[0.08]'
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -3 }}
+                  className={`p-6 rounded-xl bg-[#19191b] border flex flex-col justify-between transition-colors ${
+                    plan.featured ? 'border-[#e5a00d]/55' : 'border-white/[0.08] hover:border-white/[0.16]'
                   }`}
                 >
                   <div>
@@ -243,7 +248,7 @@ export const PricingPage: React.FC = () => {
                     <span>{plan.cta}</span>
                     <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5" />
                   </Link>
-                </div>
+                </motion.div>
               );
             })}
           </section>

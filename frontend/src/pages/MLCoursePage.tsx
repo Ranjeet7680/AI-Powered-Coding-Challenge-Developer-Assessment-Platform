@@ -1035,52 +1035,79 @@ const CourseLMSView: React.FC<{ track: CourseTrack }> = ({ track }) => {
                 <button
                   type="button"
                   onClick={() => openLessonStage(activeLesson, 'watch')}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`relative shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     pageStage === 'watch'
-                      ? 'bg-[#ededed] text-[#141415]'
+                      ? 'text-[#141415]'
                       : 'bg-[#141415] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed]'
                   }`}
                 >
-                  <PlayCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  Step 1: Watch video
-                  {isLessonCompleted && (
-                    <CheckCircle2
-                      className={`w-3.5 h-3.5 ${pageStage === 'watch' ? 'text-[#141415]' : 'text-[#4cc38a]'}`}
-                      strokeWidth={1.5}
+                  {pageStage === 'watch' && (
+                    <motion.span
+                      layoutId="lecture-step-pill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                      className="absolute inset-0 rounded-lg bg-[#ededed]"
                     />
                   )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <PlayCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Step 1: Watch video
+                    {isLessonCompleted && (
+                      <CheckCircle2
+                        className={`w-3.5 h-3.5 ${pageStage === 'watch' ? 'text-[#141415]' : 'text-[#4cc38a]'}`}
+                        strokeWidth={1.5}
+                      />
+                    )}
+                  </span>
                 </button>
                 <ArrowRight className="w-3.5 h-3.5 text-[#85858b] shrink-0" strokeWidth={1.5} />
                 <button
                   type="button"
                   onClick={() => openLessonStage(activeLesson, 'notes')}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`relative shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     pageStage === 'notes'
-                      ? 'bg-[#ededed] text-[#141415]'
+                      ? 'text-[#141415]'
                       : 'bg-[#141415] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed]'
                   }`}
                 >
-                  <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  Step 2: Study notes &amp; code
+                  {pageStage === 'notes' && (
+                    <motion.span
+                      layoutId="lecture-step-pill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                      className="absolute inset-0 rounded-lg bg-[#ededed]"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Step 2: Study notes &amp; code
+                  </span>
                 </button>
                 <ArrowRight className="w-3.5 h-3.5 text-[#85858b] shrink-0" strokeWidth={1.5} />
                 <button
                   type="button"
                   onClick={() => openLessonStage(activeLesson, 'quiz')}
-                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors tabular-nums ${
+                  className={`relative shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors tabular-nums ${
                     pageStage === 'quiz'
-                      ? 'bg-[#ededed] text-[#141415]'
+                      ? 'text-[#141415]'
                       : 'bg-[#141415] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed]'
                   }`}
                 >
-                  <HelpCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
-                  Step 3: Solve quiz #{activeLesson.order}
-                  {activeQuizRecord?.correct && (
-                    <CheckCircle2
-                      className={`w-3.5 h-3.5 ${pageStage === 'quiz' ? 'text-[#141415]' : 'text-[#4cc38a]'}`}
-                      strokeWidth={1.5}
+                  {pageStage === 'quiz' && (
+                    <motion.span
+                      layoutId="lecture-step-pill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                      className="absolute inset-0 rounded-lg bg-[#ededed]"
                     />
                   )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <HelpCircle className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    Step 3: Solve quiz #{activeLesson.order}
+                    {activeQuizRecord?.correct && (
+                      <CheckCircle2
+                        className={`w-3.5 h-3.5 ${pageStage === 'quiz' ? 'text-[#141415]' : 'text-[#4cc38a]'}`}
+                        strokeWidth={1.5}
+                      />
+                    )}
+                  </span>
                 </button>
               </div>
             </div>
@@ -1100,7 +1127,12 @@ const CourseLMSView: React.FC<{ track: CourseTrack }> = ({ track }) => {
               />
 
               {videoJustFinished && (
-                <div className="rounded-xl border border-[#4cc38a]/35 bg-[#4cc38a]/[0.06] p-4 flex flex-wrap items-center justify-between gap-3">
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="rounded-xl border border-[#4cc38a]/35 bg-[#4cc38a]/[0.06] p-4 flex flex-wrap items-center justify-between gap-3"
+                >
                   <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#ededed]">
                     <CheckCircle2 className="w-4 h-4 text-[#4cc38a] shrink-0" strokeWidth={1.5} />
                     Video finished. Continue to study notes or solve Quiz #{activeLesson.order}.
@@ -1113,7 +1145,7 @@ const CourseLMSView: React.FC<{ track: CourseTrack }> = ({ track }) => {
                     Solve quiz #{activeLesson.order}
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.5} />
                   </button>
-                </div>
+                </motion.div>
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
