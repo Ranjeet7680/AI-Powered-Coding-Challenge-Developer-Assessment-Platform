@@ -341,7 +341,7 @@ export const AppLayout: React.FC = () => {
                           key={item.path}
                           to={item.path}
                           className={() =>
-                            `h-9 flex items-center gap-2.5 px-2.5 rounded-lg text-sm transition-colors duration-150 relative group ${
+                            `h-8 flex items-center gap-2.5 px-2.5 rounded-lg text-[13px] transition-colors duration-150 relative group ${
                               isActive
                                 ? 'surface-active text-[#ededed] font-medium'
                                 : 'text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] border border-transparent'

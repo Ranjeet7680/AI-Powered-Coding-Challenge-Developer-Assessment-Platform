@@ -109,8 +109,10 @@ export const CourseDetailPage: React.FC = () => {
             <Link
               key={id}
               to={COURSE_TRACK_META[id].lmsDetailPath}
-              className={`px-2 py-1 rounded-md transition-colors whitespace-nowrap ${
-                track === id ? 'bg-[#222225] text-[#ededed]' : 'text-[#85858b] hover:text-[#ededed]'
+              className={`px-2.5 py-1 rounded-md transition-colors whitespace-nowrap border ${
+                track === id
+                  ? 'bg-[#222225] text-[#ededed] border-[#e5a00d]/50'
+                  : 'text-[#85858b] hover:text-[#ededed] border-transparent'
               }`}
             >
               {COURSE_TRACK_META[id].switcherLabel}

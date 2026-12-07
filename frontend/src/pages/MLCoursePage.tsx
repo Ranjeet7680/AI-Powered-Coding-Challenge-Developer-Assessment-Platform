@@ -1095,6 +1095,8 @@ const CourseLMSView: React.FC<{ track: CourseTrack }> = ({ track }) => {
                 isCompleted={isLessonCompleted}
                 accentDot={trackMeta.accentDot}
                 onVideoEnded={handleVideoEnded}
+                isTheater={!outlineOpen}
+                onToggleTheater={() => setOutlineOpen((prev) => !prev)}
               />
 
               {videoJustFinished && (
