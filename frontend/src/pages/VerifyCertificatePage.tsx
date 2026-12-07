@@ -15,6 +15,7 @@ import { Footer } from '../components/layout/Footer';
 import { CertificateVerification } from '../types';
 import { useToast } from '../context/useContexts';
 import { VerificationQrCode } from '../components/common/VerificationQrCode';
+import { SignatureMark } from '../components/common/SignatureMark';
 import {
   formatCertificateDate,
   getVerificationUrl,
@@ -213,7 +214,7 @@ export const VerifyCertificatePage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="pt-5 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 items-center gap-6">
                   <div className="text-xs space-y-1 text-center sm:text-left font-mono text-[#85858b]">
                     <p>
                       Issued: <span className="text-[#ededed]">{formatCertificateDate(cert.issue_date)}</span>
@@ -225,21 +226,26 @@ export const VerifyCertificatePage: React.FC = () => {
                         {cert.credential_hash ? `${cert.credential_hash.slice(0, 28)}...` : 'Verified'}
                       </span>
                     </p>
-                    <p className="font-sans">
-                      Signatory:{' '}
-                      <span className="text-[#ededed] font-medium">
-                        {cert.signatory_name || 'Dr. Aris Thorne'}
-                      </span>{' '}
-                      <span className="text-[#85858b]">
-                        ({cert.signatory_title || 'Chief Curriculum Architect'})
-                      </span>
+                    <p>
+                      ID: <span className="text-[#ededed]">{cert.credential_id}</span>
                     </p>
                   </div>
 
-                  <VerificationQrCode
-                    value={getVerificationUrl(cert.credential_id)}
-                    size={112}
-                  />
+                  <div className="flex justify-center">
+                    <SignatureMark
+                      name={cert.signatory_name || 'Dr. Aris Thorne'}
+                      title={cert.signatory_title || 'Chief Curriculum Architect'}
+                      align="center"
+                    />
+                  </div>
+
+                  <div className="flex flex-col items-center sm:items-end justify-center">
+                    <VerificationQrCode
+                      value={getVerificationUrl(cert.credential_id)}
+                      size={112}
+                    />
+                    <span className="text-[10px] font-mono text-[#85858b] mt-1.5">Scan to verify</span>
+                  </div>
                 </div>
               </div>
             </div>

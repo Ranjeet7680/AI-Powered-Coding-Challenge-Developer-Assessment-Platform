@@ -19,6 +19,8 @@ import {
   X,
 } from 'lucide-react';
 import { VerificationQrCode } from '../components/common/VerificationQrCode';
+import { SignatureMark } from '../components/common/SignatureMark';
+import { SIGNATURE_STROKES } from '../utils/signatureStrokes';
 import {
   SocialPlatform,
   buildFacebookShareUrl,
@@ -176,8 +178,15 @@ export const CertificatesPage: React.FC = () => {
   <text x="70" y="516" fill="#4cc38a" font-family="monospace" font-size="11">SHA-256: ${hashShort}</text>
   <rect x="434" y="472" width="${qrSizePx}" height="${qrSizePx}" rx="6" fill="#ffffff"/>
   ${qrRects}
-  <text x="890" y="492" text-anchor="end" fill="#ededed" font-family="monospace" font-size="13">Credential ID: ${cert.credential_id}</text>
-  <text x="890" y="516" text-anchor="end" fill="#a1a1a6" font-family="sans-serif" font-size="12">Signed: ${(cert.signatory_name || 'Dr. Aris Thorne').replace(/[<>&]/g, '')}</text>
+  <text x="890" y="484" text-anchor="end" fill="#ededed" font-family="monospace" font-size="13">Credential ID: ${cert.credential_id}</text>
+  <g transform="translate(760, 488) scale(0.58)">
+    ${SIGNATURE_STROKES.primary.map((d, i) => `<path d="${d}" fill="none" stroke="#f3f3f5" stroke-width="${i === 0 || i === 3 ? '3.4' : '2.8'}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+    <circle cx="${SIGNATURE_STROKES.dot.cx}" cy="${SIGNATURE_STROKES.dot.cy}" r="2.2" fill="#f3f3f5"/>
+    <path d="${SIGNATURE_STROKES.flourish}" fill="none" stroke="#e5a00d" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <line x1="762" y1="523" x2="890" y2="523" stroke="#3f3f46" stroke-width="1"/>
+  <text x="890" y="540" text-anchor="end" fill="#ededed" font-family="sans-serif" font-size="12" font-weight="500">${(cert.signatory_name || 'Dr. Aris Thorne').replace(/[<>&]/g, '')}</text>
+  <text x="890" y="555" text-anchor="end" fill="#85858b" font-family="sans-serif" font-size="10">${(cert.signatory_title || 'Chief Curriculum Architect').replace(/[<>&]/g, '')}</text>
 </svg>`;
 
     const blob = new Blob([svg], { type: 'image/svg+xml' });
@@ -494,27 +503,11 @@ export const CertificatesPage: React.FC = () => {
                         <span className="text-[10px] text-[#85858b] mt-1.5">Scan to verify</span>
                       </div>
 
-                      <div className="sm:text-right space-y-0.5">
-                        <svg
-                          viewBox="0 0 140 32"
-                          className="w-28 h-7 sm:ml-auto text-[#ededed]"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M8 22 C24 4, 34 28, 56 12 C72 2, 86 24, 108 14 C118 10, 126 17, 134 15"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                        <p className="text-[#ededed] font-sans font-medium text-xs">
-                          {selectedCert.signatory_name || 'Dr. Aris Thorne'}
-                        </p>
-                        <p className="text-[11px] text-[#85858b] font-sans">
-                          {selectedCert.signatory_title || 'Chief Curriculum Architect'}
-                        </p>
-                      </div>
+                      <SignatureMark
+                        name={selectedCert.signatory_name || 'Dr. Aris Thorne'}
+                        title={selectedCert.signatory_title || 'Chief Curriculum Architect'}
+                        align="right"
+                      />
                     </div>
                   </div>
                 </div>

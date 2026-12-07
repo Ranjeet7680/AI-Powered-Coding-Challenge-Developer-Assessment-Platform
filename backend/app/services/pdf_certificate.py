@@ -463,21 +463,79 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
     seal_cy = 84
     _draw_seal(c, seal_cx, seal_cy, 25)
 
-    sig_x = seal_cx - 175
+    sig_x = seal_cx - 182
+    sig_base_y = 82.0
+    sig_scale = 0.62
+
+    def sx(px: float) -> float:
+        return sig_x + px * sig_scale
+
+    def sy(py: float) -> float:
+        # Convert 220x56 SVG coordinates into bottom-up PDF points anchored above sig_base_y
+        return sig_base_y + (48.0 - py) * sig_scale
+
     c.saveState()
-    c.setStrokeColor(colors.HexColor("#E2E8F0"))
-    c.setLineWidth(1.3)
+    c.setStrokeColor(colors.HexColor("#F3F4F6"))
+    c.setLineCap(1)
+    c.setLineJoin(1)
+
+    # Capital A stroke
+    c.setLineWidth(1.45)
     p = c.beginPath()
-    p.moveTo(sig_x + 8, 86)
-    p.curveTo(sig_x + 28, 108, sig_x + 42, 76, sig_x + 65, 98)
-    p.curveTo(sig_x + 82, 108, sig_x + 92, 82, sig_x + 116, 92)
-    p.curveTo(sig_x + 124, 95, sig_x + 132, 88, sig_x + 140, 89)
+    p.moveTo(sx(16), sy(40))
+    p.curveTo(sx(24), sy(20), sx(32), sy(9), sx(39), sy(8))
+    p.curveTo(sx(41), sy(8), sx(39), sy(24), sx(41), sy(39))
+    c.drawPath(p, stroke=1, fill=0)
+
+    # Crossbar into 'ris' + i-dot
+    c.setLineWidth(1.15)
+    p = c.beginPath()
+    p.moveTo(sx(20), sy(29))
+    p.curveTo(sx(34), sy(25), sx(48), sy(25), sx(53), sy(26))
+    p.curveTo(sx(55), sy(26), sx(56), sy(31), sx(58), sy(29))
+    p.curveTo(sx(60), sy(27), sx(63), sy(26), sx(65), sy(31))
+    p.curveTo(sx(66), sy(34), sx(69), sy(27), sx(72), sy(28))
+    p.curveTo(sx(75), sy(29), sx(77), sy(35), sx(81), sy(31))
+    c.drawPath(p, stroke=1, fill=0)
+    c.setFillColor(colors.HexColor("#F3F4F6"))
+    c.circle(sx(67), sy(20), 1.0, stroke=0, fill=1)
+
+    # Capital T stem + cursive 'horne'
+    p = c.beginPath()
+    p.moveTo(sx(108), sy(13))
+    p.curveTo(sx(103), sy(24), sx(98), sy(34), sx(96), sy(42))
+    p.curveTo(sx(95), sy(45), sx(99), sy(38), sx(108), sy(24))
+    p.curveTo(sx(114), sy(14), sx(120), sy(11), sx(121), sy(15))
+    p.curveTo(sx(122), sy(20), sx(114), sy(34), sx(116), sy(36))
+    p.curveTo(sx(118), sy(37), sx(124), sy(28), sx(128), sy(31))
+    p.curveTo(sx(131), sy(33), sx(127), sy(38), sx(130), sy(37))
+    p.curveTo(sx(134), sy(36), sx(136), sy(28), sx(140), sy(31))
+    p.curveTo(sx(142), sy(33), sx(141), sy(37), sx(145), sy(34))
+    p.curveTo(sx(149), sy(31), sx(152), sy(29), sx(154), sy(34))
+    p.curveTo(sx(155), sy(37), sx(159), sy(31), sx(163), sy(32))
+    p.curveTo(sx(168), sy(33), sx(165), sy(37), sx(172), sy(35))
+    p.curveTo(sx(179), sy(33), sx(188), sy(29), sx(202), sy(27))
+    c.drawPath(p, stroke=1, fill=0)
+
+    # Capital T top crossbar sweep
+    c.setLineWidth(1.45)
+    p = c.beginPath()
+    p.moveTo(sx(92), sy(15))
+    p.curveTo(sx(106), sy(10), sx(126), sy(9), sx(144), sy(12))
+    c.drawPath(p, stroke=1, fill=0)
+
+    # Gold pen-flourish underline swoosh
+    c.setStrokeColor(colors.HexColor("#E5A00D"))
+    c.setLineWidth(0.85)
+    p = c.beginPath()
+    p.moveTo(sx(36), sy(46))
+    p.curveTo(sx(84), sy(42), sx(138), sy(41), sx(190), sy(43))
     c.drawPath(p, stroke=1, fill=0)
     c.restoreState()
 
     c.setStrokeColor(colors.HexColor("#475569"))
     c.setLineWidth(0.75)
-    c.line(sig_x, 81, sig_x + 136, 81)
+    c.line(sig_x, 81, sig_x + 140, 81)
 
     c.setFillColor(colors.HexColor("#F8FAFC"))
     c.setFont("Helvetica-Bold", 9.5)
