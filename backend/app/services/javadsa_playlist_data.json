@@ -1,0 +1,236 @@
+[
+  {
+    "order": 1,
+    "video_id": "yRpLlJmRo2w",
+    "title": "Introduction to Java Language | Lecture 1 | Complete Placement Course",
+    "duration": "18:46"
+  },
+  {
+    "order": 2,
+    "video_id": "LusTv0RlnSU",
+    "title": "Variables in Java | Input Output | Complete Placement Course | Lecture 2",
+    "duration": "42:36"
+  },
+  {
+    "order": 3,
+    "video_id": "I5srDu75h_M",
+    "title": "Conditional Statements | If-else, Switch Break | Complete Java Placement Course | Lecture 3",
+    "duration": "25:08"
+  },
+  {
+    "order": 4,
+    "video_id": "0r1SfRoLuzU",
+    "title": "Loops in Java | Java Placement Full Course | Lecture 4",
+    "duration": "29:33"
+  },
+  {
+    "order": 5,
+    "video_id": "GjHNGM7KN3w",
+    "title": "9 Best Patterns Questions In Java (for Beginners) | Java Placement Course | Lecture 5",
+    "duration": "58:25"
+  },
+  {
+    "order": 6,
+    "video_id": "Dr4PpNa7AYo",
+    "title": "Advanced Pattern Questions | Java | Complete Placement Course - Lecture 6",
+    "duration": "39:05"
+  },
+  {
+    "order": 7,
+    "video_id": "qcSz4ef9UHA",
+    "title": "Functions & Methods | Java  Complete Placement Course | Lecture 7",
+    "duration": "26:49"
+  },
+  {
+    "order": 8,
+    "video_id": "pFPZ83mgH00",
+    "title": "Functions in Java | Practice Questions | Complete Placement Course | Lecture 8",
+    "duration": "1:33"
+  },
+  {
+    "order": 9,
+    "video_id": "bQssdSrSGNE",
+    "title": "Basics of Time Complexity and Space Complexity | Java | Complete Placement Course | Lecture 9",
+    "duration": "21:55"
+  },
+  {
+    "order": 10,
+    "video_id": "NTHVTY6w2Co",
+    "title": "Arrays Introduction | Java Complete Placement Course | Lecture 10",
+    "duration": "25:44"
+  },
+  {
+    "order": 11,
+    "video_id": "18Zt5I4S45o",
+    "title": "2D Arrays | Java Complete Placement Course | Lecture 11",
+    "duration": "19:53"
+  },
+  {
+    "order": 12,
+    "video_id": "vCRD36bG8xQ",
+    "title": "Strings | Lecture 12 | Java Placement Series",
+    "duration": "26:07"
+  },
+  {
+    "order": 13,
+    "video_id": "ZLDwskEhIFg",
+    "title": "String Builder | Java Placement Course Lecture 13",
+    "duration": "24:31"
+  },
+  {
+    "order": 14,
+    "video_id": "Oud4alVQU4s",
+    "title": "Operators & Binary Number System | Java Lecture 14",
+    "duration": "36:18"
+  },
+  {
+    "order": 15,
+    "video_id": "OSoO8eCEEC8",
+    "title": "Bit Manipulation | Java Placement Course | Lecture 15",
+    "duration": "26:38"
+  },
+  {
+    "order": 16,
+    "video_id": "PkJIc5tBRUE",
+    "title": "Sorting in Java | Bubble Sort, Selection Sort & Insertion Sort | Java Placement Course",
+    "duration": "33:29"
+  },
+  {
+    "order": 17,
+    "video_id": "5Boqfjissv0",
+    "title": "Recursion in One Shot | Theory + Question Practice + Code | Level 1 - Easy",
+    "duration": "1:25:04"
+  },
+  {
+    "order": 18,
+    "video_id": "u-HgzgYe8KA",
+    "title": "Recursion in One Shot | 9 Best Problems",
+    "duration": "1:37:05"
+  },
+  {
+    "order": 19,
+    "video_id": "xZykmhcWGuY",
+    "title": "Recursion One Shot - Advanced Level Questions | Placement (Tech)",
+    "duration": "50:26"
+  },
+  {
+    "order": 20,
+    "video_id": "bRs6E_SL2Tk",
+    "title": "Backtracking | N Queens Problem | Permutations |  The Java Placement Course | Apna College |",
+    "duration": "46:33"
+  },
+  {
+    "order": 21,
+    "video_id": "tRj4VlVTat8",
+    "title": "Java Sudoku Solver | Backtracking | Java Placement Course",
+    "duration": "25:43"
+  },
+  {
+    "order": 22,
+    "video_id": "unxAnJBy12Q",
+    "title": "Merge Sort | For Beginners | Java Placement Course",
+    "duration": "21:25"
+  },
+  {
+    "order": 23,
+    "video_id": "QXum8HQd_l4",
+    "title": "Quick Sort For Beginners | Java Placement Course | @ApnaCollegeOfficial",
+    "duration": "23:30"
+  },
+  {
+    "order": 24,
+    "video_id": "bSrm9RXwBaI",
+    "title": "Java OOPs in One Shot | Object Oriented Programming | Java Language | Placement Course",
+    "duration": "1:06:27"
+  },
+  {
+    "order": 25,
+    "video_id": "liFyhzZl9uw",
+    "title": "ArrayList In Java + Notes | Java Placement Course",
+    "duration": "17:13"
+  },
+  {
+    "order": 26,
+    "video_id": "VphowcSkBX4",
+    "title": "Java Collections Framework | Java Placement Course",
+    "duration": "17:53"
+  },
+  {
+    "order": 27,
+    "video_id": "oAja8-Ulz6o",
+    "title": "Introduction to Linked List | Data Structures & Algorithms | Java Placement Course",
+    "duration": "48:50"
+  },
+  {
+    "order": 28,
+    "video_id": "t7YaoQOFXzk",
+    "title": "How to Reverse a Linked List? | Iterative + Recursive | Java Placement Course",
+    "duration": "20:23"
+  },
+  {
+    "order": 29,
+    "video_id": "cL4gHVuFOvk",
+    "title": "Most IMPORTANT Linked List Questions for Placements | Java Full Course",
+    "duration": "45:20"
+  },
+  {
+    "order": 30,
+    "video_id": "7m1DMYAbdiY",
+    "title": "Stack Data Structure in One Video | Java Placement Course",
+    "duration": "36:45"
+  },
+  {
+    "order": 31,
+    "video_id": "va_6RmSrKCg",
+    "title": "Complete Queue Data Structure | in One Shot | Java Placement Course",
+    "duration": "45:50"
+  },
+  {
+    "order": 32,
+    "video_id": "-DzowlcaUmE",
+    "title": "Binary Tree in Data Structures | All about Binary Tree | DSA Course",
+    "duration": "1:22:13"
+  },
+  {
+    "order": 33,
+    "video_id": "qAeitQWjNNg",
+    "title": "Binary Search Trees | BST in One Video | Java Placement Course | Data Structures & Algorithms",
+    "duration": "1:09:16"
+  },
+  {
+    "order": 34,
+    "video_id": "eJiGN1h8XzM",
+    "title": "HashSet in Java | Hashing | Java Placement Course | Data Structures & Algorithms",
+    "duration": "20:48"
+  },
+  {
+    "order": 35,
+    "video_id": "WeF3_nk-UqY",
+    "title": "HashMap in Java | Hashing | Java Placement Course | Data Structures & Algorithms",
+    "duration": "24:10"
+  },
+  {
+    "order": 36,
+    "video_id": "KDZ_IXvpMG4",
+    "title": "HashMap Implementation in Java | HashMap | Java with DSA",
+    "duration": "58:19"
+  },
+  {
+    "order": 37,
+    "video_id": "rTRcntABSZ4",
+    "title": "Hashing in Java | One Shot | 5 Best Questions",
+    "duration": "1:37:33"
+  },
+  {
+    "order": 38,
+    "video_id": "m9zawMC6QAI",
+    "title": "Trie Data Structure | Java DSA Course",
+    "duration": "2:16:35"
+  },
+  {
+    "order": 39,
+    "video_id": "59fUtYYz7ZU",
+    "title": "Graph Data Structure | Tutorial for Graphs in Data Structures",
+    "duration": "6:44:00"
+  }
+]

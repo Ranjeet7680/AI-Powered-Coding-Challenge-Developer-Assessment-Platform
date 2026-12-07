@@ -88,6 +88,10 @@ export const LLMCoursePage: React.FC = () => <CourseLMSView key="llm" track="llm
 
 export const EconCoursePage: React.FC = () => <CourseLMSView key="econ" track="econ" />;
 
+export const RCoursePage: React.FC = () => <CourseLMSView key="r" track="r" />;
+
+export const JavaDSACoursePage: React.FC = () => <CourseLMSView key="javadsa" track="javadsa" />;
+
 const CourseLMSView: React.FC<{ track: CourseTrack }> = ({ track }) => {
   const trackMeta = COURSE_TRACK_META[track];
   const basePath = trackMeta.learnBasePath;

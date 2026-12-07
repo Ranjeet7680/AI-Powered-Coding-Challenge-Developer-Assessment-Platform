@@ -44,6 +44,16 @@ from app.services.econ_course_catalog import (  # noqa: E402
     get_econ_final_exam_questions,
     get_econ_quiz_bank,
 )
+from app.services.r_course_catalog import (  # noqa: E402
+    R_COURSE_TITLE,
+    get_r_final_exam_questions,
+    get_r_quiz_bank,
+)
+from app.services.javadsa_course_catalog import (  # noqa: E402
+    JAVADSA_COURSE_TITLE,
+    get_javadsa_final_exam_questions,
+    get_javadsa_quiz_bank,
+)
 from app.services.ml_course_catalog import (  # noqa: E402
     get_100_quiz_bank,
     get_final_exam_questions,
@@ -817,6 +827,28 @@ def test_ds_course_14_videos_quizzes_capstones_exam_and_certificate(ml_client: T
             get_econ_final_exam_questions,
             "Cournot Duopoly & Two-Sided Platform Pricing",
         ),
+        (
+            "/api/r-course",
+            R_COURSE_TITLE,
+            35,
+            5,
+            20,
+            "CTF-R-",
+            get_r_quiz_bank,
+            get_r_final_exam_questions,
+            "dplyr Cohort Summarization & Multi-Chart Suite",
+        ),
+        (
+            "/api/javadsa-course",
+            JAVADSA_COURSE_TITLE,
+            39,
+            5,
+            25,
+            "CTF-JDSA-",
+            get_javadsa_quiz_bank,
+            get_javadsa_final_exam_questions,
+            "Generic HashMap, Trie & Dijkstra Graph Router",
+        ),
     ],
 )
 def test_biz_and_agentic_courses_end_to_end(
@@ -926,6 +958,8 @@ def test_biz_and_agentic_courses_end_to_end(
         ("agentic", "agentic-ctf-course-thumbnail.svg"),
         ("llm", "llm-ctf-course-thumbnail.svg"),
         ("econ", "iitm-ctf-econ-thumbnail.svg"),
+        ("r", "r-ctf-course-thumbnail.svg"),
+        ("javadsa", "javadsa-ctf-course-thumbnail.svg"),
     ],
 )
 def test_course_share_open_graph_preview_with_thumbnail(

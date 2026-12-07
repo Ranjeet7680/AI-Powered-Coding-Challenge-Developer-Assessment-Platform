@@ -37,6 +37,8 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
               <li><Link to="/app/agentic-course" className="hover:text-[#ededed] transition-colors">Agentic AI (23)</Link></li>
               <li><Link to="/app/llm-course" className="hover:text-[#ededed] transition-colors">LLMs from Scratch (43)</Link></li>
               <li><Link to="/app/econ-course" className="hover:text-[#ededed] transition-colors">IITM Economics (54)</Link></li>
+              <li><Link to="/app/r-course" className="hover:text-[#ededed] transition-colors">R Programming (35)</Link></li>
+              <li><Link to="/app/javadsa-course" className="hover:text-[#ededed] transition-colors">Java &amp; DSA (39)</Link></li>
               <li><Link to="/app/videos" className="hover:text-[#ededed] transition-colors">Video library</Link></li>
               <li><Link to="/app/submissions" className="hover:text-[#ededed] transition-colors">Submissions</Link></li>
             </ul>
@@ -155,6 +157,8 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
               <li><Link to="/app/agentic-course" className="hover:text-[#ededed] transition-colors">Agentic AI (23)</Link></li>
               <li><Link to="/app/llm-course" className="hover:text-[#ededed] transition-colors">LLMs from Scratch (43)</Link></li>
               <li><Link to="/app/econ-course" className="hover:text-[#ededed] transition-colors">IITM Economics (54)</Link></li>
+              <li><Link to="/app/r-course" className="hover:text-[#ededed] transition-colors">R Programming (35)</Link></li>
+              <li><Link to="/app/javadsa-course" className="hover:text-[#ededed] transition-colors">Java &amp; DSA (39)</Link></li>
               <li><Link to="/app/videos" className="hover:text-[#ededed] transition-colors">Video library</Link></li>
             </ul>
           </div>

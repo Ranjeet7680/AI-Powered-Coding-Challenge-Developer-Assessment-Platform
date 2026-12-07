@@ -64,7 +64,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
     icon: Building2,
     highlights: [
       '368+ multi-language tasks (Python, JS, TS & C++20)',
-      '7 certified academies totaling 327+ lectures & proctored exams',
+      '9 certified academies totaling 401 lectures & proctored exams',
       'Cryptographically verifiable SHA-256 PDF credentials',
     ],
     sections: [
@@ -82,7 +82,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
         ],
         bullets: [
           'Coding Workbench & Isolated Runner: 368+ algorithmic, systems, and ML challenges executed in sandboxed Python 3, Node.js, TypeScript, and C++20 harnesses inside Monaco IDE.',
-          '7 Certified LMS Academies (327+ Lectures): Machine Learning (106), Stanford CS229 Deep Learning (21), Data Science & Big Data (14), IIT Madras Business Fundamentals (66), Agentic AI & MCP (23), Building LLMs from Scratch (43), and IIT Madras Managerial Economics (54).',
+          '9 Certified LMS Academies (401 Lectures): Machine Learning (106), Stanford CS229 Deep Learning (21), Data Science & Big Data (14), IIT Madras Business Fundamentals (66), Agentic AI & MCP (23), Building LLMs from Scratch (43), IIT Madras Managerial Economics (54), Complete R Programming (35), and Java & DSA Placement (39).',
           'AI Camera-Proctored Exams & Verifiable Credentials: client-side MediaPipe proctoring paired with ReportLab A4 vector PDF certificates and public /verify/:credentialId SHA-256 verification.',
           'TaskForge Harbor 0.25 Benchmark Suite: automated SWE feature-development task synthesis with mutation testing validation.',
         ],

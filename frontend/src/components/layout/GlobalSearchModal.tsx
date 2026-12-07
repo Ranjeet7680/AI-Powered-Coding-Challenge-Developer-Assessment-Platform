@@ -67,6 +67,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ onClose })
       { id: 'p-agentic-course', title: 'Agentic AI & MCP LMS', subtitle: '23 lectures on Q-learning, LangGraph, CrewAI, Agno & MCP', path: '/app/agentic-course', group: 'Pages', icon: Cpu },
       { id: 'p-llm-course', title: 'Building LLMs from Scratch LMS', subtitle: '43 lectures on BPE, Causal MHA, 124M GPT-2 & Alpaca SFT', path: '/app/llm-course', group: 'Pages', icon: BrainCircuit },
       { id: 'p-econ-course', title: 'IITM Managerial Economics', subtitle: '54 lectures on MRTS, elasticity, monopoly, game theory & platforms', path: '/app/econ-course', group: 'Pages', icon: BookOpen },
+      { id: 'p-r-course', title: 'Complete R Programming LMS', subtitle: '35 lectures on vectors, matrices, data frames, dplyr & charts', path: '/app/r-course', group: 'Pages', icon: BarChart3 },
+      { id: 'p-javadsa-course', title: 'Java & DSA in 30 Days LMS', subtitle: '39 placement lectures on OOP, recursion, trees, HashMap, Tries & graphs', path: '/app/javadsa-course', group: 'Pages', icon: Code2 },
       { id: 'p-videos', title: 'Video library', subtitle: 'ML and algorithm walkthroughs', path: '/app/videos', group: 'Pages', icon: Video },
       { id: 'p-gen', title: 'Task generator', subtitle: 'Create custom coding problems', path: '/app/generator', group: 'Pages', icon: Cpu },
       { id: 'p-chal', title: 'Challenge library', subtitle: '368+ algorithmic and ML tasks', path: '/app/challenges', group: 'Pages', icon: Layers },

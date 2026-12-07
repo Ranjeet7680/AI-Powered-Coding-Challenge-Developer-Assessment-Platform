@@ -771,7 +771,7 @@ public:
                 Learn the theory, then implement the solution
               </h2>
               <p className="text-[#a1a1a6] text-sm sm:text-base mt-3 leading-relaxed">
-                Follow structured machine learning, deep learning, data science, entrepreneurship, managerial economics, agentic AI, and LLM-from-scratch tracks with lecture notes, quizzes, capstones, and camera-proctored exams.
+                Follow structured machine learning, deep learning, data science, R analytics, Java DSA, entrepreneurship, managerial economics, agentic AI, and LLM-from-scratch tracks with lecture notes, quizzes, capstones, and camera-proctored exams.
               </p>
             </div>
 
@@ -831,6 +831,20 @@ public:
               >
                 <Briefcase strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
                 <span>IITM Economics (54)</span>
+              </Link>
+              <Link
+                to="/app/lms/r"
+                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
+              >
+                <BarChart3 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
+                <span>R Lang (35)</span>
+              </Link>
+              <Link
+                to="/app/lms/javadsa"
+                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
+              >
+                <Code2 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
+                <span>Java DSA (39)</span>
               </Link>
             </div>
           </div>

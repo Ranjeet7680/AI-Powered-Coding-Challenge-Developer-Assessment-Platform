@@ -143,6 +143,8 @@ app.include_router(ml_course.biz_router)
 app.include_router(ml_course.agentic_router)
 app.include_router(ml_course.llm_router)
 app.include_router(ml_course.econ_router)
+app.include_router(ml_course.r_router)
+app.include_router(ml_course.javadsa_router)
 app.include_router(ml_course.share_router)
 app.include_router(ml_course.public_share_router)
 

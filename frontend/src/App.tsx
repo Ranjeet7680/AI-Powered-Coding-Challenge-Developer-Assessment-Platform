@@ -50,6 +50,12 @@ const LLMCoursePage = lazy(() =>
 const EconCoursePage = lazy(() =>
   import('./pages/MLCoursePage').then((m) => ({ default: m.EconCoursePage }))
 );
+const RCoursePage = lazy(() =>
+  import('./pages/MLCoursePage').then((m) => ({ default: m.RCoursePage }))
+);
+const JavaDSACoursePage = lazy(() =>
+  import('./pages/MLCoursePage').then((m) => ({ default: m.JavaDSACoursePage }))
+);
 const LMSHubPage = lazy(() =>
   import('./pages/LMSHubPage').then((m) => ({ default: m.LMSHubPage }))
 );
@@ -164,6 +170,10 @@ export const App: React.FC = () => {
                   <Route path="llm-course/:lessonId" element={<LLMCoursePage />} />
                   <Route path="econ-course" element={<EconCoursePage />} />
                   <Route path="econ-course/:lessonId" element={<EconCoursePage />} />
+                  <Route path="r-course" element={<RCoursePage />} />
+                  <Route path="r-course/:lessonId" element={<RCoursePage />} />
+                  <Route path="javadsa-course" element={<JavaDSACoursePage />} />
+                  <Route path="javadsa-course/:lessonId" element={<JavaDSACoursePage />} />
                   <Route path="videos" element={<VideosPage />} />
                   <Route path="videos/:videoId" element={<WatchVideoPage />} />
                   <Route path="generator" element={<GeneratorPage />} />

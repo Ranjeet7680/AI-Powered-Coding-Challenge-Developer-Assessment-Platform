@@ -6,7 +6,9 @@ Parameterized Multi-Course LMS Router:
   `/api/biz-course` ([IIT Madras X Coding Task Factory Academy] 66-video Business Fundamentals LMS),
   `/api/agentic-course` (Agentic AI Engineering & MCP 23-video LMS),
   `/api/llm-course` (Building LLMs from Scratch 43-video LMS),
-  and `/api/econ-course` ([IIT Madras X Coding Task Factory Academy] 54-video Managerial Economics LMS).
+  `/api/econ-course` ([IIT Madras X Coding Task Factory Academy] 54-video Managerial Economics LMS),
+  `/api/r-course` (Complete R Programming 35-video LMS),
+  and `/api/javadsa-course` (Java & DSA in 30 Days 39-video Placement LMS).
 - Handles:
   * Advanced structured module syllabi & privacy-enhanced In-LMS playback URLs
   * Per-lesson completion tracking (+15 XP) and persistent cloud study notes
@@ -92,6 +94,14 @@ from ..services.econ_course_catalog import (
     get_econ_lesson_by_id,
     get_econ_quiz_bank,
 )
+from ..services.javadsa_course_catalog import (
+    JAVADSA_COURSE_ID,
+    JAVADSA_COURSE_TITLE,
+    get_javadsa_course_catalog,
+    get_javadsa_final_exam_questions,
+    get_javadsa_lesson_by_id,
+    get_javadsa_quiz_bank,
+)
 from ..services.llm_course_catalog import (
     LLM_COURSE_ID,
     LLM_COURSE_TITLE,
@@ -99,6 +109,14 @@ from ..services.llm_course_catalog import (
     get_llm_final_exam_questions,
     get_llm_lesson_by_id,
     get_llm_quiz_bank,
+)
+from ..services.r_course_catalog import (
+    R_COURSE_ID,
+    R_COURSE_TITLE,
+    get_r_course_catalog,
+    get_r_final_exam_questions,
+    get_r_lesson_by_id,
+    get_r_quiz_bank,
 )
 from ..services.ml_course_catalog import (
     COURSE_ID as ML_COURSE_ID,
@@ -291,6 +309,52 @@ ECON_TRACK = CourseTrackConfig(
     get_exam_questions=get_econ_final_exam_questions,
 )
 
+R_TRACK = CourseTrackConfig(
+    course_id=R_COURSE_ID,
+    course_title=R_COURSE_TITLE,
+    exam_id="r-proctored-final-exam",
+    exam_title="Complete R Programming — Proctored Final Exam",
+    exam_duration_minutes=30,
+    cert_prefix="CTF-R-",
+    cert_category="R Statistical Computing & Data Visualization",
+    cert_skills=[
+        "R Syntax & Vectorization",
+        "Control Flow & Custom Functions",
+        "Data Frames, Matrices & Factors",
+        "CSV, Excel, MySQL & dplyr ETL",
+        "Base R Statistical Visualization",
+    ],
+    completion_hours=12,
+    use_legacy_ml_table=False,
+    get_catalog=get_r_course_catalog,
+    get_lesson=get_r_lesson_by_id,
+    get_quiz_bank=get_r_quiz_bank,
+    get_exam_questions=get_r_final_exam_questions,
+)
+
+JAVADSA_TRACK = CourseTrackConfig(
+    course_id=JAVADSA_COURSE_ID,
+    course_title=JAVADSA_COURSE_TITLE,
+    exam_id="javadsa-proctored-final-exam",
+    exam_title="Java & DSA in 30 Days — Proctored Placement Final Exam",
+    exam_duration_minutes=35,
+    cert_prefix="CTF-JDSA-",
+    cert_category="Java Engineering & Data Structures",
+    cert_skills=[
+        "Java OOPs, Collections & Complexity",
+        "Recursion & Backtracking (N-Queens)",
+        "Divide-and-Conquer Sorting",
+        "Linked Lists, Stacks & Queues",
+        "Trees, BST, HashMap, Tries & Graphs",
+    ],
+    completion_hours=34,
+    use_legacy_ml_table=False,
+    get_catalog=get_javadsa_course_catalog,
+    get_lesson=get_javadsa_lesson_by_id,
+    get_quiz_bank=get_javadsa_quiz_bank,
+    get_exam_questions=get_javadsa_final_exam_questions,
+)
+
 _SEED_REVIEWS_BY_COURSE: Dict[str, List[Dict[str, Any]]] = {
     ML_COURSE_ID: [
         {
@@ -472,6 +536,58 @@ _SEED_REVIEWS_BY_COURSE: Dict[str, List[Dict[str, Any]]] = {
             "headline": "All 54 IITM lectures with structured LaTeX notes & proctored exam",
             "comment": "Clear module breakdown from Weeks 1 to 12 with immediate comprehension checks and a verified SHA-256 certificate.",
             "helpful_count": 11,
+        },
+    ],
+    R_COURSE_ID: [
+        {
+            "author_name": "Tanvi Joshi",
+            "author_role": "Biostatistics Analyst",
+            "rating": 5,
+            "headline": "Cleanest Hindi-friendly R walkthrough paired with English dplyr & plotting labs",
+            "comment": "Mastering 1-based R vectors, list vs sublist indexing, ordered factors, dplyr aggregation, and diagnostic boxplots in one workspace saved huge setup time.",
+            "helpful_count": 15,
+        },
+        {
+            "author_name": "Harshvardhan Nair",
+            "author_role": "Quantitative Research Associate",
+            "rating": 5,
+            "headline": "From RStudio basics straight to MySQL imports and ggplot/base graphics",
+            "comment": "Every single video lecture has exact R snippets and immediate quizzes that locked in column-major matrices and data.frame filtering.",
+            "helpful_count": 10,
+        },
+        {
+            "author_name": "Nidhi Sharma",
+            "author_role": "Data Analytics Trainee",
+            "rating": 5,
+            "headline": "Proctored R certification & capstone ETL exercises feel practical",
+            "comment": "Building the CSV + dplyr summarization capstone and earning the CTF-R credential gave me real confidence in R analytics.",
+            "helpful_count": 8,
+        },
+    ],
+    JAVADSA_COURSE_ID: [
+        {
+            "author_name": "Rishabh Agarwal",
+            "author_role": "Software Engineer (Backend)",
+            "rating": 5,
+            "headline": "Every classic placement topic from patterns & bitmasks to Tries & Dijkstra in one place",
+            "comment": "Coding custom HashMap buckets with rehashing, Floyd cycle detection, N-Queens backtracking, and Trie autocomplete alongside lecture quizzes made placement prep structured.",
+            "helpful_count": 31,
+        },
+        {
+            "author_name": "Sneha Choudhary",
+            "author_role": "Final-Year CS Student",
+            "rating": 5,
+            "headline": "Apna College explanations + Big-O notes + proctored exam is unbeatable",
+            "comment": "Having Java Collections, LinkedList reversal, Binary Tree diameter, and Graph shortest paths organized into 5 clear modules kept my 30-day sprint on track.",
+            "helpful_count": 22,
+        },
+        {
+            "author_name": "Karthik Subramanian",
+            "author_role": "SDE-1",
+            "rating": 5,
+            "headline": "Deep HashMap internals & Graph one-shot finally clicked",
+            "comment": "Rewriting HashMap rehash logic and PriorityQueue Dijkstra for the capstone plus passing the proctored placement exam earned a crisp CTF-JDSA PDF credential.",
+            "helpful_count": 14,
         },
     ],
 }
@@ -1279,6 +1395,8 @@ biz_router = _build_course_router("/api/biz-course", "IIT Madras X CTF Business 
 agentic_router = _build_course_router("/api/agentic-course", "Agentic AI Engineering LMS", AGENTIC_TRACK)
 llm_router = _build_course_router("/api/llm-course", "Building LLMs from Scratch LMS", LLM_TRACK)
 econ_router = _build_course_router("/api/econ-course", "IIT Madras X CTF Managerial Economics LMS", ECON_TRACK)
+r_router = _build_course_router("/api/r-course", "Complete R Programming LMS", R_TRACK)
+javadsa_router = _build_course_router("/api/javadsa-course", "Java & DSA Placement LMS", JAVADSA_TRACK)
 
 _SHARE_TRACK_MAP: Dict[str, CourseTrackConfig] = {
     "ml": ML_TRACK,
@@ -1288,6 +1406,8 @@ _SHARE_TRACK_MAP: Dict[str, CourseTrackConfig] = {
     "agentic": AGENTIC_TRACK,
     "llm": LLM_TRACK,
     "econ": ECON_TRACK,
+    "r": R_TRACK,
+    "javadsa": JAVADSA_TRACK,
 }
 
 share_router = APIRouter(prefix="/api/share", tags=["Course Share"])

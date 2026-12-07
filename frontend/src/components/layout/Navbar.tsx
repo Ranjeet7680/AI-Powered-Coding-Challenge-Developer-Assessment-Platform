@@ -13,6 +13,7 @@ import {
   BrainCircuit,
   BarChart3,
   Briefcase,
+  Code2,
   Cpu,
   GraduationCap,
   Layers,
@@ -32,7 +33,7 @@ const ACADEMY_ITEMS: AcademyItem[] = [
     name: 'LMS Courses Hub',
     desc: 'Structured academies and certification tracks',
     to: '/app/lms',
-    meta: '7 tracks',
+    meta: '9 tracks',
     icon: BookOpen,
   },
   {
@@ -83,6 +84,20 @@ const ACADEMY_ITEMS: AcademyItem[] = [
     to: '/app/econ-course',
     meta: '54',
     icon: Briefcase,
+  },
+  {
+    name: 'R Programming (Hindi)',
+    desc: '35 lectures on vectors, data frames, dplyr, MySQL & charts',
+    to: '/app/r-course',
+    meta: '35',
+    icon: BarChart3,
+  },
+  {
+    name: 'Java & DSA in 30 Days',
+    desc: '39 placement lectures on OOP, recursion, trees, HashMap, Tries & graphs',
+    to: '/app/javadsa-course',
+    meta: '39',
+    icon: Code2,
   },
   {
     name: 'Video Masterclasses',

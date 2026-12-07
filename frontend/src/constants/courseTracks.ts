@@ -1,4 +1,4 @@
-export type CourseTrack = 'ml' | 'dl' | 'ds' | 'biz' | 'agentic' | 'llm' | 'econ';
+export type CourseTrack = 'ml' | 'dl' | 'ds' | 'biz' | 'agentic' | 'llm' | 'econ' | 'r' | 'javadsa';
 
 export const COURSE_TRACK_ORDER: readonly CourseTrack[] = [
   'ml',
@@ -8,6 +8,8 @@ export const COURSE_TRACK_ORDER: readonly CourseTrack[] = [
   'agentic',
   'llm',
   'econ',
+  'r',
+  'javadsa',
 ] as const;
 
 export interface CourseTrackMeta {
@@ -19,7 +21,7 @@ export interface CourseTrackMeta {
   hubBadgeText: string;
   cardTitle: string;
   cardSummary: string;
-  apiBasePath: '/ml-course' | '/dl-course' | '/ds-course' | '/biz-course' | '/agentic-course' | '/llm-course' | '/econ-course';
+  apiBasePath: '/ml-course' | '/dl-course' | '/ds-course' | '/biz-course' | '/agentic-course' | '/llm-course' | '/econ-course' | '/r-course' | '/javadsa-course';
   learnBasePath: string;
   lmsDetailPath: string;
   defaultLessonId: string;
@@ -186,6 +188,50 @@ export const COURSE_TRACK_META: Record<CourseTrack, CourseTrackMeta> = {
     searchPlaceholder: 'Find lecture (MRTS, Elasticity, Nash)...',
     defaultExamQuestions: 30,
     defaultExamMinutes: 40,
+    accentDot: true,
+  },
+  r: {
+    track: 'r',
+    shortLabel: 'R Programming',
+    switcherLabel: 'R Lang (35)',
+    eyebrowLabel: 'WsCube Tech × Coding Task Factory',
+    hubCategoryTag: 'R Statistical Computing & Visualization',
+    hubBadgeText: '35 videos · 35 quizzes · Camera proctored',
+    cardTitle: 'Complete R Programming (Hindi)',
+    cardSummary: 'RStudio, vectors, matrices, data frames, factors, CSV/Excel/MySQL, dplyr pipelines, and base R charts.',
+    apiBasePath: '/r-course',
+    learnBasePath: '/app/r-course',
+    lmsDetailPath: '/app/lms/r',
+    defaultLessonId: 'r-001',
+    defaultThumbnail: '/thumbnails/r-ctf-course-thumbnail.svg',
+    lectureCount: 35,
+    quizBankLabel: '35 practice quiz bank',
+    quizBankShort: '35 quiz bank',
+    searchPlaceholder: 'Find lecture (dplyr, matrix, boxplot)...',
+    defaultExamQuestions: 20,
+    defaultExamMinutes: 30,
+    accentDot: true,
+  },
+  javadsa: {
+    track: 'javadsa',
+    shortLabel: 'Java & DSA',
+    switcherLabel: 'Java DSA (39)',
+    eyebrowLabel: 'Apna College × Coding Task Factory',
+    hubCategoryTag: 'Java Placement & Data Structures',
+    hubBadgeText: '39 videos · 39 quizzes · Camera proctored',
+    cardTitle: 'Java & DSA in 30 Days (Placement)',
+    cardSummary: 'Java OOP, bitmasks, recursion, N-Queens, Merge/Quick sort, LinkedLists, Trees, HashMap internals, Tries & Graphs.',
+    apiBasePath: '/javadsa-course',
+    learnBasePath: '/app/javadsa-course',
+    lmsDetailPath: '/app/lms/javadsa',
+    defaultLessonId: 'javadsa-001',
+    defaultThumbnail: '/thumbnails/javadsa-ctf-course-thumbnail.svg',
+    lectureCount: 39,
+    quizBankLabel: '39 practice quiz bank',
+    quizBankShort: '39 quiz bank',
+    searchPlaceholder: 'Find lecture (Recursion, HashMap, Trie, Graph)...',
+    defaultExamQuestions: 25,
+    defaultExamMinutes: 35,
     accentDot: true,
   },
 };

@@ -73,6 +73,20 @@ CATEGORY_SKILLS_MAP: Dict[str, List[str]] = {
         "Monopoly, Oligopoly & Game Theory",
         "Risk, Asymmetric Info & Platforms",
     ],
+    "R Statistical Computing & Data Visualization": [
+        "R Syntax & Vectorization",
+        "Control Flow & Custom Functions",
+        "Data Frames, Matrices & Factors",
+        "CSV, Excel, MySQL & dplyr ETL",
+        "Base R Statistical Visualization",
+    ],
+    "Java Engineering & Data Structures": [
+        "Java OOPs, Collections & Complexity",
+        "Recursion & Backtracking (N-Queens)",
+        "Divide-and-Conquer Sorting",
+        "Linked Lists, Stacks & Queues",
+        "Trees, BST, HashMap, Tries & Graphs",
+    ],
     "Enterprise Technical Assessment": [
         "Timed Problem Solving",
         "Edge-Case Resilience",
@@ -111,6 +125,10 @@ def default_certificate_metadata(
             skills = CATEGORY_SKILLS_MAP["Large Language Models & Transformers"]
         elif "managerial economics" in lowered or "economics" in lowered or "oligopoly" in lowered:
             skills = CATEGORY_SKILLS_MAP["Managerial Economics & Market Strategy"]
+        elif "r statistical" in lowered or "r programming" in lowered or "dplyr" in lowered:
+            skills = CATEGORY_SKILLS_MAP["R Statistical Computing & Data Visualization"]
+        elif "java" in lowered or "dsa" in lowered or "placement" in lowered:
+            skills = CATEGORY_SKILLS_MAP["Java Engineering & Data Structures"]
         elif "data science" in lowered or "big data" in lowered or "pandas" in lowered:
             skills = CATEGORY_SKILLS_MAP["Data Science & Big Data Analytics"]
         elif "ai" in lowered or "ml" in lowered or "machine" in lowered:

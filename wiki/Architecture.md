@@ -18,7 +18,7 @@ flowchart TB
     Router["React Router v7 Lazy Routes (26 Views)"]
     Landing["LandingPage + CodeGlyphField Canvas"]
     IDE["WorkspacePage & Monaco Editor"]
-    Academies["7 Academies (327 Lectures: ML, DL, DS, IITM Biz & Econ, Agentic AI, LLMs) + CourseShare + Proctor"]
+    Academies["9 Academies (401 Lectures: ML, DL, DS, IITM Biz/Econ, Agentic, LLM, R, Java DSA) + CourseShare + Proctor"]
     CertsUI["CertificatesPage & Share Studio"]
     VerifyUI["Public Verify (/verify/:id) & OG Course Share (/share/course/:track)"]
     Search["GlobalSearchModal (Ctrl+K)"]
@@ -30,7 +30,7 @@ flowchart TB
     ChalR["challenges.py (Stats & Paginated Bank)"]
     ExecR["execution.py (Run, Submit, AI Copilot)"]
     GenR["ai_generator.py (Gemini & Fallbacks)"]
-    CourseR["ml_course.py & videos.py (7 LMS Routers, Proctor, OG Share, Playlists)"]
+    CourseR["ml_course.py & videos.py (9 LMS Routers, Proctor, OG Share, Playlists)"]
     AssessR["assessments.py, analytics.py & submissions.py"]
     CertR["Public /verify & /pdf Endpoints"]
   end
@@ -38,7 +38,7 @@ flowchart TB
   subgraph Services["Core Engines (backend/app/services/)"]
     Runner["code_runner.py (PY, JS, TS, CPP20 JsonCpp)"]
     Bank["challenge_bank.py (360 Synthesized Tasks)"]
-    Catalog["course_catalog_shared.py · ml/dl/ds/biz/agentic/llm/econ catalogs · video_library.py"]
+    Catalog["course_catalog_shared.py · ml/dl/ds/biz/agentic/llm/econ/r/javadsa catalogs · video_library.py"]
     Gemini["gemini_service.py (LLM + Procedural AST Fallback)"]
     PDF["pdf_certificate.py (ReportLab Landscape A4 Vector PDF)"]
   end

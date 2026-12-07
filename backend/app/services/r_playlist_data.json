@@ -1,0 +1,212 @@
+[
+  {
+    "order": 1,
+    "video_id": "oPjZK4Apgug",
+    "title": "Complete Introduction to R Programming in Hindi | R Programming Tutorial for Beginners  #1",
+    "duration": "8:45"
+  },
+  {
+    "order": 2,
+    "video_id": "BwlRo4DR4NQ",
+    "title": "Why you Should Learn R Language? | Features of R Language | R Programming Tutorial for Beginners  #2",
+    "duration": "14:27"
+  },
+  {
+    "order": 3,
+    "video_id": "UqYLkc9NgGY",
+    "title": "How to Download & Install R and R Studio on Windows? | R Programming Tutorial for Beginners  #3",
+    "duration": "14:53"
+  },
+  {
+    "order": 4,
+    "video_id": "Dhw4HAMDdvw",
+    "title": "How to Write the First Program in R (Create Program in 15 Minutes) | R Programming Tutorial  #4",
+    "duration": "15:44"
+  },
+  {
+    "order": 5,
+    "video_id": "BhOOnF5326o",
+    "title": "How to Run/Create the First Program in R Studio? (Step-by-Step) | R Programming Tutorial #5",
+    "duration": "19:51"
+  },
+  {
+    "order": 6,
+    "video_id": "Et-LFDnh3eo",
+    "title": "Variables in R Programming | Complete Explanation | R Programming Tutorial for Beginners #6",
+    "duration": "12:06"
+  },
+  {
+    "order": 7,
+    "video_id": "WDJJ-x4E_bc",
+    "title": "Data Types in R Programming (in Hindi) | R Programming Tutorial for Beginners #7",
+    "duration": "16:13"
+  },
+  {
+    "order": 8,
+    "video_id": "tpeEr2KvT8I",
+    "title": "Converting Data Types in R (in Hindi)  | R Programming Tutorial for Beginners #8",
+    "duration": "15:25"
+  },
+  {
+    "order": 9,
+    "video_id": "OKQJXIA10Ho",
+    "title": "Operators in R Programming (in Hindi)  | R Programming Tutorial for Beginners #9",
+    "duration": "20:49"
+  },
+  {
+    "order": 10,
+    "video_id": "Br-d0d90GIc",
+    "title": "If-Else Statement in R Programming (In Hindi) | R Programming Tutorial for Beginners #10",
+    "duration": "14:39"
+  },
+  {
+    "order": 11,
+    "video_id": "W0iiy_kBgAg",
+    "title": "Switch Statement in R Programming (In Hindi) | R Programming Tutorial for Beginners #11",
+    "duration": "10:19"
+  },
+  {
+    "order": 12,
+    "video_id": "eGJ6c5xB5tI",
+    "title": "Next & Break Statement in R Programming (In Hindi) | R Programming Tutorial for Beginners #12",
+    "duration": "7:58"
+  },
+  {
+    "order": 13,
+    "video_id": "OtDVdaryBWs",
+    "title": "For Loop in R Programming (In Hindi) | R Programming Tutorial for Beginners #13",
+    "duration": "5:37"
+  },
+  {
+    "order": 14,
+    "video_id": "Gt4pTI26Ggs",
+    "title": "Repeat Loop in R Programming (In Hindi) | R Programming Tutorial for Beginners #14",
+    "duration": "4:55"
+  },
+  {
+    "order": 15,
+    "video_id": "kpr_ShvUwZ0",
+    "title": "While Loop in R Programming (In Hindi) | R Programming Tutorial for Beginners #15",
+    "duration": "4:51"
+  },
+  {
+    "order": 16,
+    "video_id": "BaNNqnu2Njs",
+    "title": "How to Take Input from Users in R Programming (In Hindi) | R Programming Tutorial for Beginners #16",
+    "duration": "10:27"
+  },
+  {
+    "order": 17,
+    "video_id": "Q3HSvPZcJ1A",
+    "title": "How to Write Functions in R Programming (In Hindi) | R Programming Tutorial for Beginners #17",
+    "duration": "13:43"
+  },
+  {
+    "order": 18,
+    "video_id": "Q9Uu9_9qLN0",
+    "title": "Built-In Function in R Programming (In Hindi) | R Programming Tutorial for Beginners #18",
+    "duration": "20:15"
+  },
+  {
+    "order": 19,
+    "video_id": "PwyTvWacf2k",
+    "title": "Vectors in R Programming (In Hindi) | R Data Structures | R Programming Tutorial for Beginners #19",
+    "duration": "38:05"
+  },
+  {
+    "order": 20,
+    "video_id": "fcKNGBsU8o4",
+    "title": "Lists in R Programming (In Hindi) | R Data Structures | R Programming Tutorial for Beginners #20",
+    "duration": "21:38"
+  },
+  {
+    "order": 21,
+    "video_id": "X7m9ZkSYsOQ",
+    "title": "How to Create Vector Functions in R Programming | R Data Structures | R Programming Tutorial #21",
+    "duration": "13:34"
+  },
+  {
+    "order": 22,
+    "video_id": "U_nwEuGjMdo",
+    "title": "Array In R Programming (In Hindi) | R Data Structures | R Programming Tutorial for Beginners #22",
+    "duration": "18:32"
+  },
+  {
+    "order": 23,
+    "video_id": "8lVS2fP4eg8",
+    "title": "How to Create s Matrix in R Programming (In Hindi) | R Data Structures | R Programming Tutorial #23",
+    "duration": "26:10"
+  },
+  {
+    "order": 24,
+    "video_id": "vYUieoSJVDI",
+    "title": "How to Create a Data Frame in R  | R Data Structures | R Programming Tutorial for Beginners #24",
+    "duration": "25:34"
+  },
+  {
+    "order": 25,
+    "video_id": "TiB9xj7ZT0M",
+    "title": "Complete Factors in R Programming (Theoretical & Practical) | R Programming Tutorial #25",
+    "duration": "22:00"
+  },
+  {
+    "order": 26,
+    "video_id": "OAB-iD54Mis",
+    "title": "How to Import Data of CSV Files in R | Data Importing | R Programming Tutorial for Beginners #26",
+    "duration": "40:09"
+  },
+  {
+    "order": 27,
+    "video_id": "cMj0Mwyr8bc",
+    "title": "Manipulate Data in R with dplyr Package | What is, Variables, Using dplyr Package #27",
+    "duration": "33:30"
+  },
+  {
+    "order": 28,
+    "video_id": "QNotmOaunWk",
+    "title": "How to Import R Data from Excel Files | R Programming Tutorial for Beginners #28",
+    "duration": "6:02"
+  },
+  {
+    "order": 29,
+    "video_id": "_6C-p_c1MVQ",
+    "title": "How to Import R Data in MySQL Database | R Programming Tutorial for Beginners #29",
+    "duration": "15:30"
+  },
+  {
+    "order": 30,
+    "video_id": "cmfwFhQKsGc",
+    "title": "How to Make Pie Chart in R? | R Data Visualization | R Programming Tutorial for Beginners #30",
+    "duration": "19:09"
+  },
+  {
+    "order": 31,
+    "video_id": "HjoLq5Hlq00",
+    "title": "How to Make Bar Charts in R? | R Data Visualization | R Programming Tutorial for Beginners #31",
+    "duration": "12:19"
+  },
+  {
+    "order": 32,
+    "video_id": "UJ3jMh7tS3Y",
+    "title": "How to Make Histogram in R? | R Data Visualization | R Programming Tutorial for Beginners #32",
+    "duration": "8:09"
+  },
+  {
+    "order": 33,
+    "video_id": "0aH0xSSTnT8",
+    "title": "How to Make Line Graph in R? | R Data Visualization | R Programming Tutorial for Beginners #33",
+    "duration": "7:26"
+  },
+  {
+    "order": 34,
+    "video_id": "HhhEZEEcm6A",
+    "title": "How to Make Scatter plot in R? | R Data Visualization | R Programming Tutorial for Beginners #34",
+    "duration": "15:42"
+  },
+  {
+    "order": 35,
+    "video_id": "uURUc2UoN1I",
+    "title": "How to Make Boxplot in R? | R Data Visualization | R Programming Tutorial for Beginners #35",
+    "duration": "16:14"
+  }
+]
