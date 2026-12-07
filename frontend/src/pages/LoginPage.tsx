@@ -42,12 +42,6 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const fillDemoAccount = () => {
-    setEmail('developer@codingtaskfactory.io');
-    setPassword('Developer@2026!');
-    setError(null);
-  };
-
   return (
     <div className="min-h-screen bg-[#141415] flex flex-col text-[#ededed]">
       <div className="flex-1 flex">
@@ -197,14 +191,7 @@ export const LoginPage: React.FC = () => {
               </button>
             </form>
 
-            <div className="space-y-2.5 text-center text-xs text-[#85858b]">
-              <button
-                type="button"
-                onClick={fillDemoAccount}
-                className="text-[#a1a1a6] hover:text-[#ededed] font-mono underline underline-offset-4 transition-colors"
-              >
-                Use demo credentials (developer@codingtaskfactory.io)
-              </button>
+            <div className="text-center text-xs text-[#85858b]">
               <p>
                 No account yet?{' '}
                 <Link to="/register" className="font-medium text-[#ededed] hover:text-[#e5a00d] transition-colors">
