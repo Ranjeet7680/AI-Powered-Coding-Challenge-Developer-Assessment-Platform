@@ -1,15 +1,19 @@
 from contextlib import asynccontextmanager
 import os
 
-# Load environment variables from .env before importing modules that read os.getenv()
-env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
-if os.path.exists(env_path):
-    with open(env_path, "r", encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line and not line.startswith("#") and "=" in line:
-                k, v = line.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip())
+# Load environment variables from backend/.env and project root .env before module imports
+_backend_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _env_file in (
+    os.path.join(_backend_dir, ".env"),
+    os.path.join(os.path.dirname(_backend_dir), ".env"),
+):
+    if os.path.exists(_env_file):
+        with open(_env_file, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip())
 
 from fastapi import FastAPI, Depends, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,7 +24,7 @@ from sqlalchemy.orm import Session
 
 from .database import engine, Base, SessionLocal, ensure_schema_migrations, get_db
 from .models import User, Challenge
-from .routers import auth, challenges, ai_generator, execution, submissions, assessments, analytics, user, videos, ml_course
+from .routers import auth, challenges, ai_generator, execution, submissions, assessments, analytics, user, videos, ml_course, payments
 from .services.code_runner import get_runtime_capabilities
 
 # Create tables and apply lightweight SQLite column migrations
@@ -151,6 +155,7 @@ app.include_router(ml_course.r_router)
 app.include_router(ml_course.javadsa_router)
 app.include_router(ml_course.share_router)
 app.include_router(ml_course.public_share_router)
+app.include_router(payments.router)
 
 
 @app.get("/api/health")

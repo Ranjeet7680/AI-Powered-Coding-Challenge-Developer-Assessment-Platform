@@ -133,6 +133,41 @@ export const api = {
       supported_languages: string;
     }>('/platform-stats'),
 
+  // Razorpay Payments
+  createOrder: (data: {
+    amount: number;
+    currency: string;
+    receipt?: string;
+    plan_id?: string;
+    billing_cycle?: string;
+  }) =>
+    request<{
+      order_id: string;
+      amount: number;
+      currency: string;
+      receipt?: string;
+      key_id?: string;
+    }>('/create-order', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
+  verifyPayment: (data: {
+    razorpay_order_id: string;
+    razorpay_payment_id: string;
+    razorpay_signature: string;
+  }) =>
+    request<{
+      success: boolean;
+      verified: boolean;
+      order_id: string;
+      payment_id: string;
+      status: string;
+    }>('/verify-payment', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+
   // Challenges
   getChallenges: (params?: {
     search?: string;

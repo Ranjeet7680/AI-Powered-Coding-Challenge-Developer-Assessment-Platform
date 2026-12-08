@@ -236,3 +236,20 @@ class CourseGoodiesClaim(Base):
     status = Column(String, default="Confirmed — Preparing Dispatch")
     created_at = Column(DateTime, default=datetime.datetime.utcnow)
 
+
+class PaymentOrder(Base):
+    __tablename__ = "payment_orders"
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(String, ForeignKey("users.id"), nullable=True, index=True)
+    razorpay_order_id = Column(String, unique=True, index=True, nullable=False)
+    razorpay_payment_id = Column(String, nullable=True, index=True)
+    amount = Column(Integer, nullable=False)
+    currency = Column(String, default="INR", nullable=False)
+    receipt = Column(String, nullable=True)
+    plan_id = Column(String, nullable=True)
+    billing_cycle = Column(String, nullable=True)
+    status = Column(String, default="created", nullable=False)
+    created_at = Column(DateTime, default=datetime.datetime.utcnow)
+    verified_at = Column(DateTime, nullable=True)
+

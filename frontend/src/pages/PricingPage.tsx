@@ -3,12 +3,18 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
+import { useAuth, useToast } from '../context/useContexts';
+import { api } from '../services/api';
+import { ensureRazorpayLoaded } from '../utils/razorpay';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Check,
+  CheckCircle2,
   CreditCard,
   Globe,
+  Loader2,
   ShieldCheck,
 } from 'lucide-react';
 
@@ -24,6 +30,10 @@ interface PlanSpec {
   cta: string;
   ctaTo: string;
   featured: boolean;
+  monthlyInrPaise?: number;
+  annualInrPaise?: number;
+  monthlyUsdCents?: number;
+  annualUsdCents?: number;
   perks: string[];
 }
 
@@ -59,6 +69,10 @@ const PLANS: PlanSpec[] = [
     cta: 'Upgrade to Pro',
     ctaTo: '/register',
     featured: true,
+    monthlyInrPaise: 149900,
+    annualInrPaise: 1438800,
+    monthlyUsdCents: 1900,
+    annualUsdCents: 18000,
     perks: [
       'All 7 LMS Academies (327+ lectures & quizzes)',
       'Unlimited AI challenge generation & Copilot reviews',
@@ -79,6 +93,10 @@ const PLANS: PlanSpec[] = [
     cta: 'Choose Team',
     ctaTo: '/register',
     featured: false,
+    monthlyInrPaise: 399900,
+    annualInrPaise: 3838800,
+    monthlyUsdCents: 4900,
+    annualUsdCents: 46800,
     perks: [
       'Everything in Pro for up to 20 seats',
       'Custom timed technical assessment builder',
@@ -110,11 +128,134 @@ const PLANS: PlanSpec[] = [
 export const PricingPage: React.FC = () => {
   const [annualBilling, setAnnualBilling] = useState(false);
   const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
+  const [processingPlanId, setProcessingPlanId] = useState<string | null>(null);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [verifiedReceipt, setVerifiedReceipt] = useState<{
+    planName: string;
+    orderId: string;
+    paymentId: string;
+    amountDisplay: string;
+  } | null>(null);
+
+  const { user } = useAuth();
+  const { showToast } = useToast();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     document.title = 'Pricing & Plans — Coding Task Factory';
   }, []);
+
+  const handleCheckout = async (plan: PlanSpec) => {
+    if (processingPlanId) return;
+    const amountMinor =
+      currency === 'INR'
+        ? annualBilling
+          ? plan.annualInrPaise
+          : plan.monthlyInrPaise
+        : annualBilling
+        ? plan.annualUsdCents
+        : plan.monthlyUsdCents;
+
+    if (!amountMinor || amountMinor < 100) {
+      setPaymentError('Minimum payable amount is 100 paise.');
+      return;
+    }
+
+    setPaymentError(null);
+    setVerifiedReceipt(null);
+    setProcessingPlanId(plan.id);
+
+    try {
+      await ensureRazorpayLoaded();
+      const order = await api.createOrder({
+        amount: amountMinor,
+        currency,
+        receipt: `ctf_${plan.id}_${Date.now().toString().slice(-8)}`,
+        plan_id: plan.id,
+        billing_cycle: annualBilling ? 'annual' : 'monthly',
+      });
+
+      const checkoutKey =
+        (import.meta.env.VITE_RAZORPAY_KEY_ID as string | undefined)?.trim() || order.key_id;
+      if (!checkoutKey || !window.Razorpay) {
+        throw new Error('Razorpay checkout key is unavailable.');
+      }
+
+      const unitPrice =
+        currency === 'INR'
+          ? `₹${(order.amount / 100).toLocaleString('en-IN')}`
+          : `$${(order.amount / 100).toLocaleString('en-US')}`;
+
+      const rzp = new window.Razorpay({
+        key: checkoutKey,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Coding Task Factory',
+        description: `${plan.name} Plan (${annualBilling ? 'Annual' : 'Monthly'})`,
+        order_id: order.order_id,
+        prefill: {
+          name: user?.full_name || '',
+          email: user?.email || '',
+        },
+        notes: {
+          plan_id: plan.id,
+          billing_cycle: annualBilling ? 'annual' : 'monthly',
+        },
+        theme: { color: '#e5a00d' },
+        modal: {
+          ondismiss: () => {
+            setProcessingPlanId(null);
+            setPaymentError('Checkout window closed before completing payment.');
+            showToast('Payment cancelled.', 'info');
+          },
+        },
+        handler: async (response) => {
+          try {
+            const verification = await api.verifyPayment({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            });
+            if (verification.verified) {
+              setVerifiedReceipt({
+                planName: plan.name,
+                orderId: verification.order_id,
+                paymentId: verification.payment_id,
+                amountDisplay: unitPrice,
+              });
+              showToast(`Payment verified! ${plan.name} plan activated.`, 'success');
+            }
+          } catch (verifyErr: unknown) {
+            const msg =
+              verifyErr instanceof Error
+                ? verifyErr.message
+                : 'Signature verification failed.';
+            setPaymentError(msg);
+            showToast(msg, 'error');
+          } finally {
+            setProcessingPlanId(null);
+          }
+        },
+      });
+
+      rzp.on('payment.failed', (failure) => {
+        const msg =
+          failure.error?.description ||
+          failure.error?.reason ||
+          'Payment failed during Razorpay authorization.';
+        setPaymentError(msg);
+        setProcessingPlanId(null);
+        showToast(msg, 'error');
+      });
+
+      rzp.open();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Unable to initiate Razorpay checkout.';
+      setPaymentError(msg);
+      showToast(msg, 'error');
+      setProcessingPlanId(null);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#141415] text-[#ededed] flex flex-col">
@@ -188,6 +329,46 @@ export const PricingPage: React.FC = () => {
             </div>
           </header>
 
+          {verifiedReceipt && (
+            <div className="rounded-xl border border-[#4cc38a]/50 bg-[#19191b] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 strokeWidth={1.5} className="w-5 h-5 text-[#4cc38a] shrink-0 mt-0.5" />
+                <div className="space-y-1 text-xs">
+                  <p className="text-sm font-medium text-[#ededed]">
+                    Payment verified — {verifiedReceipt.planName} Plan ({verifiedReceipt.amountDisplay})
+                  </p>
+                  <p className="font-mono text-[#a1a1a6]">
+                    Order ID: <span className="text-[#ededed]">{verifiedReceipt.orderId}</span> · Payment ID:{' '}
+                    <span className="text-[#ededed]">{verifiedReceipt.paymentId}</span>
+                  </p>
+                </div>
+              </div>
+              <Link
+                to={user ? '/app/dashboard' : '/register'}
+                className="inline-flex items-center gap-1.5 px-4 h-9 rounded-lg text-xs font-medium text-[#141415] bg-[#ededed] hover:bg-white transition-colors shrink-0"
+              >
+                <span>{user ? 'Open workspace' : 'Complete account setup'}</span>
+                <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          )}
+
+          {paymentError && (
+            <div className="rounded-xl border border-[#e5484d]/45 bg-[#19191b] p-4 flex items-center justify-between gap-3 text-xs text-[#e5484d]">
+              <div className="flex items-center gap-2.5">
+                <AlertCircle strokeWidth={1.5} className="w-4 h-4 shrink-0" />
+                <span>{paymentError}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPaymentError(null)}
+                className="text-[#85858b] hover:text-[#ededed] font-mono shrink-0"
+              >
+                Dismiss
+              </button>
+            </div>
+          )}
+
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 tabular-nums">
             {PLANS.map((plan, idx) => {
               const displayPrice =
@@ -237,17 +418,38 @@ export const PricingPage: React.FC = () => {
                     </ul>
                   </div>
 
-                  <Link
-                    to={plan.ctaTo}
-                    className={`mt-8 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-medium text-xs transition-colors ${
-                      plan.featured
-                        ? 'bg-[#ededed] hover:bg-white text-[#141415]'
-                        : 'bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08]'
-                    }`}
-                  >
-                    <span>{plan.cta}</span>
-                    <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5" />
-                  </Link>
+                  {(plan.id === 'pro' || plan.id === 'team') ? (
+                    <button
+                      type="button"
+                      onClick={() => handleCheckout(plan)}
+                      disabled={processingPlanId !== null}
+                      className={`mt-8 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-medium text-xs transition-colors disabled:opacity-60 ${
+                        plan.featured
+                          ? 'bg-[#ededed] hover:bg-white text-[#141415]'
+                          : 'bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08]'
+                      }`}
+                    >
+                      {processingPlanId === plan.id ? (
+                        <>
+                          <Loader2 strokeWidth={1.5} className="w-3.5 h-3.5 animate-spin" />
+                          <span>Opening Razorpay...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{plan.cta}</span>
+                          <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5" />
+                        </>
+                      )}
+                    </button>
+                  ) : (
+                    <Link
+                      to={plan.ctaTo}
+                      className="mt-8 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-medium text-xs transition-colors bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08]"
+                    >
+                      <span>{plan.cta}</span>
+                      <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
                 </motion.div>
               );
             })}

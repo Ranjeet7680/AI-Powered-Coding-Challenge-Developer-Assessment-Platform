@@ -10,7 +10,8 @@
 **/*.db
 **/*.sqlite3
 .env
-.env.local
+.env*
+**/.env*
 /repos
 /task_packages
 /validation_evidence

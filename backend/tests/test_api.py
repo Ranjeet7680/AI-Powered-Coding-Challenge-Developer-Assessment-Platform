@@ -448,3 +448,146 @@ def test_certificates_detailing_verify_and_pdf(client: TestClient):
     assert pdf_res.content.startswith(b"%PDF-")
     assert len(pdf_res.content) > 2000
 
+
+def test_razorpay_order_creation_and_signature_verification(client: TestClient, monkeypatch):
+    import hashlib
+    import hmac
+    import razorpay
+    import razorpay.errors
+    from app.models import PaymentOrder
+
+    # 1. Missing credentials -> 401
+    monkeypatch.setenv("RAZORPAY_KEY_ID", "")
+    monkeypatch.setenv("RAZORPAY_KEY_SECRET", "")
+    unconfigured = client.post(
+        "/api/create-order",
+        json={"amount": 149900, "currency": "INR", "receipt": "rcpt_unconfigured"},
+    )
+    assert unconfigured.status_code == 401
+
+    monkeypatch.setenv("RAZORPAY_KEY_ID", "rzp_test_dummy_key")
+    monkeypatch.setenv("RAZORPAY_KEY_SECRET", "dummy_secret_key_for_unit_test")
+
+    # 2. Validation: minimum 100 paise -> 400
+    too_small = client.post(
+        "/api/create-order",
+        json={"amount": 50, "currency": "INR", "receipt": "rcpt_small"},
+    )
+    assert too_small.status_code == 400
+
+    # 3. Upstream Razorpay auth failure -> 401
+    class AuthFailOrderApi:
+        def create(self, data):
+            raise razorpay.errors.BadRequestError("Authentication failed")
+
+    class DummyAuthFailClient:
+        def __init__(self, auth=None):
+            self.order = AuthFailOrderApi()
+
+    monkeypatch.setattr(razorpay, "Client", DummyAuthFailClient)
+    auth_fail = client.post(
+        "/api/create-order",
+        json={"amount": 149900, "currency": "INR", "receipt": "rcpt_auth_fail"},
+    )
+    assert auth_fail.status_code == 401
+
+    # 4. Upstream Razorpay server error -> 500
+    class ErrorOrderApi:
+        def create(self, data):
+            raise razorpay.errors.ServerError("Gateway unavailable")
+
+    class DummyErrorClient:
+        def __init__(self, auth=None):
+            self.order = ErrorOrderApi()
+
+    monkeypatch.setattr(razorpay, "Client", DummyErrorClient)
+    srv_err = client.post(
+        "/api/create-order",
+        json={"amount": 149900, "currency": "INR", "receipt": "rcpt_srv_err"},
+    )
+    assert srv_err.status_code == 500
+
+    # 5. Valid create-order -> 200 and DB record created
+    class OkOrderApi:
+        def create(self, data):
+            return {
+                "id": "order_test_999111",
+                "amount": data["amount"],
+                "currency": data["currency"],
+                "receipt": data["receipt"],
+            }
+
+    class DummyOkClient:
+        def __init__(self, auth=None):
+            self.order = OkOrderApi()
+
+    monkeypatch.setattr(razorpay, "Client", DummyOkClient)
+    created = client.post(
+        "/api/create-order",
+        json={
+            "amount": 149900,
+            "currency": "INR",
+            "receipt": "rcpt_pro_1",
+            "plan_id": "pro",
+            "billing_cycle": "monthly",
+        },
+    )
+    assert created.status_code == 200, created.text
+    created_data = created.json()
+    assert created_data["order_id"] == "order_test_999111"
+    assert created_data["amount"] == 149900
+    assert created_data["currency"] == "INR"
+    assert created_data["key_id"] == "rzp_test_dummy_key"
+
+    # 6. Verify missing fields -> 400
+    missing_fields = client.post(
+        "/api/verify-payment",
+        json={"razorpay_order_id": "order_test_999111"},
+    )
+    assert missing_fields.status_code == 400
+
+    # 7. Verify invalid signature -> 400 and status stays 'created'
+    bad_sig = client.post(
+        "/api/verify-payment",
+        json={
+            "razorpay_order_id": "order_test_999111",
+            "razorpay_payment_id": "pay_test_777",
+            "razorpay_signature": "invalid_hex_signature",
+        },
+    )
+    assert bad_sig.status_code == 400
+
+    db = TestingSessionLocal()
+    try:
+        row = db.query(PaymentOrder).filter(PaymentOrder.razorpay_order_id == "order_test_999111").first()
+        assert row is not None and row.status == "created"
+    finally:
+        db.close()
+
+    # 8. Verify valid HMAC-SHA256 signature -> 200 and marks order 'paid'
+    valid_sig = hmac.new(
+        b"dummy_secret_key_for_unit_test",
+        b"order_test_999111|pay_test_777",
+        hashlib.sha256,
+    ).hexdigest()
+    good_verify = client.post(
+        "/api/verify-payment",
+        json={
+            "razorpay_order_id": "order_test_999111",
+            "razorpay_payment_id": "pay_test_777",
+            "razorpay_signature": valid_sig,
+        },
+    )
+    assert good_verify.status_code == 200, good_verify.text
+    v_body = good_verify.json()
+    assert v_body["verified"] is True
+    assert v_body["status"] == "paid"
+
+    db = TestingSessionLocal()
+    try:
+        row = db.query(PaymentOrder).filter(PaymentOrder.razorpay_order_id == "order_test_999111").first()
+        assert row is not None and row.status == "paid" and row.razorpay_payment_id == "pay_test_777"
+    finally:
+        db.close()
+
+
