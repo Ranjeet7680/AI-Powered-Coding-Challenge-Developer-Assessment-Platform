@@ -187,26 +187,71 @@ def _draw_qr_matrix(c: canvas.Canvas, x: float, y: float, size: float, verify_pa
 
 
 def _draw_seal(c: canvas.Canvas, cx: float, cy: float, radius: float) -> None:
-    """Draw an embossed vector verification seal."""
+    """Draw a high-precision embossed vector verification seal."""
+    import math
+
     c.saveState()
+    # Subtle notched outer brass rosette
+    c.setFillColor(colors.HexColor("#18191D"))
     c.setStrokeColor(colors.HexColor("#D4AF37"))
-    c.setFillColor(colors.HexColor("#171C2E"))
-    c.setLineWidth(1.6)
+    c.setLineWidth(1.5)
     c.circle(cx, cy, radius, stroke=1, fill=1)
 
-    c.setStrokeColor(colors.HexColor("#F59E0B"))
-    c.setLineWidth(0.75)
-    c.setDash(2, 2)
-    c.circle(cx, cy, radius - 4.5, stroke=1, fill=0)
+    c.setStrokeColor(colors.HexColor("#E5A00D"))
+    c.setLineWidth(0.65)
+    for deg in range(0, 360, 15):
+        rad = math.radians(deg)
+        r_in = radius - 3.0
+        r_out = radius - 0.8
+        c.line(cx + r_in * math.cos(rad), cy + r_in * math.sin(rad), cx + r_out * math.cos(rad), cy + r_out * math.sin(rad))
+
+    c.setStrokeColor(colors.HexColor("#D4AF37"))
+    c.setLineWidth(0.8)
+    c.circle(cx, cy, radius - 4.2, stroke=1, fill=0)
+
+    c.setDash(1.5, 1.8)
+    c.setStrokeColor(colors.HexColor("#FDE68A"))
+    c.setLineWidth(0.55)
+    c.circle(cx, cy, radius - 6.8, stroke=1, fill=0)
     c.setDash()
 
     c.setFillColor(colors.HexColor("#FDE68A"))
-    c.setFont("Helvetica-Bold", 6.2)
-    c.drawCentredString(cx, cy + 5, "VERIFIED")
-    c.setFont("Helvetica-Bold", 8.2)
-    c.drawCentredString(cx, cy - 4, "CTF")
-    c.setFont("Helvetica", 5.2)
-    c.drawCentredString(cx, cy - 12, "EXCELLENCE")
+    c.setFont("Helvetica-Bold", 5.8)
+    c.drawCentredString(cx, cy + 5.8, "VERIFIED")
+    c.setFillColor(colors.HexColor("#FFFFFF"))
+    c.setFont("Helvetica-Bold", 8.6)
+    c.drawCentredString(cx, cy - 3.2, "CTF")
+    c.setFillColor(colors.HexColor("#D4AF37"))
+    c.setFont("Helvetica-Bold", 5.0)
+    c.drawCentredString(cx, cy - 11.2, "EXCELLENCE")
+    c.restoreState()
+
+
+def _draw_corner_brackets(
+    c: canvas.Canvas,
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    arm: float = 16.0,
+) -> None:
+    """Draw four architectural L-shaped corner accents + diamond studs inside frame."""
+    c.saveState()
+    c.setStrokeColor(colors.HexColor("#E5A00D"))
+    c.setFillColor(colors.HexColor("#D4AF37"))
+    c.setLineWidth(1.3)
+
+    corners = [
+        (x0, y0, 1, 1),
+        (x1, y0, -1, 1),
+        (x0, y1, 1, -1),
+        (x1, y1, -1, -1),
+    ]
+    for cx, cy, dx, dy in corners:
+        c.line(cx, cy, cx + dx * arm, cy)
+        c.line(cx, cy, cx, cy + dy * arm)
+        # Small corner stud
+        c.circle(cx + dx * 4.0, cy + dy * 4.0, 1.3, stroke=0, fill=1)
     c.restoreState()
 
 
@@ -261,118 +306,147 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
     c.setSubject(f"Verified Credential {credential_id}")
     c.setCreator("Coding Task Factory Credential Engine")
 
-    # Background obsidian canvas
-    c.setFillColor(colors.HexColor("#060913"))
+    # Full-bleed obsidian backdrop (prevents white scanner/print border gaps)
+    c.setFillColor(colors.HexColor("#0B0C0E"))
     c.rect(0, 0, width, height, stroke=0, fill=1)
 
-    # Subtle diagonal watermark pattern
-    c.saveState()
-    c.setStrokeColor(colors.HexColor("#0F172A"))
-    c.setLineWidth(0.5)
-    for offset in range(-600, 1400, 28):
-        c.line(offset, 0, offset + height * 0.6, height)
-    c.restoreState()
-
-    # Main elevated plate
-    margin = 24
+    # Main elevated graphite plate
+    margin = 22.0
+    plate_x = margin
+    plate_y = margin
     plate_w = width - 2 * margin
     plate_h = height - 2 * margin
-    c.setFillColor(colors.HexColor("#0B1020"))
-    c.setStrokeColor(colors.HexColor("#334155"))
+    c.setFillColor(colors.HexColor("#131417"))
+    c.setStrokeColor(colors.HexColor("#27272A"))
     c.setLineWidth(1.0)
-    c.roundRect(margin, margin, plate_w, plate_h, 12, stroke=1, fill=1)
+    c.roundRect(plate_x, plate_y, plate_w, plate_h, 10, stroke=1, fill=1)
 
-    # Gold outer hairline border + indigo inner border
+    # Subtle diagonal security guilloche clipped strictly INSIDE the inner plate
+    c.saveState()
+    clip = c.beginPath()
+    clip.roundRect(plate_x + 14, plate_y + 14, plate_w - 28, plate_h - 28, 6)
+    c.clipPath(clip, stroke=0, fill=0)
+    c.setStrokeColor(colors.HexColor("#1A1B20"))
+    c.setLineWidth(0.55)
+    for offset in range(-500, 1300, 26):
+        c.line(offset, plate_y, offset + plate_h * 0.65, plate_y + plate_h)
+    c.restoreState()
+
+    # Crisp double Brass-Gold frame + ornamental corner brackets
     c.setStrokeColor(colors.HexColor("#D4AF37"))
     c.setLineWidth(1.4)
-    c.roundRect(margin + 8, margin + 8, plate_w - 16, plate_h - 16, 8, stroke=1, fill=0)
+    c.roundRect(plate_x + 8, plate_y + 8, plate_w - 16, plate_h - 16, 8, stroke=1, fill=0)
 
-    c.setStrokeColor(colors.HexColor("#4F46E5"))
-    c.setLineWidth(0.75)
-    c.roundRect(margin + 14, margin + 14, plate_w - 28, plate_h - 28, 6, stroke=1, fill=0)
+    c.setStrokeColor(colors.HexColor("#785E1E"))
+    c.setLineWidth(0.6)
+    c.roundRect(plate_x + 14, plate_y + 14, plate_w - 28, plate_h - 28, 6, stroke=1, fill=0)
+
+    _draw_corner_brackets(
+        c,
+        plate_x + 20,
+        plate_y + 20,
+        plate_x + plate_w - 20,
+        plate_y + plate_h - 20,
+        arm=15.0,
+    )
 
     # Header bar
-    header_y = height - 82
-    c.setFillColor(colors.HexColor("#4F46E5"))
-    c.roundRect(margin + 30, header_y - 4, 34, 34, 7, stroke=0, fill=1)
-    c.setFillColor(colors.white)
-    c.setFont("Courier-Bold", 13)
-    c.drawCentredString(margin + 47, header_y + 8, "</>")
+    header_y = height - 76
+    c.setFillColor(colors.HexColor("#1B1C21"))
+    c.setStrokeColor(colors.HexColor("#D4AF37"))
+    c.setLineWidth(1.0)
+    c.roundRect(margin + 32, header_y - 4, 34, 34, 7, stroke=1, fill=1)
+    c.setFillColor(colors.HexColor("#E5A00D"))
+    c.setFont("Courier-Bold", 12.5)
+    c.drawCentredString(margin + 49, header_y + 8, "</>")
 
-    c.setFillColor(colors.HexColor("#F8FAFC"))
-    c.setFont("Helvetica-Bold", 12)
-    c.drawString(margin + 74, header_y + 15, issuer.upper())
-    c.setFillColor(colors.HexColor("#94A3B8"))
+    c.setFillColor(colors.HexColor("#F4F4F5"))
+    c.setFont("Helvetica-Bold", 11.8)
+    c.drawString(margin + 76, header_y + 16, issuer.upper())
+    c.setFillColor(colors.HexColor("#A1A1AA"))
     c.setFont("Helvetica", 8.5)
-    c.drawString(margin + 74, header_y + 2, f"Verified Technical Credential Registry  |  Category: {category}")
+    c.drawString(margin + 76, header_y + 3, f"Verified Technical Credential Registry  |  Track: {category}")
 
     # Top-right verified badge pill
-    pill_w = 158
-    pill_h = 24
-    pill_x = width - margin - 30 - pill_w
-    pill_y = header_y + 2
-    c.setFillColor(colors.HexColor("#0F291E"))
-    c.setStrokeColor(colors.HexColor("#10B981"))
-    c.setLineWidth(0.9)
-    c.roundRect(pill_x, pill_y, pill_w, pill_h, 12, stroke=1, fill=1)
-    c.setFillColor(colors.HexColor("#34D399"))
-    c.setFont("Helvetica-Bold", 8.2)
-    c.drawCentredString(pill_x + pill_w / 2, pill_y + 8.5, "VERIFIED AUTHENTIC CREDENTIAL")
+    pill_w = 162
+    pill_h = 22
+    pill_x = width - margin - 32 - pill_w
+    pill_y = header_y + 4
+    c.setFillColor(colors.HexColor("#10251C"))
+    c.setStrokeColor(colors.HexColor("#4CC38A"))
+    c.setLineWidth(0.85)
+    c.roundRect(pill_x, pill_y, pill_w, pill_h, 11, stroke=1, fill=1)
+    c.setFillColor(colors.HexColor("#4CC38A"))
+    c.setFont("Helvetica-Bold", 7.8)
+    c.drawCentredString(pill_x + pill_w / 2, pill_y + 7.5, "VERIFIED AUTHENTIC CREDENTIAL")
 
-    # Main Title & Recipient
-    c.setFillColor(colors.HexColor("#FBBF24"))
-    c.setFont("Helvetica-Bold", 11)
-    c.drawCentredString(width / 2, height - 122, "CERTIFICATE OF ENGINEERING EXCELLENCE")
+    # Fine top rule below header
+    c.setStrokeColor(colors.HexColor("#27272A"))
+    c.setLineWidth(0.75)
+    c.line(margin + 32, height - 92, width - margin - 32, height - 92)
 
-    c.setFillColor(colors.HexColor("#94A3B8"))
-    c.setFont("Helvetica", 10)
-    c.drawCentredString(width / 2, height - 144, "This official credential certifies that")
+    # Center Hero: Title, Recipient, Program, Summary (balanced vertical spacing)
+    c.setFillColor(colors.HexColor("#E5A00D"))
+    c.setFont("Helvetica-Bold", 10.5)
+    c.drawCentredString(width / 2, height - 118, "CERTIFICATE OF ENGINEERING EXCELLENCE")
+
+    c.setFillColor(colors.HexColor("#A1A1AA"))
+    c.setFont("Helvetica", 9.8)
+    c.drawCentredString(width / 2, height - 139, "This official credential certifies that")
 
     c.setFillColor(colors.HexColor("#FFFFFF"))
-    c.setFont("Times-Bold", 32)
-    c.drawCentredString(width / 2, height - 182, recipient)
+    c.setFont("Times-Bold", 34)
+    c.drawCentredString(width / 2, height - 178, recipient)
 
-    # Underline rule beneath name
-    c.setStrokeColor(colors.HexColor("#6366F1"))
-    c.setLineWidth(1.2)
-    c.line(width / 2 - 170, height - 192, width / 2 + 170, height - 192)
+    # Gold accent underline rule + center diamond beneath recipient name
+    c.setStrokeColor(colors.HexColor("#D4AF37"))
+    c.setLineWidth(1.0)
+    c.line(width / 2 - 175, height - 189, width / 2 + 175, height - 189)
+    c.saveState()
+    c.translate(width / 2, height - 189)
+    c.rotate(45)
+    c.setFillColor(colors.HexColor("#E5A00D"))
+    c.rect(-2.3, -2.3, 4.6, 4.6, stroke=0, fill=1)
+    c.restoreState()
 
-    c.setFillColor(colors.HexColor("#94A3B8"))
-    c.setFont("Helvetica", 10)
-    c.drawCentredString(width / 2, height - 212, "has successfully met all evaluation standards for")
+    c.setFillColor(colors.HexColor("#A1A1AA"))
+    c.setFont("Helvetica", 9.8)
+    c.drawCentredString(width / 2, height - 210, "has successfully met all evaluation criteria for")
 
     # Program title wrapped safely via Paragraph
     title_style = ParagraphStyle(
         "CertTitle",
         fontName="Helvetica-Bold",
-        fontSize=18,
-        leading=22,
+        fontSize=19,
+        leading=23,
         alignment=TA_CENTER,
-        textColor=colors.HexColor("#C7D2FE"),
+        textColor=colors.HexColor("#F5E6C4"),
     )
     title_para = Paragraph(title, title_style)
-    _, title_h = title_para.wrap(plate_w - 140, 60)
-    title_para.drawOn(c, margin + 70, height - 222 - title_h)
+    _, title_h = title_para.wrap(plate_w - 130, 60)
+    title_y = height - 220 - title_h
+    title_para.drawOn(c, margin + 65, title_y)
 
     summary_style = ParagraphStyle(
         "CertSummary",
         fontName="Helvetica",
-        fontSize=9.6,
-        leading=13.5,
+        fontSize=9.8,
+        leading=14,
         alignment=TA_CENTER,
-        textColor=colors.HexColor("#CBD5E1"),
+        textColor=colors.HexColor("#D4D4D8"),
     )
     summary_para = Paragraph(summary, summary_style)
-    _, sum_h = summary_para.wrap(plate_w - 170, 60)
-    summary_para.drawOn(c, margin + 85, height - 232 - title_h - sum_h)
+    _, sum_h = summary_para.wrap(plate_w - 160, 65)
+    summary_y = title_y - 10 - sum_h
+    summary_para.drawOn(c, margin + 80, summary_y)
 
-    # 4-Column Metric Boxes
-    box_y = 186
+    # Symmetric 4-Column Metric Boxes placed cleanly below summary
     box_h = 54
+    box_y = max(194.0, summary_y - 22.0 - box_h)
     gap = 12
-    total_row_w = plate_w - 120
+    total_row_w = plate_w - 112
     box_w = (total_row_w - 3 * gap) / 4
-    start_x = margin + 60
+    start_x = margin + 56
     metrics = [
         ("STANDING / GRADE", grade),
         ("EVALUATION SCORE", f"{score_percent}%"),
@@ -381,66 +455,43 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
     ]
     for idx, (label, val) in enumerate(metrics):
         bx = start_x + idx * (box_w + gap)
-        c.setFillColor(colors.HexColor("#11182C"))
-        c.setStrokeColor(colors.HexColor("#1E293B"))
+        c.setFillColor(colors.HexColor("#191A1E"))
+        c.setStrokeColor(colors.HexColor("#2E2F36"))
         c.setLineWidth(0.9)
         c.roundRect(bx, box_y, box_w, box_h, 6, stroke=1, fill=1)
-        c.setFillColor(colors.HexColor("#818CF8"))
-        c.setFont("Helvetica-Bold", 7)
+        c.setFillColor(colors.HexColor("#E5A00D"))
+        c.setFont("Helvetica-Bold", 7.0)
         c.drawCentredString(bx + box_w / 2, box_y + 36, label)
-        c.setFillColor(colors.HexColor("#F8FAFC"))
-        c.setFont("Helvetica-Bold", 11)
+        c.setFillColor(colors.HexColor("#FAFAFA"))
+        c.setFont("Helvetica-Bold", 11.2)
         trimmed = val if len(val) <= 22 else val[:20] + "..."
-        c.drawCentredString(bx + box_w / 2, box_y + 16, trimmed)
+        c.drawCentredString(bx + box_w / 2, box_y + 15.5, trimmed)
 
     # Verified Skill Pills
-    pills_y = 148
-    c.setFillColor(colors.HexColor("#94A3B8"))
-    c.setFont("Helvetica-Bold", 7.5)
-    c.drawCentredString(width / 2, pills_y + 20, "VERIFIED COMPETENCIES & DOMAIN SKILLS")
+    pills_y = box_y - 40.0
+    c.setFillColor(colors.HexColor("#A1A1AA"))
+    c.setFont("Helvetica-Bold", 7.3)
+    c.drawCentredString(width / 2, pills_y + 22, "VERIFIED COMPETENCIES & DOMAIN SKILLS")
 
-    pill_widths = [max(88.0, len(sk) * 5.4 + 22.0) for sk in skills]
+    pill_widths = [max(92.0, len(sk) * 5.4 + 22.0) for sk in skills]
     total_pills_w = sum(pill_widths) + max(0, len(skills) - 1) * 8
     cur_x = (width - total_pills_w) / 2
     for sk, pw in zip(skills, pill_widths):
-        c.setFillColor(colors.HexColor("#172036"))
-        c.setStrokeColor(colors.HexColor("#4F46E5"))
+        c.setFillColor(colors.HexColor("#191A1E"))
+        c.setStrokeColor(colors.HexColor("#3F3F46"))
         c.setLineWidth(0.75)
-        c.roundRect(cur_x, pills_y - 4, pw, 18, 9, stroke=1, fill=1)
-        c.setFillColor(colors.HexColor("#E0E7FF"))
-        c.setFont("Helvetica", 8)
-        c.drawCentredString(cur_x + pw / 2, pills_y + 2, sk)
+        c.roundRect(cur_x, pills_y - 3, pw, 18.5, 9, stroke=1, fill=1)
+        c.setFillColor(colors.HexColor("#E4E4E7"))
+        c.setFont("Helvetica", 8.0)
+        c.drawCentredString(cur_x + pw / 2, pills_y + 3.2, sk)
         cur_x += pw + 8
 
     # Divider line above footer
-    c.setStrokeColor(colors.HexColor("#1E293B"))
+    c.setStrokeColor(colors.HexColor("#2E2F36"))
     c.setLineWidth(0.8)
-    c.line(margin + 36, 132, width - margin - 36, 132)
+    c.line(margin + 36, 134, width - margin - 36, 134)
 
-    # Left Footer: Metadata & SHA-256 hash
-    left_x = margin + 40
-    c.setFillColor(colors.HexColor("#94A3B8"))
-    c.setFont("Helvetica-Bold", 7.2)
-    c.drawString(left_x, 112, "ISSUE DATE")
-    c.drawString(left_x + 115, 112, "CREDENTIAL ID")
-    c.setFillColor(colors.HexColor("#F8FAFC"))
-    c.setFont("Helvetica-Bold", 9.5)
-    c.drawString(left_x, 98, issue_str)
-    c.setFont("Courier-Bold", 9.5)
-    c.drawString(left_x + 115, 98, credential_id)
-
-    c.setFillColor(colors.HexColor("#94A3B8"))
-    c.setFont("Helvetica-Bold", 7.2)
-    c.drawString(left_x, 78, "SHA-256 VERIFICATION FINGERPRINT")
-    c.setFillColor(colors.HexColor("#34D399"))
-    c.setFont("Courier", 7.6)
-    c.drawString(left_x, 66, f"0x{cred_hash[:40]}...")
-
-    c.setFillColor(colors.HexColor("#64748B"))
-    c.setFont("Helvetica", 7.3)
-    c.drawString(left_x, 51, f"Verify authenticity online: /verify/{credential_id}")
-
-    # Center Footer: Real Scannable Verification QR Code
+    # Resolve canonical public verification URL
     public_base = (
         os.getenv("PUBLIC_APP_URL")
         or os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
@@ -450,20 +501,47 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
         public_base = f"https://{public_base}"
     verify_url = f"{public_base.rstrip('/')}/verify/{credential_id}"
 
-    qr_size = 68
+    # Left Footer: Metadata & SHA-256 hash + Clickable URL
+    left_x = margin + 40
+    c.setFillColor(colors.HexColor("#A1A1AA"))
+    c.setFont("Helvetica-Bold", 7.0)
+    c.drawString(left_x, 114, "ISSUE DATE")
+    c.drawString(left_x + 118, 114, "CREDENTIAL ID")
+    c.setFillColor(colors.HexColor("#FAFAFA"))
+    c.setFont("Helvetica-Bold", 9.6)
+    c.drawString(left_x, 100, issue_str)
+    c.setFont("Courier-Bold", 9.6)
+    c.drawString(left_x + 118, 100, credential_id)
+
+    c.setFillColor(colors.HexColor("#A1A1AA"))
+    c.setFont("Helvetica-Bold", 7.0)
+    c.drawString(left_x, 80, "SHA-256 VERIFICATION FINGERPRINT")
+    c.setFillColor(colors.HexColor("#4CC38A"))
+    c.setFont("Courier-Bold", 7.8)
+    c.drawString(left_x, 68, f"0x{cred_hash[:40]}...")
+
+    c.setFillColor(colors.HexColor("#A1A1AA"))
+    c.setFont("Helvetica", 7.2)
+    verify_label = f"Verify: {verify_url}"
+    c.drawString(left_x, 51, verify_label)
+    c.linkURL(verify_url, (left_x, 47, left_x + 250, 60), relative=0)
+
+    # Center Footer: Real Scannable Verification QR Code
+    qr_size = 70
     qr_x = width / 2 - qr_size / 2
     qr_y = 52
     _draw_qr_matrix(c, qr_x, qr_y, qr_size, verify_url)
-    c.setFillColor(colors.HexColor("#94A3B8"))
+    c.linkURL(verify_url, (qr_x, qr_y, qr_x + qr_size, qr_y + qr_size), relative=0)
+    c.setFillColor(colors.HexColor("#A1A1AA"))
     c.setFont("Helvetica-Bold", 6.2)
     c.drawCentredString(width / 2, 43, "SCAN TO VERIFY")
 
     # Right Footer: Signature & Seal
-    seal_cx = width - margin - 68
+    seal_cx = width - margin - 66
     seal_cy = 84
     _draw_seal(c, seal_cx, seal_cy, 25)
 
-    sig_x = seal_cx - 182
+    sig_x = seal_cx - 184
     sig_base_y = 82.0
     sig_scale = 0.62
 
@@ -471,7 +549,6 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
         return sig_x + px * sig_scale
 
     def sy(py: float) -> float:
-        # Convert 220x56 SVG coordinates into bottom-up PDF points anchored above sig_base_y
         return sig_base_y + (48.0 - py) * sig_scale
 
     c.saveState()
@@ -533,16 +610,19 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
     c.drawPath(p, stroke=1, fill=0)
     c.restoreState()
 
-    c.setStrokeColor(colors.HexColor("#475569"))
+    c.setStrokeColor(colors.HexColor("#52525B"))
     c.setLineWidth(0.75)
     c.line(sig_x, 81, sig_x + 140, 81)
 
-    c.setFillColor(colors.HexColor("#F8FAFC"))
-    c.setFont("Helvetica-Bold", 9.5)
+    c.setFillColor(colors.HexColor("#FAFAFA"))
+    c.setFont("Helvetica-Bold", 9.6)
     c.drawString(sig_x, 68, signatory)
-    c.setFillColor(colors.HexColor("#94A3B8"))
-    c.setFont("Helvetica", 7.8)
-    c.drawString(sig_x, 56, f"{signatory_title}, {issuer.split()[0]} Academy")
+    c.setFillColor(colors.HexColor("#A1A1AA"))
+    c.setFont("Helvetica", 7.4)
+    role_line = f"{signatory_title} · {issuer}"
+    if len(role_line) > 40:
+        role_line = signatory_title
+    c.drawString(sig_x, 56, role_line)
 
     c.showPage()
     c.save()

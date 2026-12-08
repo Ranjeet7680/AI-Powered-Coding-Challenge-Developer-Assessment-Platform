@@ -347,7 +347,7 @@ export const CertificatesPage: React.FC = () => {
           onClick={() => setSelectedCert(null)}
         >
           <div
-            className="w-full max-w-4xl max-h-[92dvh] overflow-y-auto custom-scrollbar bg-[#19191b] border border-white/[0.12] rounded-2xl p-4 sm:p-8 shadow-2xl flex flex-col relative"
+            className="w-full max-w-4xl max-h-[92dvh] overflow-y-auto custom-scrollbar bg-[#19191b] border border-white/[0.12] rounded-2xl p-4 sm:p-8 shadow-2xl flex flex-col relative print-certificate-shell"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5 no-print">
@@ -396,8 +396,12 @@ export const CertificatesPage: React.FC = () => {
 
             {modalTab === 'diploma' ? (
               <>
-                <div className="p-5 sm:p-8 rounded-xl border border-[#e5a00d]/45 bg-[#141415] text-center">
-                  <div className="border border-white/[0.08] rounded-lg p-5 sm:p-7 space-y-5">
+                <div className="relative p-5 sm:p-8 rounded-xl border border-[#D4AF37]/60 bg-[#131417] text-center">
+                  <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 w-4 h-4 border-t-2 border-l-2 border-[#e5a00d]/70" />
+                  <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 w-4 h-4 border-t-2 border-r-2 border-[#e5a00d]/70" />
+                  <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 w-4 h-4 border-b-2 border-l-2 border-[#e5a00d]/70" />
+                  <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 w-4 h-4 border-b-2 border-r-2 border-[#e5a00d]/70" />
+                  <div className="border border-white/[0.08] rounded-lg p-5 sm:p-7 space-y-5 bg-[#141518]/80">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-left border-b border-white/[0.08] pb-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-lg bg-[#19191b] border border-white/[0.1] flex items-center justify-center text-[#e5a00d] shrink-0">

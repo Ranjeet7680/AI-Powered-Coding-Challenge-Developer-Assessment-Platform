@@ -155,10 +155,22 @@
 }
 
 /* Print Styles for Verified Certificates */
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
 @media print {
+  html,
   body {
-    background: #ffffff !important;
-    color: #171717 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: #0d0e11 !important;
+    color: #ededed !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   .no-print {
@@ -168,16 +180,30 @@
   .print-certificate {
     position: fixed !important;
     inset: 0 !important;
-    background: #141415 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: #0d0e11 !important;
     color: #ededed !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
     border: none !important;
     box-shadow: none !important;
     margin: 0 !important;
-    padding: 2rem !important;
+    padding: 18px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
+  }
+
+  .print-certificate-shell {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 }

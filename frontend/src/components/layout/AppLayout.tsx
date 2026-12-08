@@ -672,7 +672,7 @@ export const AppLayout: React.FC = () => {
               </motion.div>
             </AnimatePresence>
           </div>
-          <div className="max-w-[1520px] w-full mx-auto">
+          <div className="max-w-[1520px] w-full mx-auto no-print">
             <Footer compact />
           </div>
         </main>
