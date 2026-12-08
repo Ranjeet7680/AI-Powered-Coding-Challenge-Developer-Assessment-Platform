@@ -5,6 +5,7 @@ import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { CodeGlyphField } from '../components/common/CodeGlyphField';
 import { api } from '../services/api';
+import { PricingControls, PricingPlansGrid } from '../components/pricing/PricingPlansGrid';
 import {
   ArrowRight,
   Code2,
@@ -39,6 +40,7 @@ export const LandingPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'ide' | 'generator' | 'dashboard' | 'review' | 'credentials'>('ide');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [annualBilling, setAnnualBilling] = useState(false);
+  const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
   const [previewVideo, setPreviewVideo] = useState<{
     title: string;
     video_url: string;
@@ -216,7 +218,7 @@ public:
 
   const solutions = [
     { title: 'Individual developers', desc: 'Practice algorithmic patterns and systems design with timed test feedback.', icon: Users },
-    { title: 'Students & learners', desc: 'Follow 127 ML and deep learning lectures paired with notes and coding labs.', icon: GraduationCap },
+    { title: 'Students & learners', desc: 'Follow 401 lectures across 9 ML, DL, LLM, and DSA academies paired with notes and labs.', icon: GraduationCap },
     { title: 'Educators & universities', desc: 'Assign problem sets with automated unit verification and progress tracking.', icon: Terminal },
     { title: 'Coding bootcamps', desc: 'Deliver hands-on exercises across four languages without local setup friction.', icon: Code2 },
     { title: 'Technical recruiters', desc: 'Screen candidates with timed multi-problem assessments and complexity audits.', icon: Briefcase },
@@ -458,7 +460,7 @@ public:
             {[
               { value: stats.coding_challenges, label: 'Coding challenges', note: '10 CS & ML domains' },
               { value: stats.supported_languages, label: 'Execution runtimes', note: 'Python, JS, TS, C++' },
-              { value: '127', label: 'Academy lectures', note: 'ML & deep learning tracks' },
+              { value: '401', label: 'Academy lectures', note: '9 structured LMS tracks' },
               { value: 'SHA-256', label: 'PDF credentials', note: 'QR & /verify registry' },
             ].map((item) => (
               <div
@@ -477,7 +479,7 @@ public:
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-20 sm:py-24">
+      <section id="features" className="py-20 sm:py-24 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-mono text-[#85858b] mb-2">Capabilities</p>
@@ -537,7 +539,7 @@ public:
       </section>
 
       {/* Product Showcase Tabs */}
-      <section id="challenges" className="py-20 sm:py-24">
+      <section id="challenges" className="py-20 sm:py-24 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
@@ -762,9 +764,9 @@ public:
       </section>
 
       {/* Video Masterclasses & Academies */}
-      <section id="videos" className="py-20 sm:py-24 bg-[#0f0f10] border-y border-white/[0.08]">
+      <section id="videos" className="py-20 sm:py-24 bg-[#0f0f10] border-y border-white/[0.08] scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-mono text-[#85858b] mb-2">Academies &amp; video library</p>
               <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#ededed]">
@@ -780,73 +782,55 @@ public:
                 to="/app/lms"
                 className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#ededed] hover:bg-white text-[#141415] font-medium text-xs transition-colors"
               >
-                <span>LMS hub</span>
+                <span>Explore LMS hub</span>
                 <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5" />
               </Link>
               <Link
-                to="/app/lms/ml"
+                to="/app/videos"
                 className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
               >
-                <BrainCircuit strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>ML track (106)</span>
-              </Link>
-              <Link
-                to="/app/lms/dl"
-                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
-              >
-                <GraduationCap strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>Stanford DL (21)</span>
-              </Link>
-              <Link
-                to="/app/lms/ds"
-                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
-              >
-                <BarChart3 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>Data Science (14)</span>
-              </Link>
-              <Link
-                to="/app/lms/biz"
-                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
-              >
-                <Briefcase strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>IITM Business (66)</span>
-              </Link>
-              <Link
-                to="/app/lms/agentic"
-                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
-              >
-                <Cpu strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>Agentic AI (23)</span>
-              </Link>
-              <Link
-                to="/app/lms/llm"
-                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
-              >
-                <Layers strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>LLMs from Scratch (43)</span>
-              </Link>
-              <Link
-                to="/app/lms/econ"
-                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
-              >
-                <Briefcase strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>IITM Economics (54)</span>
-              </Link>
-              <Link
-                to="/app/lms/r"
-                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
-              >
-                <BarChart3 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>R Lang (35)</span>
-              </Link>
-              <Link
-                to="/app/lms/javadsa"
-                className="inline-flex items-center gap-2 px-4 h-9 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08] font-medium text-xs transition-colors"
-              >
-                <Code2 strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
-                <span>Java DSA (39)</span>
+                <Play strokeWidth={1.5} className="w-3.5 h-3.5 text-[#a1a1a6]" />
+                <span>Video library</span>
               </Link>
             </div>
+          </div>
+
+          {/* 9 Structured Academy Tracks */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-10">
+            {[
+              { to: '/app/lms/ml', title: 'Machine Learning', count: '106 lectures', focus: 'Regression, ensembles, clustering & neural nets', icon: BrainCircuit },
+              { to: '/app/lms/dl', title: 'Stanford Deep Learning', count: '21 lectures', focus: 'CS229 optimization, backprop & transformers', icon: GraduationCap },
+              { to: '/app/lms/ds', title: 'Data Science & Big Data', count: '14 lectures', focus: 'Jupyter, NumPy, Pandas, JSON & visualization', icon: BarChart3 },
+              { to: '/app/lms/biz', title: 'IITM Business Fundamentals', count: '66 lectures', focus: 'Bayesian decisioning, DEA & pricing strategy', icon: Briefcase },
+              { to: '/app/lms/agentic', title: 'Agentic AI & MCP', count: '23 lectures', focus: 'LangGraph, CrewAI, Agno & tool-calling servers', icon: Cpu },
+              { to: '/app/lms/llm', title: 'LLMs from Scratch', count: '43 lectures', focus: 'BPE tokenizers, causal MHA, GPT-2 & Alpaca SFT', icon: Layers },
+              { to: '/app/lms/econ', title: 'IITM Managerial Economics', count: '54 lectures', focus: 'MRTS, elasticity, game theory & platform economics', icon: Briefcase },
+              { to: '/app/lms/r', title: 'R Programming & Analytics', count: '35 lectures', focus: 'Vectors, data frames, dplyr, MySQL & charts', icon: BarChart3 },
+              { to: '/app/lms/javadsa', title: 'Java & DSA Placement', count: '39 lectures', focus: 'OOP, recursion, trees, HashMap, tries & graphs', icon: Code2 },
+            ].map((track) => {
+              const Icon = track.icon;
+              return (
+                <Link
+                  key={track.to}
+                  to={track.to}
+                  className="group p-4 rounded-xl bg-[#19191b] border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#1e1e21] transition-colors flex items-start justify-between gap-3"
+                >
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#222225] border border-white/[0.08] flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon strokeWidth={1.5} className="w-4 h-4 text-[#a1a1a6] group-hover:text-[#e5a00d] transition-colors" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-medium text-[#ededed] truncate">{track.title}</span>
+                        <span className="text-[11px] font-mono text-[#e5a00d] tabular-nums">{track.count}</span>
+                      </div>
+                      <p className="text-xs text-[#85858b] mt-1 line-clamp-1">{track.focus}</p>
+                    </div>
+                  </div>
+                  <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5 text-[#85858b] group-hover:text-[#ededed] group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
+                </Link>
+              );
+            })}
           </div>
 
           {/* 3 Masterclass Cards */}
@@ -975,7 +959,7 @@ public:
       </section>
 
       {/* Solutions */}
-      <section id="solutions" className="py-20 bg-[#0f0f10] border-y border-white/[0.08]">
+      <section id="solutions" className="py-20 bg-[#0f0f10] border-y border-white/[0.08] scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <p className="text-xs font-mono text-[#85858b] mb-2">Use cases</p>
@@ -1003,143 +987,38 @@ public:
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="py-20 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+      <section id="pricing" className="py-20 sm:py-24 scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-xl">
               <p className="text-xs font-mono text-[#85858b] mb-2">Pricing</p>
               <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#ededed]">
                 Plans for practice and team screening
               </h2>
+              <p className="text-[#a1a1a6] text-sm mt-2 leading-relaxed">
+                Instant Razorpay checkout in INR or USD with UPI, cards, and netbanking.
+              </p>
             </div>
 
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#0f0f10] border border-white/[0.08] self-start">
-              <button
-                type="button"
-                onClick={() => setAnnualBilling(false)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                  !annualBilling ? 'bg-[#222225] text-[#ededed]' : 'text-[#85858b] hover:text-[#ededed]'
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                type="button"
-                onClick={() => setAnnualBilling(true)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                  annualBilling ? 'bg-[#222225] text-[#ededed]' : 'text-[#85858b] hover:text-[#ededed]'
-                }`}
-              >
-                Annual (20% off)
-              </button>
-            </div>
+            <PricingControls
+              currency={currency}
+              onCurrencyChange={setCurrency}
+              annualBilling={annualBilling}
+              onAnnualChange={setAnnualBilling}
+              controlBgClass="bg-[#0f0f10]"
+            />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 tabular-nums">
-            {[
-              {
-                name: 'Free',
-                desc: 'Open individual practice',
-                price: '$0',
-                cadence: 'forever',
-                cta: 'Get started',
-                featured: false,
-                perks: [
-                  '10 generated challenges / month',
-                  'Monaco coding workspace',
-                  'Standard test suite runner',
-                  'Leaderboard access',
-                ],
-              },
-              {
-                name: 'Pro',
-                desc: 'Interview preparation and mastery',
-                price: annualBilling ? '$15' : '$19',
-                cadence: 'per month',
-                cta: 'Start Pro trial',
-                featured: true,
-                perks: [
-                  'Unlimited generated challenges',
-                  'Deep complexity & code reviews',
-                  'Verified PDF credentials',
-                  'Analytics and competency radar',
-                  'Custom Gemini API key support',
-                ],
-              },
-              {
-                name: 'Team',
-                desc: 'Bootcamps and classrooms',
-                price: annualBilling ? '$39' : '$49',
-                cadence: 'per month',
-                cta: 'Choose Team',
-                featured: false,
-                perks: [
-                  'Everything in Pro',
-                  'Up to 20 team seats',
-                  'Custom assessment builder',
-                  'Cohort gradebook export',
-                ],
-              },
-              {
-                name: 'Enterprise',
-                desc: 'Hiring teams at scale',
-                price: 'Custom',
-                cadence: 'annual',
-                cta: 'Contact sales',
-                featured: false,
-                perks: [
-                  'Dedicated sandboxed cluster',
-                  'ATS integration (Greenhouse, Lever)',
-                  'Proctoring & integrity audit logs',
-                  'Priority support SLA',
-                ],
-              },
-            ].map((plan) => (
-              <div
-                key={plan.name}
-                className={`p-6 rounded-xl bg-[#19191b] border flex flex-col justify-between ${
-                  plan.featured ? 'border-[#e5a00d]/55' : 'border-white/[0.08]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-base font-medium text-[#ededed]">{plan.name}</h3>
-                    {plan.featured && (
-                      <span className="font-mono text-xs text-[#e5a00d]">Recommended</span>
-                    )}
-                  </div>
-                  <p className="text-xs text-[#85858b] mt-1">{plan.desc}</p>
-                  <div className="mt-5 mb-6 flex items-baseline gap-1.5">
-                    <span className="text-3xl font-medium text-[#ededed] font-mono">{plan.price}</span>
-                    <span className="text-xs text-[#85858b]">/ {plan.cadence}</span>
-                  </div>
-                  <ul className="space-y-2.5 text-xs text-[#a1a1a6]">
-                    {plan.perks.map((perk) => (
-                      <li key={perk} className="flex items-start gap-2">
-                        <Check strokeWidth={1.5} className="w-3.5 h-3.5 text-[#4cc38a] shrink-0 mt-0.5" />
-                        <span>{perk}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Link
-                  to="/register"
-                  className={`mt-8 w-full text-center py-2.5 rounded-lg font-medium text-xs transition-colors ${
-                    plan.featured
-                      ? 'bg-[#ededed] hover:bg-white text-[#141415]'
-                      : 'bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08]'
-                  }`}
-                >
-                  {plan.cta}
-                </Link>
-              </div>
-            ))}
-          </div>
+          <PricingPlansGrid
+            variant="landing"
+            currency={currency}
+            annualBilling={annualBilling}
+          />
         </div>
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="py-20 bg-[#0f0f10] border-y border-white/[0.08]">
+      <section id="faq" className="py-20 bg-[#0f0f10] border-y border-white/[0.08] scroll-mt-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <p className="text-xs font-mono text-[#85858b] mb-2">FAQ</p>
