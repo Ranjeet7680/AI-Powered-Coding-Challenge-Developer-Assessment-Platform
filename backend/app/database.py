@@ -40,7 +40,7 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
 _CERTIFICATE_COLUMN_MIGRATIONS = {
-    "issuer_name": ("TEXT DEFAULT 'Coding Task Factory Academy'", "VARCHAR DEFAULT 'Coding Task Factory Academy'"),
+    "issuer_name": ("TEXT DEFAULT 'CodeFab Academy'", "VARCHAR DEFAULT 'CodeFab Academy'"),
     "signatory_name": ("TEXT DEFAULT 'Dr. Aris Thorne'", "VARCHAR DEFAULT 'Dr. Aris Thorne'"),
     "signatory_title": ("TEXT DEFAULT 'Chief Curriculum Architect'", "VARCHAR DEFAULT 'Chief Curriculum Architect'"),
     "score_percent": ("INTEGER DEFAULT 98", "INTEGER DEFAULT 98"),

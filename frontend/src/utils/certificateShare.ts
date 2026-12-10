@@ -39,7 +39,7 @@ export function buildSocialPostMessage(
 
   if (platform === 'linkedin') {
     return [
-      `Earned the "${cert.title}" credential from ${cert.issuer_name || 'Coding Task Factory Academy'}.`,
+      `Earned the "${cert.title}" credential from ${cert.issuer_name || 'CodeFab Academy'}.`,
       '',
       `Summary:`,
       `- Standing: ${cert.grade} (${score}% score)`,
@@ -49,7 +49,7 @@ export function buildSocialPostMessage(
       `Credential ID: ${cert.credential_id}`,
       `Verify: ${verifyUrl}`,
       '',
-      `#SoftwareEngineering #Algorithms #DataStructures #CodingTaskFactory`,
+      `#SoftwareEngineering #Algorithms #DataStructures #CodeFab`,
     ].join('\n');
   }
 
@@ -64,24 +64,24 @@ export function buildSocialPostMessage(
       `Credential ID: ${cert.credential_id} (${recipient})`,
       `Verify: ${verifyUrl}`,
       '',
-      `#SoftwareEngineering #Algorithms #MachineLearning #CodingTaskFactory`,
+      `#SoftwareEngineering #Algorithms #MachineLearning #CodeFab`,
     ].join('\n');
   }
 
   if (platform === 'facebook') {
     return [
-      `Earned the "${cert.title}" certificate on Coding Task Factory Academy (${cert.grade}).`,
+      `Earned the "${cert.title}" certificate on CodeFab Academy (${cert.grade}).`,
       '',
       `Completed ${challenges}+ timed challenges and ${hours} hours of engineering assessments across: ${skillsLine}.`,
       '',
       `Verify credential (${cert.credential_id}): ${verifyUrl}`,
       '',
-      `#SoftwareDevelopment #CodingTaskFactory #Engineering`,
+      `#SoftwareDevelopment #CodeFab #Engineering`,
     ].join('\n');
   }
 
   return [
-    `Sharing a verified credential — *${cert.title}* on *Coding Task Factory*.`,
+    `Sharing a verified credential — *${cert.title}* on *CodeFab*.`,
     '',
     `- *Recipient:* ${recipient}`,
     `- *Standing:* ${cert.grade} (${score}%)`,
@@ -99,7 +99,7 @@ export function buildLinkedInAddToProfileUrl(cert: Certificate): string {
   const params = new URLSearchParams({
     startTask: 'CERTIFICATION_NAME',
     name: cert.title,
-    organizationName: cert.issuer_name || 'Coding Task Factory Academy',
+    organizationName: cert.issuer_name || 'CodeFab Academy',
     issueYear: String(validDate.getFullYear()),
     issueMonth: String(validDate.getMonth() + 1),
     certId: cert.credential_id,
@@ -188,7 +188,7 @@ export async function downloadSocialCardPng(
   const score = cert.score_percent ?? 98;
   const challenges = cert.challenges_completed ?? 12;
   const hours = cert.completion_hours ?? 24;
-  const issuer = cert.issuer_name || 'Coding Task Factory Academy';
+  const issuer = cert.issuer_name || 'CodeFab Academy';
   const skills = (cert.skills_verified?.length
     ? cert.skills_verified
     : [cert.category, 'Algorithms', 'Clean Code']
@@ -351,7 +351,7 @@ export async function downloadSocialCardPng(
   ctx.fillText(`Credential ID: ${cert.credential_id}`, innerX, footerY + 62);
   ctx.fillStyle = '#85858b';
   ctx.font = '13px monospace';
-  ctx.fillText(`Signed by ${cert.signatory_name || 'Dr. Aris Thorne'} · Coding Task Factory`, innerX, footerY + 86);
+  ctx.fillText(`Signed by ${cert.signatory_name || 'Dr. Aris Thorne'} · CodeFab`, innerX, footerY + 86);
 
   const qrBox = 94;
   const qx = innerRight - qrBox;
@@ -371,7 +371,7 @@ export async function downloadSocialCardPng(
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `CodingTaskFactory-${cert.credential_id}-${format}.png`;
+  a.download = `CodeFab-${cert.credential_id}-${format}.png`;
   document.body.appendChild(a);
   a.click();
   a.remove();

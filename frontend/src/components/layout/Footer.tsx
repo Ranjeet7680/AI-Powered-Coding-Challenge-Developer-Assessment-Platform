@@ -86,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
             </span>
           </div>
           <p className="font-mono text-xs tabular-nums">
-            © {CURRENT_YEAR} Coding Task Factory · MIT License
+            © {CURRENT_YEAR} CodeFab · MIT License
           </p>
         </div>
       </footer>
@@ -234,7 +234,7 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
         </div>
 
         <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between text-xs text-[#85858b] gap-4">
-          <p className="tabular-nums">© {CURRENT_YEAR} Coding Task Factory. All rights reserved.</p>
+          <p className="tabular-nums">© {CURRENT_YEAR} CodeFab. All rights reserved.</p>
           <p className="font-mono">Python 3 · Node.js · TypeScript · C++20</p>
         </div>
       </div>

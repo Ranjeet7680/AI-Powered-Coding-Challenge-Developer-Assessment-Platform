@@ -247,7 +247,7 @@ export const PricingPlansGrid: React.FC<PricingPlansGridProps> = ({
         key: checkoutKey,
         amount: order.amount,
         currency: order.currency,
-        name: 'Coding Task Factory',
+        name: 'CodeFab',
         description: `${plan.name} Plan (${annualBilling ? 'Annual' : 'Monthly'})`,
         order_id: order.order_id,
         prefill: {

@@ -79,7 +79,7 @@ export const ExtraWikiDiagram: React.FC<ExtraWikiDiagramProps> = ({ variant }) =
             <text x="694" y="188" fill="#d1fae5" fontSize="10.5">/api/index.py · ReportLab PDFs · JWT</text>
 
             <rect x="680" y="228" width="244" height="52" rx="9" fill="#181308" stroke="#f59e0b" strokeWidth="1" />
-            <text x="694" y="250" fill="#fcd34d" fontSize="11.5" fontWeight="700">coding-task-factory.vercel.app</text>
+            <text x="694" y="250" fill="#fcd34d" fontSize="11.5" fontWeight="700">www.codefab.xyz</text>
             <text x="694" y="266" fill="#94a3b8" fontSize="10">/api/health + /verify/:id + /wiki</text>
           </svg>
         </div>

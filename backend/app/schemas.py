@@ -276,7 +276,7 @@ class CertificateResponse(BaseModel):
     badge_icon: str
     category: str
     grade: str
-    issuer_name: str = "Coding Task Factory Academy"
+    issuer_name: str = "CodeFab Academy"
     signatory_name: str = "Dr. Aris Thorne"
     signatory_title: str = "Chief Curriculum Architect"
     score_percent: int = 98
@@ -290,7 +290,7 @@ class CertificateResponse(BaseModel):
 class CertificateVerifyResponse(CertificateResponse):
     verified: bool = True
     verification_url: str
-    platform: str = "Coding Task Factory"
+    platform: str = "CodeFab"
 
 
 # Analytics Schemas

@@ -318,7 +318,7 @@ export const SolutionWireframesAndArch: React.FC<{ defaultTab?: MockTab }> = ({
                 <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-cyan-300">
                   Web Dashboard Wireframe
                 </span>
-                <span className="hidden sm:inline">https://coding-task-factory.vercel.app/app</span>
+                <span className="hidden sm:inline">https://www.codefab.xyz/app</span>
               </div>
 
               <div className="flex items-center gap-1.5">

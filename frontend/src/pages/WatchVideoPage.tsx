@@ -495,7 +495,7 @@ export const WatchVideoPage: React.FC = () => {
                     {series ? series.title : 'Core Video Masterclasses'}
                   </h2>
                   <p className="text-xs text-[#85858b] truncate tabular-nums">
-                    {series ? series.channel : 'Coding Task Factory curated'} ·{' '}
+                    {series ? series.channel : 'CodeFab curated'} ·{' '}
                     <span className="text-[#4cc38a] font-mono">
                       {seriesWatchedCount}/{seriesVideos.length} watched
                     </span>

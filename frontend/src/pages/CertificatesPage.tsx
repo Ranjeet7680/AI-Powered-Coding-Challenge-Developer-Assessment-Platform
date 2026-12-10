@@ -165,7 +165,7 @@ export const CertificatesPage: React.FC = () => {
   <rect width="960" height="600" rx="16" fill="#141415" stroke="#e5a00d" stroke-width="2"/>
   <rect x="20" y="20" width="920" height="560" rx="12" fill="#19191b" stroke="#2c2c30" stroke-width="1"/>
   <text x="480" y="78" text-anchor="middle" fill="#e5a00d" font-family="monospace" font-size="13" font-weight="500">Certificate of Engineering Mastery</text>
-  <text x="480" y="114" text-anchor="middle" fill="#ededed" font-family="sans-serif" font-size="22" font-weight="500">${(cert.issuer_name || 'Coding Task Factory Academy').replace(/[<>&]/g, '')}</text>
+  <text x="480" y="114" text-anchor="middle" fill="#ededed" font-family="sans-serif" font-size="22" font-weight="500">${(cert.issuer_name || 'CodeFab Academy').replace(/[<>&]/g, '')}</text>
   <text x="480" y="168" text-anchor="middle" fill="#85858b" font-family="sans-serif" font-size="14">Awarded to</text>
   <text x="480" y="220" text-anchor="middle" fill="#ededed" font-family="Georgia, serif" font-size="40" font-weight="500">${recipient}</text>
   <line x1="250" y1="236" x2="710" y2="236" stroke="#2c2c30" stroke-width="1.5"/>
@@ -275,7 +275,7 @@ export const CertificatesPage: React.FC = () => {
                   <div>
                     <h2 className="text-base font-medium text-[#ededed] leading-snug">{cert.title}</h2>
                     <p className="text-xs text-[#85858b] mt-1">
-                      {cert.issuer_name || 'Coding Task Factory Academy'} · {cert.category}
+                      {cert.issuer_name || 'CodeFab Academy'} · {cert.category}
                     </p>
                   </div>
 
@@ -409,7 +409,7 @@ export const CertificatesPage: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-xs font-mono text-[#e5a00d]">
-                            {selectedCert.issuer_name || 'Coding Task Factory Academy'}
+                            {selectedCert.issuer_name || 'CodeFab Academy'}
                           </p>
                           <p className="text-xs text-[#85858b]">Track: {selectedCert.category}</p>
                         </div>

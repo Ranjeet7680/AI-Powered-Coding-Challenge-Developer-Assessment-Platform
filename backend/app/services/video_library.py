@@ -125,7 +125,7 @@ def get_playlist_catalog_data() -> Dict[str, Any]:
                 "id": item_id,
                 "title": title,
                 "slug": item_id,
-                "description": f"{pl_title} — Episode {order} by {channel}. Stream directly inside Coding Task Factory Watch Theater.",
+                "description": f"{pl_title} — Episode {order} by {channel}. Stream directly inside CodeFab Watch Theater.",
                 "video_url": build_locked_lms_embed_url(vid),
                 "thumbnail_url": f"https://img.youtube.com/vi/{vid}/hqdefault.jpg",
                 "duration_minutes": dur_mins,

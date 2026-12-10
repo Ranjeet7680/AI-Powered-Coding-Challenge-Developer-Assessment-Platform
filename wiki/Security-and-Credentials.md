@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../docs/assets/wiki-header.svg" alt="Coding Task Factory Security and Credentials Wiki" width="100%" />
+  <img src="../docs/assets/wiki-header.svg" alt="CodeFab Security and Credentials Wiki" width="100%" />
 </div>
 
 # Zero-Trust Security, ReportLab PDF & Social Credentials

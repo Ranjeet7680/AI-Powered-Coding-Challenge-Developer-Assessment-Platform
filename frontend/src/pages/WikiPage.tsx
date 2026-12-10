@@ -144,7 +144,7 @@ export const WikiPage: React.FC = () => {
                   Technical documentation · architecture blueprint
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-semibold text-[#ededed] tracking-tight">
-                  Coding Task Factory Wiki
+                  CodeFab Wiki
                 </h1>
                 <p className="text-sm text-[#a1a1a6] leading-relaxed">
                   Interactive system documentation covering the React 19 + Monaco IDE frontend,
@@ -301,7 +301,7 @@ export const WikiPage: React.FC = () => {
                     <div className="p-5 rounded-xl bg-[#141415] border border-white/[0.08] space-y-2">
                       <Layers className="w-4 h-4 text-[#e5a00d]" strokeWidth={1.5} />
                       <h4 className="font-medium text-[#ededed] text-sm">
-                        Coding Task Factory web app
+                        CodeFab web app
                       </h4>
                       <p className="text-xs text-[#a1a1a6] leading-relaxed">
                         Full-stack coding studio combining 368+ verified multi-language challenges,
@@ -488,12 +488,12 @@ export const WikiPage: React.FC = () => {
                   <p className="text-sm text-[#a1a1a6] leading-relaxed">
                     Full architectural walkthrough of the{' '}
                     <strong className="font-medium text-[#ededed]">Applied ML Course LMS (106 lectures, 7 modules)</strong>,{' '}
-                    <strong className="font-medium text-[#ededed]">Stanford &times; CTF Deep Learning Track (21 lectures, 4 modules)</strong>,{' '}
+                    <strong className="font-medium text-[#ededed]">Stanford &times; CodeFab Deep Learning Track (21 lectures, 4 modules)</strong>,{' '}
                     <strong className="font-medium text-[#ededed]">Python Data Science &amp; Big Data (14 lectures, 3 modules)</strong>,{' '}
-                    <strong className="font-medium text-[#ededed]">IIT Madras &times; CTF Business Fundamentals for Entrepreneurs (66 lectures, 6 modules)</strong>,{' '}
+                    <strong className="font-medium text-[#ededed]">IIT Madras &times; CodeFab Business Fundamentals for Entrepreneurs (66 lectures, 6 modules)</strong>,{' '}
                     <strong className="font-medium text-[#ededed]">Agentic AI &amp; MCP Engineering (23 lectures, 4 modules)</strong>,{' '}
                     <strong className="font-medium text-[#ededed]">Building LLMs from Scratch (43 lectures, 6 modules)</strong>,{' '}
-                    <strong className="font-medium text-[#ededed]">IIT Madras &times; CTF Managerial Economics (54 lectures, 6 modules)</strong>,{' '}
+                    <strong className="font-medium text-[#ededed]">IIT Madras &times; CodeFab Managerial Economics (54 lectures, 6 modules)</strong>,{' '}
                     <strong className="font-medium text-[#ededed]">Complete R Programming (35 lectures, 5 modules)</strong>, and{' '}
                     <strong className="font-medium text-[#ededed]">Java &amp; DSA in 30 Days (39 lectures, 5 modules)</strong>, including page-by-page video + quiz flow, the 4-tier{' '}
                     <code className="text-[#e5a00d] font-mono">MediaPipe</code> AI Camera Proctor engine, and FastAPI LMS credential telemetry.

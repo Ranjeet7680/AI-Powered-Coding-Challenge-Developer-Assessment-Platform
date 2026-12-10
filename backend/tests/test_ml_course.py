@@ -385,7 +385,7 @@ def test_stanford_ctf_dl_course_21_videos_20_quizzes_and_proctored_exam(ml_clien
     assert cheat["passed"] is False
     assert cheat["certificate"] is None
 
-    # Legitimate pass issues [Stanford X Coding Task Factory Academy] Deep Learning certificate
+    # Legitimate pass issues [Stanford X CodeFab Academy] Deep Learning certificate
     passed = ml_client.post(
         "/api/dl-course/final-exam/submit",
         json={

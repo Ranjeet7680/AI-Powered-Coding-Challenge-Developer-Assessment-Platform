@@ -1,5 +1,5 @@
 """
-IIT Madras X Coding Task Factory Academy — Managerial Economics (B.S. Degree Programme)
+IIT Madras X CodeFab Academy — Managerial Economics (B.S. Degree Programme)
 (54 Video Lectures, Study Notes, 54 Post-Video Quizzes, Practice Bank, Capstone Lab & Exam).
 Built from verified playlist PLZ2ps__7DhBaUpIodIKDFj_5JznWTxp1E.
 """
@@ -18,8 +18,8 @@ from .course_catalog_shared import (
 ECON_PLAYLIST_ID = "PLZ2ps__7DhBaUpIodIKDFj_5JznWTxp1E"
 ECON_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={ECON_PLAYLIST_ID}"
 ECON_COURSE_ID = "course-iitm-ctf-econ-54"
-ECON_COURSE_TITLE = "[IIT Madras X Coding Task Factory Academy] Managerial Economics"
-ECON_INSTRUCTOR = "IIT Madras B.S. Faculty • Curated Coding Task Factory LMS"
+ECON_COURSE_TITLE = "[IIT Madras X CodeFab Academy] Managerial Economics"
+ECON_INSTRUCTOR = "IIT Madras B.S. Faculty • Curated CodeFab LMS"
 ECON_THUMBNAIL_URL = "/thumbnails/iitm-ctf-econ-thumbnail.svg"
 
 ECON_MODULES: List[Dict[str, Any]] = [
@@ -897,7 +897,7 @@ def get_econ_course_catalog() -> Dict[str, Any]:
         modules=ECON_MODULES,
         quiz_specs=ECON_LESSON_QUIZ_SPECS,
         id_prefix="econ",
-        curriculum_label="IIT Madras X CTF Managerial Economics Academy",
+        curriculum_label="IIT Madras X CodeFab Managerial Economics Academy",
         capstone_projects=ECON_CAPSTONE_PROJECTS,
         concept_heading="Microeconomic Formulation & Decision Rule",
         takeaway_guidance="Verify marginal conditions (MR=MC, MRTS=w/r, MRS=p1/p2), elasticity signs, and incentive-compatibility constraints before recommending strategy.",

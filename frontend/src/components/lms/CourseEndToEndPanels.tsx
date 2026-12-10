@@ -186,7 +186,7 @@ const SWAG_BUNDLES = [
   {
     id: 'Academy Developer Hoodie Kit',
     badge: 'Apparel',
-    desc: 'Heavyweight Dark Graphite Zip Hoodie with Stanford X Coding Task Factory Emblem + Stickers',
+    desc: 'Heavyweight Dark Graphite Zip Hoodie with Stanford X CodeFab Emblem + Stickers',
   },
   {
     id: 'Desk Pro Engineering Kit',

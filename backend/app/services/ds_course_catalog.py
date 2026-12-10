@@ -19,7 +19,7 @@ DS_PLAYLIST_ID = "PLu0W_9lII9agK8pojo23OHiNz3Jm6VQCH"
 DS_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={DS_PLAYLIST_ID}"
 DS_COURSE_ID = "course-ctf-ds-14"
 DS_COURSE_TITLE = "Python Data Science & Big Data — 14-Lecture Engineering LMS"
-DS_INSTRUCTOR = "CodeWithHarry • Curated Coding Task Factory LMS"
+DS_INSTRUCTOR = "CodeWithHarry • Curated CodeFab LMS"
 DS_THUMBNAIL_URL = "/thumbnails/ds-ctf-course-thumbnail.svg"
 
 DS_MODULES: List[Dict[str, Any]] = [

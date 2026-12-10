@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../docs/assets/wiki-header.svg" alt="Coding Task Factory Challenge Bank & Execution Wiki" width="100%" />
+  <img src="../docs/assets/wiki-header.svg" alt="CodeFab Challenge Bank & Execution Wiki" width="100%" />
 </div>
 
 # Challenge Bank (368+) & Multi-Language Execution Sandbox
@@ -10,7 +10,7 @@
 
 ## Architecture Diagrams of the Proposed Solution (3 Diagrams)
 
-This page details the **three core architecture diagrams** powering the proposed Coding Task Factory platform—from the dual CLI / Web Dashboard control surfaces down through the 368+ Challenge Bank synthesizer and isolated C++20 (`open-source-parsers/jsoncpp`) / Python / Node execution sandbox.
+This page details the **three core architecture diagrams** powering the proposed CodeFab platform—from the dual CLI / Web Dashboard control surfaces down through the 368+ Challenge Bank synthesizer and isolated C++20 (`open-source-parsers/jsoncpp`) / Python / Node execution sandbox.
 
 <div align="center">
   <img src="../docs/assets/proposed-solution-architecture.svg" alt="Proposed Solution Architecture Diagram" width="100%" />

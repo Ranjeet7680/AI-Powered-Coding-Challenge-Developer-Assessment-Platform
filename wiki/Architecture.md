@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../docs/assets/wiki-header.svg" alt="Coding Task Factory Architecture Wiki Banner" width="100%" />
+  <img src="../docs/assets/wiki-header.svg" alt="CodeFab Architecture Wiki Banner" width="100%" />
 </div>
 
 # System Architecture & Database Schema

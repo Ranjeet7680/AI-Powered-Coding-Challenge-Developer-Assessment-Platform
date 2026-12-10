@@ -397,7 +397,7 @@ function computePenalty(modules: boolean[][]): number {
 
 /** Generate a standard ISO/IEC 18004 QR code boolean matrix (true = dark module). */
 export function generateQrMatrix(text: string): boolean[][] {
-  const bytes = new TextEncoder().encode(text || 'https://coding-task-factory.vercel.app');
+  const bytes = new TextEncoder().encode(text || 'https://www.codefab.xyz');
   const version = selectVersion(bytes.length);
   const size = version * 4 + 17;
   const codewords = encodeCodewords(bytes, version);

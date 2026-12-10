@@ -142,7 +142,7 @@ export const VideosPage: React.FC = () => {
             Engineering video library
           </h1>
           <p className="text-[#a1a1a6] text-sm">
-            Stream every lecture inside Coding Task Factory&apos;s locked watch theater and share direct platform links.
+            Stream every lecture inside CodeFab&apos;s locked watch theater and share direct platform links.
           </p>
         </div>
 

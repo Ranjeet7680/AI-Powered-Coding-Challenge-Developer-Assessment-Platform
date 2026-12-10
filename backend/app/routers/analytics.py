@@ -432,7 +432,7 @@ def verify_certificate(credential_id: str, db: Session = Depends(get_db)):
         **base,
         verified=True,
         verification_url=f"/verify/{cert.credential_id}",
-        platform="Coding Task Factory",
+        platform="CodeFab",
     )
 
 
@@ -455,6 +455,6 @@ def download_certificate_pdf(credential_id: str, db: Session = Depends(get_db)):
         content=pdf_bytes,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="CodingTaskFactory-{cert.credential_id}.pdf"'
+            "Content-Disposition": f'attachment; filename="CodeFab-{cert.credential_id}.pdf"'
         },
     )

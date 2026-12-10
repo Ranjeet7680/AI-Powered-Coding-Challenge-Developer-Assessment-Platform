@@ -77,7 +77,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {!iconOnly && (
         <div className="flex flex-col text-left leading-tight whitespace-nowrap shrink-0">
           <span className={`font-medium tracking-tight text-[#ededed] whitespace-nowrap ${textSizes[size]}`}>
-            Coding Task Factory
+            CodeFab
           </span>
           {size === 'lg' && (
             <span className="text-xs text-[#85858b] font-mono mt-0.5 whitespace-nowrap">

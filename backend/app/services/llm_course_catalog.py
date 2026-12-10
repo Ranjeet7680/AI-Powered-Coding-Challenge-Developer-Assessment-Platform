@@ -19,7 +19,7 @@ LLM_PLAYLIST_ID = "PLPTV0NXA_ZSgsLAr8YCgCwhPIJNNtexWu"
 LLM_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={LLM_PLAYLIST_ID}"
 LLM_COURSE_ID = "course-ctf-llm-43"
 LLM_COURSE_TITLE = "Building LLMs from Scratch — 43-Lecture GPT Architecture & Fine-Tuning LMS"
-LLM_INSTRUCTOR = "Vizuara • Curated Coding Task Factory LMS"
+LLM_INSTRUCTOR = "Vizuara • Curated CodeFab LMS"
 LLM_THUMBNAIL_URL = "/thumbnails/llm-ctf-course-thumbnail.svg"
 
 LLM_MODULES: List[Dict[str, Any]] = [

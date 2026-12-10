@@ -19,7 +19,7 @@ R_PLAYLIST_ID = "PLjVLYmrlmjGdmPrz0Lx7smkd0qIKHInOF"
 R_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={R_PLAYLIST_ID}"
 R_COURSE_ID = "course-ctf-r-35"
 R_COURSE_TITLE = "Complete R Programming Tutorial — 35-Lecture Analytics & Visualization LMS"
-R_INSTRUCTOR = "WsCube Tech • Curated Coding Task Factory LMS"
+R_INSTRUCTOR = "WsCube Tech • Curated CodeFab LMS"
 R_THUMBNAIL_URL = "/thumbnails/r-ctf-course-thumbnail.svg"
 
 R_MODULES: List[Dict[str, Any]] = [

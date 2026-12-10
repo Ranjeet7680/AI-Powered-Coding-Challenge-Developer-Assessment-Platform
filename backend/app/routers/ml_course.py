@@ -1,12 +1,12 @@
 """
 Parameterized Multi-Course LMS Router:
 - Serves `/api/ml-course` (106-video ML LMS),
-  `/api/dl-course` ([Stanford X Coding Task Factory Academy] 21-video Deep Learning LMS),
+  `/api/dl-course` ([Stanford X CodeFab Academy] 21-video Deep Learning LMS),
   `/api/ds-course` (Python Data Science & Big Data 14-video LMS),
-  `/api/biz-course` ([IIT Madras X Coding Task Factory Academy] 66-video Business Fundamentals LMS),
+  `/api/biz-course` ([IIT Madras X CodeFab Academy] 66-video Business Fundamentals LMS),
   `/api/agentic-course` (Agentic AI Engineering & MCP 23-video LMS),
   `/api/llm-course` (Building LLMs from Scratch 43-video LMS),
-  `/api/econ-course` ([IIT Madras X Coding Task Factory Academy] 54-video Managerial Economics LMS),
+  `/api/econ-course` ([IIT Madras X CodeFab Academy] 54-video Managerial Economics LMS),
   `/api/r-course` (Complete R Programming 35-video LMS),
   and `/api/javadsa-course` (Java & DSA in 30 Days 39-video Placement LMS).
 - Handles:
@@ -175,7 +175,7 @@ DL_TRACK = CourseTrackConfig(
     course_id=DL_COURSE_ID,
     course_title=DL_COURSE_TITLE,
     exam_id="dl-proctored-final-exam",
-    exam_title="[Stanford X Coding Task Factory Academy] Deep Learning — Proctored Final Exam",
+    exam_title="[Stanford X CodeFab Academy] Deep Learning — Proctored Final Exam",
     exam_duration_minutes=30,
     cert_prefix="CTF-DL-",
     cert_category="Deep Learning & Neural Mastery",
@@ -221,7 +221,7 @@ BIZ_TRACK = CourseTrackConfig(
     course_id=BIZ_COURSE_ID,
     course_title=BIZ_COURSE_TITLE,
     exam_id="biz-proctored-final-exam",
-    exam_title="[IIT Madras X Coding Task Factory Academy] Business Fundamentals — Proctored Exam",
+    exam_title="[IIT Madras X CodeFab Academy] Business Fundamentals — Proctored Exam",
     exam_duration_minutes=40,
     cert_prefix="CTF-BIZ-",
     cert_category="Entrepreneurial & Business Analytics",
@@ -290,7 +290,7 @@ ECON_TRACK = CourseTrackConfig(
     course_id=ECON_COURSE_ID,
     course_title=ECON_COURSE_TITLE,
     exam_id="econ-proctored-final-exam",
-    exam_title="[IIT Madras X Coding Task Factory Academy] Managerial Economics — Proctored Exam",
+    exam_title="[IIT Madras X CodeFab Academy] Managerial Economics — Proctored Exam",
     exam_duration_minutes=40,
     cert_prefix="CTF-ECON-",
     cert_category="Managerial Economics & Market Strategy",
@@ -456,7 +456,7 @@ _SEED_REVIEWS_BY_COURSE: Dict[str, List[Dict[str, Any]]] = {
             "author_role": "Growth Analytics Manager",
             "rating": 5,
             "headline": "Capstone conjoint & pricing labs are boardroom-ready",
-            "comment": "Proctored exam certification and SHA-256 PDF credential make IIT Madras X Coding Task Factory Academy stand out immediately.",
+            "comment": "Proctored exam certification and SHA-256 PDF credential make IIT Madras X CodeFab Academy stand out immediately.",
             "helpful_count": 10,
         },
     ],
@@ -1389,12 +1389,12 @@ def _build_course_router(prefix: str, tag: str, track: CourseTrackConfig) -> API
 
 
 router = _build_course_router("/api/ml-course", "ML Course LMS", ML_TRACK)
-dl_router = _build_course_router("/api/dl-course", "Stanford X CTF Deep Learning LMS", DL_TRACK)
+dl_router = _build_course_router("/api/dl-course", "Stanford X CodeFab Deep Learning LMS", DL_TRACK)
 ds_router = _build_course_router("/api/ds-course", "Python Data Science & Big Data LMS", DS_TRACK)
-biz_router = _build_course_router("/api/biz-course", "IIT Madras X CTF Business Fundamentals LMS", BIZ_TRACK)
+biz_router = _build_course_router("/api/biz-course", "IIT Madras X CodeFab Business Fundamentals LMS", BIZ_TRACK)
 agentic_router = _build_course_router("/api/agentic-course", "Agentic AI Engineering LMS", AGENTIC_TRACK)
 llm_router = _build_course_router("/api/llm-course", "Building LLMs from Scratch LMS", LLM_TRACK)
-econ_router = _build_course_router("/api/econ-course", "IIT Madras X CTF Managerial Economics LMS", ECON_TRACK)
+econ_router = _build_course_router("/api/econ-course", "IIT Madras X CodeFab Managerial Economics LMS", ECON_TRACK)
 r_router = _build_course_router("/api/r-course", "Complete R Programming LMS", R_TRACK)
 javadsa_router = _build_course_router("/api/javadsa-course", "Java & DSA Placement LMS", JAVADSA_TRACK)
 
@@ -1446,10 +1446,10 @@ def _render_course_share_preview(track: str, request: Request) -> HTMLResponse:
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title} — Coding Task Factory Academy</title>
+  <title>{title} — CodeFab Academy</title>
   <meta name="description" content="{desc}" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Coding Task Factory Academy" />
+  <meta property="og:site_name" content="CodeFab Academy" />
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
   <meta property="og:url" content="{esc_share}" />
@@ -1476,7 +1476,7 @@ def _render_course_share_preview(track: str, request: Request) -> HTMLResponse:
   <div class="card">
     <img class="thumb" src="{esc_thumb}" alt="{title}" />
     <div class="body">
-      <div class="eyebrow">Coding Task Factory Academy · {instructor}</div>
+      <div class="eyebrow">CodeFab Academy · {instructor}</div>
       <h1>{title}</h1>
       <p>{desc}</p>
       <a class="btn" href="{esc_target}">Open course syllabus &rarr;</a>

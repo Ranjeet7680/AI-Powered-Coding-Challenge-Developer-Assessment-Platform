@@ -19,7 +19,7 @@ AGENTIC_PLAYLIST_ID = "PLlSLJhV9FomIU8A1bkP4If5Xuea2oJcqE"
 AGENTIC_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={AGENTIC_PLAYLIST_ID}"
 AGENTIC_COURSE_ID = "course-ctf-agentic-23"
 AGENTIC_COURSE_TITLE = "Agentic AI Engineering — 23-Lecture Autonomous Agents & MCP LMS"
-AGENTIC_INSTRUCTOR = "Code With Aarohi • Curated Coding Task Factory LMS"
+AGENTIC_INSTRUCTOR = "Code With Aarohi • Curated CodeFab LMS"
 AGENTIC_THUMBNAIL_URL = "/thumbnails/agentic-ctf-course-thumbnail.svg"
 
 AGENTIC_MODULES: List[Dict[str, Any]] = [

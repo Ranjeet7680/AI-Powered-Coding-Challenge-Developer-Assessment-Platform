@@ -94,7 +94,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="Coding Task Factory API",
+    title="CodeFab API",
     description="Enterprise AI-Powered Coding Challenge & Developer Assessment Platform Backend",
     version="2.1.0",
     lifespan=lifespan,
@@ -162,7 +162,7 @@ app.include_router(payments.router)
 def health():
     return {
         "status": "ok",
-        "service": "Coding Task Factory API",
+        "service": "CodeFab API",
         "version": "2.0.0",
         "runtimes": get_runtime_capabilities(),
     }

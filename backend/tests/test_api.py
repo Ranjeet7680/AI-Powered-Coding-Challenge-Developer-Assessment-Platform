@@ -422,7 +422,7 @@ def test_certificates_detailing_verify_and_pdf(client: TestClient):
     assert len(certs) >= 3
 
     first = certs[0]
-    assert first["issuer_name"] == "Coding Task Factory Academy"
+    assert first["issuer_name"] == "CodeFab Academy"
     assert first["signatory_name"] == "Dr. Aris Thorne"
     assert first["score_percent"] >= 90
     assert len(first["skills_verified"]) >= 3
@@ -444,7 +444,7 @@ def test_certificates_detailing_verify_and_pdf(client: TestClient):
     pdf_res = client.get(f"/api/certificates/{cred_id}/pdf")
     assert pdf_res.status_code == 200
     assert pdf_res.headers["content-type"] == "application/pdf"
-    assert f"CodingTaskFactory-{cred_id}.pdf" in pdf_res.headers.get("content-disposition", "")
+    assert f"CodeFab-{cred_id}.pdf" in pdf_res.headers.get("content-disposition", "")
     assert pdf_res.content.startswith(b"%PDF-")
     assert len(pdf_res.content) > 2000
 

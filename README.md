@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="docs/assets/hero-banner.svg" alt="Coding Task Factory — AI-Powered Coding Challenge &amp; Developer Assessment Platform" width="100%" />
+  <img src="docs/assets/hero-banner.svg" alt="CodeFab — AI-Powered Coding Challenge &amp; Developer Assessment Platform" width="100%" />
 
   <h3>AI-Powered Coding Challenge &amp; Developer Assessment Platform</h3>
   <p><em>"Create. Code. Evaluate. Improve."</em> — 368+ Multi-Language Challenges, 9 Certified Academies (401 Lectures: ML, Stanford DL, Data Science, IITM Business &amp; Economics, Agentic AI, LLMs, R &amp; Java DSA), Thumbnail Social Share Cards, MediaPipe AI Proctoring, Zero-Trust Security, ReportLab Vector PDF Credentials &amp; Harbor 0.25 TaskForge Pipeline</p>
 
   <p>
-    <a href="https://coding-task-factory.vercel.app"><img src="https://img.shields.io/badge/Live%20Website-Vercel%20Production-19191b?style=for-the-badge&logo=vercel" alt="Live Website" /></a>
+    <a href="https://www.codefab.xyz"><img src="https://img.shields.io/badge/Live%20Website-Vercel%20Production-19191b?style=for-the-badge&logo=vercel" alt="Live Website" /></a>
     <a href="wiki/Home.md"><img src="https://img.shields.io/badge/Project%20Wiki-Architecture%20%26%20Diagrams-e5a00d?style=for-the-badge&logo=github" alt="Project Wiki" /></a>
     <a href="#challenge-bank--execution-sandbox"><img src="https://img.shields.io/badge/Challenge%20Bank-368%2B%20Verified%20Tasks-222225?style=for-the-badge&logo=codeforces" alt="368+ Challenges" /></a>
     <a href="#credentials-vector-pdf--social-share-studio"><img src="https://img.shields.io/badge/Credentials-Vector%20PDF%20%2B%20SHA--256-e5a00d?style=for-the-badge&logo=adobeacrobatreader" alt="Vector PDF Credentials" /></a>
@@ -28,7 +28,7 @@
 
 This repository delivers a unified dual-capability platform built for the **Innodata AI Hackathon**:
 
-1. **Coding Task Factory Full-Stack SaaS Workbench**:
+1. **CodeFab Full-Stack SaaS Workbench**:
    - **Graphite & Signal Amber Precision UI**: High-contrast dark workbench (`#141415` / `#19191b` surfaces, `#ededed` primary ink, `#e5a00d` single accent, `IBM Plex Sans` & `IBM Plex Mono`, `tabular-nums`) featuring a procedural ASCII glyph canvas (`CodeGlyphField`) and interactive multi-language code preview on the landing page, plus 26 lazy-loaded routes.
    - **368+ Multi-Language Challenges** spanning 10 CS & ML domains with Python, JavaScript, TypeScript, and C++20 (bundled `open-source-parsers/jsoncpp`) starter harnesses and automated unit verification.
    - **Interactive Monaco Workspace & AI Copilot** combining live test-case execution, Big-O review, Markdown/LaTeX rendering, and Google Gemini integration (with offline procedural & AST static fallbacks).
@@ -130,7 +130,7 @@ sequenceDiagram
   App->>API: GET /api/certificates (enriched fields + SHA-256 hash)
   Dev->>API: GET /api/certificates/{credential_id}/pdf
   API->>PDF: generate_certificate_pdf() -> Vector A4 Landscape PDF + QR Matrix
-  PDF-->>Dev: Download CodingTaskFactory-{credential_id}.pdf
+  PDF-->>Dev: Download CodeFab-{credential_id}.pdf
   Dev->>API: Open Public /verify/{credential_id}
   API-->>Dev: Verified Owner, Skills, Score %, Issuer & SHA-256 Fingerprint
   Dev->>Social: Select LinkedIn / Instagram / Facebook / WhatsApp

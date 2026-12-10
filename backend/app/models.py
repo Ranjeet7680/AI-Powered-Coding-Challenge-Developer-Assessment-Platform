@@ -104,7 +104,7 @@ class Certificate(Base):
     badge_icon = Column(String, default="Award")
     category = Column(String, default="Algorithm Mastery")
     grade = Column(String, default="Distinction (98%)")
-    issuer_name = Column(String, default="Coding Task Factory Academy")
+    issuer_name = Column(String, default="CodeFab Academy")
     signatory_name = Column(String, default="Dr. Aris Thorne")
     signatory_title = Column(String, default="Chief Curriculum Architect")
     score_percent = Column(Integer, default=98)

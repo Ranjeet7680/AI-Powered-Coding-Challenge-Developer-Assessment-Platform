@@ -2,7 +2,7 @@
 
 ## Authentication & Cryptographic Standards
 
-Coding Task Factory implements defense-in-depth security aligned with **NIST SP 800-63B** and **OWASP Authentication Guidelines**:
+CodeFab implements defense-in-depth security aligned with **NIST SP 800-63B** and **OWASP Authentication Guidelines**:
 
 - **Password Storage**: Per-user 16-byte random salts (`secrets.token_hex(16)`) with 100,000 rounds of PBKDF2-HMAC-SHA256.
 - **Timing-Attack Protection**: Password hashes and JWT signatures are verified with `hmac.compare_digest`.

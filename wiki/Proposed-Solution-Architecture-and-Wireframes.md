@@ -106,7 +106,7 @@ A **lightweight command-line interface** and an **interactive Web Dashboard** ex
 
 ```text
 +---------------------------------------------------------------------------------------+
-| [Coding Task Factory]   Overview | Challenges | AI Generator | Assessments | Wiki     |
+| [CodeFab]   Overview | Challenges | AI Generator | Assessments | Wiki     |
 +---------------------------------------------------------------------------------------+
 | TAB 1: TRIGGER GENERATION PIPELINE                                                    |
 | +-----------------------------------+ +---------------------------------------------+ |

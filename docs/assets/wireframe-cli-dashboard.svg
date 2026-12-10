@@ -61,7 +61,7 @@
   <circle cx="498" cy="104" r="4.5" fill="#85858b" />
   <circle cx="515" cy="104" r="4.5" fill="#85858b" />
   <rect x="536" y="93" width="320" height="22" rx="6" fill="#141415" stroke="#2c2c31" stroke-width="1" />
-  <text x="548" y="108" fill="#85858b" font-family="ui-monospace, monospace" font-size="10.5">https://coding-task-factory.vercel.app/app</text>
+  <text x="548" y="108" fill="#85858b" font-family="ui-monospace, monospace" font-size="10.5">https://www.codefab.xyz/app</text>
   <rect x="870" y="93" width="64" height="22" rx="6" fill="#ededed" />
   <text x="883" y="108" fill="#141415" font-family="system-ui, sans-serif" font-size="10" font-weight="600">Pipeline</text>
   <rect x="942" y="93" width="66" height="22" rx="6" fill="#141415" stroke="#2c2c31" stroke-width="1" />

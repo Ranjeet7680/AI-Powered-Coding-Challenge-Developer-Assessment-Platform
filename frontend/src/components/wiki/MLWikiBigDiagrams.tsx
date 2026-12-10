@@ -234,7 +234,7 @@ export const MLWikiBigDiagrams: React.FC = () => {
               ))}
 
               <rect x="424" y="24" width="320" height="332" rx="14" fill="#17122b" stroke="#a855f7" strokeWidth="1.6" />
-              <text x="442" y="50" fill="#d8b4fe" fontSize="11" fontWeight="700" fontFamily="monospace">STANFORD × CTF DL (21) &amp; VIDEO HUB</text>
+              <text x="442" y="50" fill="#d8b4fe" fontSize="11" fontWeight="700" fontFamily="monospace">STANFORD × CODEFAB DL (21) &amp; VIDEO HUB</text>
               <rect x="442" y="68" width="284" height="128" rx="10" fill="#21173b" stroke="#8b5cf6" strokeWidth="1" />
               <text x="456" y="90" fill="#ffffff" fontSize="12.5" fontWeight="700">Stanford CS229 Deep Learning</text>
               <text x="456" y="112" fill="#cbd5e1" fontSize="11">• Module 1: Regression, GDA &amp; Naive Bayes</text>

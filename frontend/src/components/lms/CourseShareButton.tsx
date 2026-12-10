@@ -158,7 +158,7 @@ export const CourseShareButton: React.FC<CourseShareButtonProps> = ({
   const linkedInUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(inviteText)}`;
   const whatsAppUrl = `https://wa.me/?text=${encodeURIComponent(inviteText)}`;
   const xShareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-    `${title} (${resolvedLectures} lectures + proctored certificate) on Coding Task Factory Academy`
+    `${title} (${resolvedLectures} lectures + proctored certificate) on CodeFab Academy`
   )}&url=${encodeURIComponent(shareUrl)}`;
 
   return (

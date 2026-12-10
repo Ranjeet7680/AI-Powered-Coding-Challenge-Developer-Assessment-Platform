@@ -60,7 +60,7 @@ export const PipelineDiagrams: React.FC<PipelineDiagramsProps> = ({
             viewBox="0 0 960 440"
             className="w-full min-w-[680px] h-auto"
             role="img"
-            aria-label="Coding Task Factory End-to-End Process Flow Diagram"
+            aria-label="CodeFab End-to-End Process Flow Diagram"
           >
             <defs>
               <marker id="pf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -139,12 +139,12 @@ export const PipelineDiagrams: React.FC<PipelineDiagramsProps> = ({
             viewBox="0 0 960 460"
             className="w-full min-w-[680px] h-auto"
             role="img"
-            aria-label="Coding Task Factory UML Use-Case Diagram"
+            aria-label="CodeFab UML Use-Case Diagram"
           >
             {/* System Boundary Box */}
             <rect x="215" y="20" width="530" height="420" rx="20" fill="#0a1020" stroke="#4f46e5" strokeWidth="2" strokeDasharray="7,5" />
             <text x="238" y="46" fill="#a5b4fc" fontSize="12" fontWeight="800" fontFamily="monospace">
-              &lt;&lt;system&gt;&gt; Coding Task Factory &amp; TaskForge Pipeline
+              &lt;&lt;system&gt;&gt; CodeFab &amp; TaskForge Pipeline
             </text>
 
             {/* Actor 1: Task Author */}
@@ -229,7 +229,7 @@ export const PipelineDiagrams: React.FC<PipelineDiagramsProps> = ({
             viewBox="0 0 960 430"
             className="w-full min-w-[680px] h-auto"
             role="img"
-            aria-label="Coding Task Factory System Architecture Diagram"
+            aria-label="CodeFab System Architecture Diagram"
           >
             {/* 4 Architectural Tiers */}
             <rect x="20" y="20" width="920" height="82" rx="14" fill="#0f172a" stroke="#6366f1" strokeWidth="1.5" />

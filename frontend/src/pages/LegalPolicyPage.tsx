@@ -49,16 +49,16 @@ interface PolicyDocumentConfig {
   sections: PolicySection[];
 }
 
-const SITE_ORIGIN = 'https://coding-task-factory.vercel.app';
-const SUPPORT_EMAIL = 'support@codingtaskfactory.io';
-const OPERATED_BY = 'Coding Task Factory (operated by Ranjeet Kumar)';
+const SITE_ORIGIN = 'https://www.codefab.xyz';
+const SUPPORT_EMAIL = 'support@codefab.xyz';
+const OPERATED_BY = 'CodeFab (operated by Ranjeet Kumar)';
 
 const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
   about: {
     id: 'about',
     navLabel: 'About Us',
     canonicalPath: '/about-us',
-    title: 'About Coding Task Factory',
+    title: 'About CodeFab',
     subtitle:
       'An AI-powered developer assessment, multi-language coding workbench, and camera-proctored engineering academy platform.',
     effectiveDate: 'December 7, 2026',
@@ -72,14 +72,14 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '1. Who We Are & What We Build',
         paragraphs: [
-          `${OPERATED_BY} builds and operates ${SITE_ORIGIN} ("Coding Task Factory"), an integrated software engineering assessment and developer learning platform engineered in India.`,
+          `${OPERATED_BY} builds and operates ${SITE_ORIGIN} ("CodeFab"), an integrated software engineering assessment and developer learning platform engineered in India.`,
           'Our mission is to bridge theoretical computer science, machine learning, and quantitative business rigor with verified, production-grade coding execution.',
         ],
       },
       {
         heading: '2. Core Platform Products & Services',
         paragraphs: [
-          'Coding Task Factory serves individual developers, university cohorts, bootcamps, and technical hiring teams through four primary digital offerings:',
+          'CodeFab serves individual developers, university cohorts, bootcamps, and technical hiring teams through four primary digital offerings:',
         ],
         bullets: [
           'Coding Workbench & Isolated Runner: 368+ algorithmic, systems, and ML challenges executed in sandboxed Python 3, Node.js, TypeScript, and C++20 harnesses inside Monaco IDE.',
@@ -102,7 +102,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
     canonicalPath: '/privacy-policy',
     title: 'Privacy Policy',
     subtitle:
-      'How Coding Task Factory collects, secures, processes, and protects your account, assessment, proctoring, and payment metadata.',
+      'How CodeFab collects, secures, processes, and protects your account, assessment, proctoring, and payment metadata.',
     effectiveDate: 'December 7, 2026',
     icon: ShieldCheck,
     highlights: [
@@ -114,7 +114,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '1. Information We Collect',
         paragraphs: [
-          `${OPERATED_BY} operates ${SITE_ORIGIN} ("Coding Task Factory", "we", "our"). When you register or use our coding workbench, LMS academies, or technical assessments, we collect only the information required to provide and verify your account:`,
+          `${OPERATED_BY} operates ${SITE_ORIGIN} ("CodeFab", "we", "our"). When you register or use our coding workbench, LMS academies, or technical assessments, we collect only the information required to provide and verify your account:`,
         ],
         bullets: [
           'Account & profile data: full name, email address, role, experience tier, preferred programming languages, and learning goals.',
@@ -133,7 +133,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '3. Payment Processing (Razorpay)',
         paragraphs: [
-          'Paid subscriptions (Pro, Team, Enterprise) and paid technical assessments are processed securely through Razorpay. Coding Task Factory does not collect, process, or store your credit/debit card numbers, CVV, netbanking passwords, or UPI PINs on its servers.',
+          'Paid subscriptions (Pro, Team, Enterprise) and paid technical assessments are processed securely through Razorpay. CodeFab does not collect, process, or store your credit/debit card numbers, CVV, netbanking passwords, or UPI PINs on its servers.',
           'We retain only transaction reference IDs, payment status, subscription tier, and invoice timestamps needed for billing support, accounting, and refund verification.',
         ],
       },
@@ -158,7 +158,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
     canonicalPath: '/terms-and-conditions',
     title: 'Terms and Conditions',
     subtitle:
-      'Governing rules for accessing Coding Task Factory coding sandboxes, LMS academies, timed assessments, payments, and verified credentials.',
+      'Governing rules for accessing CodeFab coding sandboxes, LMS academies, timed assessments, payments, and verified credentials.',
     effectiveDate: 'December 7, 2026',
     icon: FileText,
     highlights: [
@@ -170,7 +170,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '1. Acceptance of Terms',
         paragraphs: [
-          `By accessing or creating an account on ${SITE_ORIGIN} ("Coding Task Factory"), you agree to be bound by these Terms and Conditions and our Privacy, Refund, and Shipping policies. If you are entering into these terms on behalf of an organization or university cohort, you represent that you have authority to bind that entity.`,
+          `By accessing or creating an account on ${SITE_ORIGIN} ("CodeFab"), you agree to be bound by these Terms and Conditions and our Privacy, Refund, and Shipping policies. If you are entering into these terms on behalf of an organization or university cohort, you represent that you have authority to bind that entity.`,
         ],
       },
       {
@@ -187,20 +187,20 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '3. Proctored Exams & Certificate Integrity',
         paragraphs: [
-          'Verified SHA-256 PDF certificates issued by Coding Task Factory Academy carry cryptographic digests and public verification IDs. Passing a proctored final exam requires genuine completion without unauthorized assistance, tab switching, multiple faces, or prohibited devices.',
+          'Verified SHA-256 PDF certificates issued by CodeFab Academy carry cryptographic digests and public verification IDs. Passing a proctored final exam requires genuine completion without unauthorized assistance, tab switching, multiple faces, or prohibited devices.',
           'We reserve the right to disqualify exam attempts or revoke credentials obtained through proctoring tampering, automated bots, or misrepresentation.',
         ],
       },
       {
         heading: '4. Subscriptions, Pricing & Billing',
         paragraphs: [
-          'Coding Task Factory offers a Free tier alongside paid Pro, Team, and Enterprise plans. Displayed prices are billed monthly or annually as selected at checkout via Razorpay. Applicable taxes (such as GST where required) are displayed transparently prior to payment confirmation.',
+          'CodeFab offers a Free tier alongside paid Pro, Team, and Enterprise plans. Displayed prices are billed monthly or annually as selected at checkout via Razorpay. Applicable taxes (such as GST where required) are displayed transparently prior to payment confirmation.',
         ],
       },
       {
         heading: '5. Intellectual Property & Open-Source Components',
         paragraphs: [
-          'You retain full ownership of all original source code and capstone projects you author on the platform. Platform UI, proprietary assessment harnesses, and curated study materials remain the property of Coding Task Factory. Benchmark task packages under TaskForge Harbor 0.25 are made available under the MIT License as documented in our repository.',
+          'You retain full ownership of all original source code and capstone projects you author on the platform. Platform UI, proprietary assessment harnesses, and curated study materials remain the property of CodeFab. Benchmark task packages under TaskForge Harbor 0.25 are made available under the MIT License as documented in our repository.',
         ],
       },
       {
@@ -235,7 +235,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '2. 7-Day Refund Eligibility',
         paragraphs: [
-          'We want every developer and team to evaluate Coding Task Factory with confidence. You are eligible for a full refund within 7 calendar days of your initial purchase under the following conditions:',
+          'We want every developer and team to evaluate CodeFab with confidence. You are eligible for a full refund within 7 calendar days of your initial purchase under the following conditions:',
         ],
         bullets: [
           'First-time Pro or Team subscription purchases where you have not completed a proctored certification exam or exported verified PDF credentials under the paid plan.',
@@ -279,7 +279,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '1. Instant Digital Delivery (Primary SaaS & LMS Products)',
         paragraphs: [
-          'Coding Task Factory is primarily a cloud-hosted software, learning management, and developer assessment platform. All digital entitlements are delivered instantaneously upon registration or successful Razorpay payment confirmation:',
+          'CodeFab is primarily a cloud-hosted software, learning management, and developer assessment platform. All digital entitlements are delivered instantaneously upon registration or successful Razorpay payment confirmation:',
         ],
         bullets: [
           'Coding Challenges, Monaco IDE & Multi-Language Execution Sandbox: activated immediately in your browser session.',
@@ -313,7 +313,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
     canonicalPath: '/cookie-policy',
     title: 'Cookie & Local Storage Policy',
     subtitle:
-      'Details on essential session tokens, UI preference storage, and privacy-enhanced video embeds used on Coding Task Factory.',
+      'Details on essential session tokens, UI preference storage, and privacy-enhanced video embeds used on CodeFab.',
     effectiveDate: 'December 7, 2026',
     icon: Cookie,
     highlights: [
@@ -325,7 +325,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '1. How We Use Cookies & Browser Storage',
         paragraphs: [
-          'Coding Task Factory prioritizes minimal, privacy-respecting browser storage. We do not deploy third-party advertising trackers or cross-site behavioral profiling pixels.',
+          'CodeFab prioritizes minimal, privacy-respecting browser storage. We do not deploy third-party advertising trackers or cross-site behavioral profiling pixels.',
         ],
         bullets: [
           'Authentication Tokens: signed HS256 JWT session tokens allow you to remain securely authenticated across coding workspace reloads.',
@@ -357,16 +357,16 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
     effectiveDate: 'December 7, 2026',
     icon: AlertTriangle,
     highlights: [
-      'Curated LMS academies pair public lectures with original CTF labs & exams',
-      'Credentials certify Coding Task Factory platform assessments only',
+      'Curated LMS academies pair public lectures with original CodeFab labs & exams',
+      'Credentials certify CodeFab platform assessments only',
       'AI Copilot & Gemini complexity reviews are advisory developer aids',
     ],
     sections: [
       {
         heading: '1. Educational Purpose & Credential Scope',
         paragraphs: [
-          'Coding Task Factory provides curated technical curricula, interactive coding sandboxes, automated test harnesses, and proctored competency certificates issued by Coding Task Factory Academy.',
-          'While several academy tracks reference publicly accessible university lecture series (such as Stanford CS229 or IIT Madras B.S. playlists) paired with our original study notes, Python starter code, quizzes, capstones, and proctored assessments, Coding Task Factory certificates verify completion on our platform and do not constitute an official university degree or academic transcript.',
+          'CodeFab provides curated technical curricula, interactive coding sandboxes, automated test harnesses, and proctored competency certificates issued by CodeFab Academy.',
+          'While several academy tracks reference publicly accessible university lecture series (such as Stanford CS229 or IIT Madras B.S. playlists) paired with our original study notes, Python starter code, quizzes, capstones, and proctored assessments, CodeFab certificates verify completion on our platform and do not constitute an official university degree or academic transcript.',
         ],
       },
       {
@@ -404,7 +404,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
           'In accordance with the Information Technology Act, 2000, the Consumer Protection (E-Commerce) Rules, 2020, and RBI Payment Aggregator guidelines, any user experiencing unresolved billing, refund, privacy, or service issues may escalate directly to our Grievance Officer:',
         ],
         bullets: [
-          'Grievance Officer: Ranjeet Kumar (Coding Task Factory)',
+          'Grievance Officer: Ranjeet Kumar (CodeFab)',
           `Escalation Email: ${SUPPORT_EMAIL} (Subject: "GRIEVANCE — [Order/Ticket ID]")`,
           'Location: Bengaluru, Karnataka, India',
           'Working Hours: Monday – Saturday, 10:00 AM – 7:00 PM IST',
@@ -424,7 +424,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
     canonicalPath: '/contact-us',
     title: 'Contact Us',
     subtitle:
-      'Reach Coding Task Factory for billing, Razorpay payment support, enterprise cohorts, certificate verification, or security inquiries.',
+      'Reach CodeFab for billing, Razorpay payment support, enterprise cohorts, certificate verification, or security inquiries.',
     effectiveDate: 'December 7, 2026',
     icon: Mail,
     highlights: [
@@ -436,7 +436,7 @@ const POLICY_DOCS: Record<PolicyPageType, PolicyDocumentConfig> = {
       {
         heading: '1. Official Merchant & Support Details',
         paragraphs: [
-          'Use the verified channels below to reach our engineering, billing, and compliance team regarding any question on Coding Task Factory:',
+          'Use the verified channels below to reach our engineering, billing, and compliance team regarding any question on CodeFab:',
         ],
         bullets: [
           `Legal / Merchant Entity: ${OPERATED_BY}`,
@@ -481,7 +481,7 @@ export const LegalPolicyPage: React.FC<{ policy: PolicyPageType }> = ({ policy }
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = `${doc.title} — Coding Task Factory`;
+    document.title = `${doc.title} — CodeFab`;
   }, [doc.title]);
 
   return (
@@ -554,7 +554,7 @@ export const LegalPolicyPage: React.FC<{ policy: PolicyPageType }> = ({ policy }
                 </div>
                 <p className="text-[#85858b] leading-relaxed">
                   Published for transparent customer access and payment gateway verification on{' '}
-                  <span className="font-mono text-[#a1a1a6]">coding-task-factory.vercel.app</span>.
+                  <span className="font-mono text-[#a1a1a6]">www.codefab.xyz</span>.
                 </p>
               </div>
             </aside>

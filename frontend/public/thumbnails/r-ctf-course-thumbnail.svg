@@ -49,7 +49,7 @@
   <g transform="translate(74, 84)">
     <rect x="0" y="0" width="465" height="40" rx="8" fill="#222225" stroke="#35353b" stroke-width="1.2" />
     <circle cx="22" cy="20" r="5" fill="#e5a00d" />
-    <text x="40" y="25" fill="#ededed" font-family="ui-monospace, monospace" font-size="15" font-weight="500">Coding Task Factory · Statistical Computing</text>
+    <text x="40" y="25" fill="#ededed" font-family="ui-monospace, monospace" font-size="15" font-weight="500">CodeFab · Statistical Computing</text>
   </g>
 
   <g transform="translate(74, 160)">

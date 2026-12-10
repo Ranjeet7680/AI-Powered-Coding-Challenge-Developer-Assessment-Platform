@@ -228,7 +228,7 @@ public:
   const faqs = [
     {
       q: 'How does task generation work',
-      a: 'Coding Task Factory uses Google Gemini (or offline deterministic AST templates when no key is set) to produce a problem statement, constraints, starter code, and unit test vectors.',
+      a: 'CodeFab uses Google Gemini (or offline deterministic AST templates when no key is set) to produce a problem statement, constraints, starter code, and unit test vectors.',
     },
     {
       q: 'Which programming languages are supported',
@@ -545,7 +545,7 @@ public:
             <div>
               <p className="text-xs font-mono text-[#85858b] mb-2">Workspace modules</p>
               <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-[#ededed]">
-                Inside Coding Task Factory
+                Inside CodeFab
               </h2>
             </div>
 

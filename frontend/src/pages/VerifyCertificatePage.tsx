@@ -119,7 +119,7 @@ export const VerifyCertificatePage: React.FC = () => {
                     <span className="text-xs font-mono text-[#4cc38a]">[Authentic]</span>
                   </div>
                   <p className="text-xs text-[#85858b] mt-0.5">
-                    Issued by {cert.issuer_name || 'Coding Task Factory Academy'} ·{' '}
+                    Issued by {cert.issuer_name || 'CodeFab Academy'} ·{' '}
                     <span className="font-mono text-[#ededed]">{cert.credential_id}</span>
                   </p>
                 </div>

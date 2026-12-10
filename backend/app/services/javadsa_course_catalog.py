@@ -19,7 +19,7 @@ JAVADSA_PLAYLIST_ID = "PLfqMhTWNBTe3LtFWcvwpqTkUSlB32kJop"
 JAVADSA_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={JAVADSA_PLAYLIST_ID}"
 JAVADSA_COURSE_ID = "course-ctf-javadsa-39"
 JAVADSA_COURSE_TITLE = "Java & DSA in 30 Days — 39-Lecture Placement & Algorithms LMS"
-JAVADSA_INSTRUCTOR = "Apna College • Curated Coding Task Factory LMS"
+JAVADSA_INSTRUCTOR = "Apna College • Curated CodeFab LMS"
 JAVADSA_THUMBNAIL_URL = "/thumbnails/javadsa-ctf-course-thumbnail.svg"
 
 JAVADSA_MODULES: List[Dict[str, Any]] = [

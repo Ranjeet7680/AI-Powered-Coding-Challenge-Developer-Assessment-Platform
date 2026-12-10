@@ -1,4 +1,4 @@
-### Coding Task Factory Wiki
+### CodeFab Wiki
 
 - [Home Overview](Home.md)
 - [Proposed Solution Arch & Wireframes](Proposed-Solution-Architecture-and-Wireframes.md)

@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="../docs/assets/wiki-header.svg" alt="Coding Task Factory Technical Wiki Header" width="100%" />
+  <img src="../docs/assets/wiki-header.svg" alt="CodeFab Technical Wiki Header" width="100%" />
 </div>
 
-# Coding Task Factory & TaskForge — Official Wiki
+# CodeFab & TaskForge — Official Wiki
 
 Welcome to the technical wiki for the **AI-Powered Coding Challenge & Developer Assessment Platform** (Innodata AI Hackathon). This platform combines an **autonomous SWE benchmark synthesis pipeline (TaskForge)** with a **Graphite & Signal Amber web workbench spanning algorithmic challenges, a multi-language IDE, AI Copilot, 9 certified LMS academies (401 lectures across ML, Stanford DL, Data Science, IIT Madras Business & Managerial Economics, Agentic AI, Building LLMs from Scratch, R Programming & Java DSA) with Thumbnail Social Sharing & MediaPipe proctoring, and verifiable PDF/Social credentials**.
 

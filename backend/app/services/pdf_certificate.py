@@ -146,7 +146,7 @@ def default_certificate_metadata(
         f"challenges and {completion_hours} hours of intensive coding labs."
     )
     return {
-        "issuer_name": "Coding Task Factory Academy",
+        "issuer_name": "CodeFab Academy",
         "signatory_name": "Dr. Aris Thorne",
         "signatory_title": "Chief Curriculum Architect",
         "score_percent": score_percent,
@@ -219,8 +219,8 @@ def _draw_seal(c: canvas.Canvas, cx: float, cy: float, radius: float) -> None:
     c.setFont("Helvetica-Bold", 5.8)
     c.drawCentredString(cx, cy + 5.8, "VERIFIED")
     c.setFillColor(colors.HexColor("#FFFFFF"))
-    c.setFont("Helvetica-Bold", 8.6)
-    c.drawCentredString(cx, cy - 3.2, "CTF")
+    c.setFont("Helvetica-Bold", 6.8)
+    c.drawCentredString(cx, cy - 3.2, "CODEFAB")
     c.setFillColor(colors.HexColor("#D4AF37"))
     c.setFont("Helvetica-Bold", 5.0)
     c.drawCentredString(cx, cy - 11.2, "EXCELLENCE")
@@ -266,7 +266,7 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
     credential_id = str(cert.get("credential_id") or "CTF-00000000")
     category = str(cert.get("category") or "Computer Science & Engineering")
     grade = str(cert.get("grade") or "Distinction")
-    issuer = str(cert.get("issuer_name") or "Coding Task Factory Academy")
+    issuer = str(cert.get("issuer_name") or "CodeFab Academy")
     signatory = str(cert.get("signatory_name") or "Dr. Aris Thorne")
     signatory_title = str(cert.get("signatory_title") or "Chief Curriculum Architect")
     score_percent = int(cert.get("score_percent") or 98)
@@ -304,7 +304,7 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
     c.setTitle(f"{title} - {recipient}")
     c.setAuthor(issuer)
     c.setSubject(f"Verified Credential {credential_id}")
-    c.setCreator("Coding Task Factory Credential Engine")
+    c.setCreator("CodeFab Credential Engine")
 
     # Full-bleed obsidian backdrop (prevents white scanner/print border gaps)
     c.setFillColor(colors.HexColor("#0B0C0E"))
@@ -495,7 +495,7 @@ def generate_certificate_pdf(cert: Dict[str, Any]) -> bytes:
     public_base = (
         os.getenv("PUBLIC_APP_URL")
         or os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
-        or "https://coding-task-factory.vercel.app"
+        or "https://www.codefab.xyz"
     ).strip()
     if not public_base.startswith("http"):
         public_base = f"https://{public_base}"

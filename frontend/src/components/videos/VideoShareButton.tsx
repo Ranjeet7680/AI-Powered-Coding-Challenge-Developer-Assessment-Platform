@@ -19,7 +19,7 @@ interface VideoShareButtonProps {
 }
 
 /**
- * Shares ONLY the internal Coding Task Factory Watch URL (`/app/videos/...` or LMS route),
+ * Shares ONLY the internal CodeFab Watch URL (`/app/videos/...` or LMS route),
  * never any external YouTube website URL.
  */
 export const VideoShareButton: React.FC<VideoShareButtonProps> = ({
@@ -36,7 +36,7 @@ export const VideoShareButton: React.FC<VideoShareButtonProps> = ({
 
   const normalizedPath = sharePath.startsWith('/') ? sharePath : `/${sharePath}`;
   const origin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://coding-task-factory.vercel.app';
+    typeof window !== 'undefined' ? window.location.origin : 'https://www.codefab.xyz';
   const platformWatchUrl = `${origin}${normalizedPath}`;
 
   useEffect(() => {
@@ -74,10 +74,10 @@ export const VideoShareButton: React.FC<VideoShareButtonProps> = ({
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: `${title} — Coding Task Factory`,
+          title: `${title} — CodeFab`,
           text: subtitle
-            ? `Watch "${title}" (${subtitle}) directly inside Coding Task Factory:`
-            : `Watch "${title}" inside Coding Task Factory:`,
+            ? `Watch "${title}" (${subtitle}) directly inside CodeFab:`
+            : `Watch "${title}" inside CodeFab:`,
           url: platformWatchUrl,
         });
       } catch {
@@ -88,9 +88,9 @@ export const VideoShareButton: React.FC<VideoShareButtonProps> = ({
 
   const encodedUrl = encodeURIComponent(platformWatchUrl);
   const encodedMsg = encodeURIComponent(
-    `Watch "${title}"${subtitle ? ` (${subtitle})` : ''} inside Coding Task Factory: ${platformWatchUrl}`
+    `Watch "${title}"${subtitle ? ` (${subtitle})` : ''} inside CodeFab: ${platformWatchUrl}`
   );
-  const encodedShortText = encodeURIComponent(`Watching "${title}" on Coding Task Factory`);
+  const encodedShortText = encodeURIComponent(`Watching "${title}" on CodeFab`);
 
   return (
     <div
@@ -106,7 +106,7 @@ export const VideoShareButton: React.FC<VideoShareButtonProps> = ({
             e.stopPropagation();
             setOpen((prev) => !prev);
           }}
-          title="Share Coding Task Factory video link"
+          title="Share CodeFab video link"
           aria-label={`Share ${title}`}
           className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#222225] hover:bg-[#2a2a2e] border border-white/[0.08] text-xs font-medium text-[#ededed] transition-colors"
         >
@@ -143,7 +143,7 @@ export const VideoShareButton: React.FC<VideoShareButtonProps> = ({
                 </div>
                 <p className="text-xs text-[#a1a1a6] leading-snug">
                   Recipients open this lecture directly inside{' '}
-                  <strong className="font-medium text-[#ededed]">Coding Task Factory</strong> without leaving the workspace.
+                  <strong className="font-medium text-[#ededed]">CodeFab</strong> without leaving the workspace.
                 </p>
               </div>
               <button

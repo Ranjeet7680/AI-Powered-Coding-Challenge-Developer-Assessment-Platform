@@ -113,7 +113,7 @@ export const LMSHubPage: React.FC = () => {
           <div className="space-y-2 max-w-3xl">
             <div className="inline-flex items-center gap-2 text-xs font-mono text-[#e5a00d]">
               <GraduationCap strokeWidth={1.5} className="w-4 h-4" />
-              <span>Coding Task Factory Academies</span>
+              <span>CodeFab Academies</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#ededed]">
               Engineering courses and certification tracks

@@ -2,13 +2,13 @@ import { COURSE_TRACK_META, CourseTrack } from '../constants/courseTracks';
 
 export function getCourseShareUrl(track: CourseTrack): string {
   const origin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://coding-task-factory.vercel.app';
+    typeof window !== 'undefined' ? window.location.origin : 'https://www.codefab.xyz';
   return `${origin}/share/course/${track}`;
 }
 
 export function getCourseSyllabusUrl(track: CourseTrack): string {
   const origin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://coding-task-factory.vercel.app';
+    typeof window !== 'undefined' ? window.location.origin : 'https://www.codefab.xyz';
   return `${origin}${COURSE_TRACK_META[track].lmsDetailPath}`;
 }
 
@@ -18,7 +18,7 @@ export function resolveAbsoluteThumbnailUrl(thumbnailPath: string): string {
   }
   const normalized = thumbnailPath.startsWith('/') ? thumbnailPath : `/${thumbnailPath}`;
   const origin =
-    typeof window !== 'undefined' ? window.location.origin : 'https://coding-task-factory.vercel.app';
+    typeof window !== 'undefined' ? window.location.origin : 'https://www.codefab.xyz';
   return `${origin}${normalized}`;
 }
 
@@ -39,7 +39,7 @@ export function buildCourseInviteCopy(payload: CourseSharePayload): string {
   const modLine = payload.moduleCount ? `${payload.moduleCount} structured modules · ` : '';
 
   return [
-    `Explore "${payload.title}" on Coding Task Factory Academy.`,
+    `Explore "${payload.title}" on CodeFab Academy.`,
     ``,
     `${instructorLine}`,
     `${modLine}${lectures} in-LMS video lectures · Study notes & Python code · Quizzes · Graded capstones · Camera-proctored SHA-256 certificate`,
@@ -127,8 +127,8 @@ export function syncCourseOpenGraphMeta(payload: CourseSharePayload): void {
   const meta = COURSE_TRACK_META[payload.track];
   const lectures = payload.lectureCount ?? meta.lectureCount;
   const thumbAbs = resolveAbsoluteThumbnailUrl(payload.thumbnailUrl || meta.defaultThumbnail);
-  const desc = `${lectures} lectures, study notes, quizzes, capstones, and camera-proctored certification on Coding Task Factory Academy.`;
-  const pageTitle = `${payload.title} — Coding Task Factory`;
+  const desc = `${lectures} lectures, study notes, quizzes, capstones, and camera-proctored certification on CodeFab Academy.`;
+  const pageTitle = `${payload.title} — CodeFab`;
 
   document.title = pageTitle;
   setMetaAttr('meta[name="description"]', desc);

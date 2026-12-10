@@ -1,5 +1,5 @@
 """
-[Stanford X Coding Task Factory Academy] Deep Learning Course Catalog
+[Stanford X CodeFab Academy] Deep Learning Course Catalog
 21 Lectures, Structured Markdown Study Notes, Equations, Python Snippets,
 21 After-Video Quizzes (20+ Mastery Quiz Bank), and 20-Question Proctored Final Exam.
 Built from embeddable official Stanford playlist PLA89DCFA6ADACE599 + CS230 PySo_6S4ZAg.
@@ -19,8 +19,8 @@ from .course_catalog_shared import (
 DL_PLAYLIST_ID = "PLA89DCFA6ADACE599"
 DL_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={DL_PLAYLIST_ID}"
 DL_COURSE_ID = "course-stanford-ctf-dl-21"
-DL_COURSE_TITLE = "[Stanford X Coding Task Factory Academy] Deep Learning"
-DL_INSTRUCTOR = "Stanford CS229 & CS230 (Andrew Ng) • Coding Task Factory Academy"
+DL_COURSE_TITLE = "[Stanford X CodeFab Academy] Deep Learning"
+DL_INSTRUCTOR = "Stanford CS229 & CS230 (Andrew Ng) • CodeFab Academy"
 DL_THUMBNAIL_URL = "/thumbnails/stanford-ctf-dl-thumbnail.svg"
 
 DL_MODULES: List[Dict[str, Any]] = [
@@ -440,7 +440,7 @@ def get_dl_course_catalog() -> Dict[str, Any]:
         modules=DL_MODULES,
         quiz_specs=DL_LESSON_QUIZ_SPECS,
         id_prefix="dl",
-        curriculum_label="Stanford X Coding Task Factory Academy",
+        curriculum_label="Stanford X CodeFab Academy",
         capstone_projects=DL_CAPSTONE_PROJECTS,
     )
 

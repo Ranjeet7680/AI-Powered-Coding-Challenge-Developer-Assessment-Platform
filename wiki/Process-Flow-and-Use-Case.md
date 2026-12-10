@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../docs/assets/wiki-header.svg" alt="Coding Task Factory Pipeline Diagrams Banner" width="100%" />
+  <img src="../docs/assets/wiki-header.svg" alt="CodeFab Pipeline Diagrams Banner" width="100%" />
 </div>
 
 # Pipeline Process Flow, Use-Case & Architecture Diagrams
@@ -10,7 +10,7 @@
 
 ## 1. End-to-End Pipeline Process Flow Diagram
 
-The Coding Task Factory (`TaskForge` + Sandbox) pipeline accepts **repository specifications** (Git URL, pinned commit SHA, language, test runner) or **container image parameters** (base image, C++/Python dependencies such as `open-source-parsers/jsoncpp`, runtime limits), synthesizes self-contained **task packages with reference tests**, executes **target AI models**, and emits **validated benchmark results & artifacts**.
+The CodeFab (`TaskForge` + Sandbox) pipeline accepts **repository specifications** (Git URL, pinned commit SHA, language, test runner) or **container image parameters** (base image, C++/Python dependencies such as `open-source-parsers/jsoncpp`, runtime limits), synthesizes self-contained **task packages with reference tests**, executes **target AI models**, and emits **validated benchmark results & artifacts**.
 
 ```mermaid
 flowchart TD
@@ -50,7 +50,7 @@ flowchart LR
   Verifier((Validator &<br/>CI Harness))
   Learner((Developer /<br/>Candidate))
 
-  subgraph System["Coding Task Factory & TaskForge System Boundary"]
+  subgraph System["CodeFab & TaskForge System Boundary"]
     UC1(["UC-1: Supply Repository Specs<br/>or Docker Image Params"])
     UC2(["UC-2: Generate Task Package &<br/>Reference Test Suite"])
     UC3(["UC-3: Run Target AI Model<br/>Against Task Prompt"])

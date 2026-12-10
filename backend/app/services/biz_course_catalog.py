@@ -1,5 +1,5 @@
 """
-IIT Madras X Coding Task Factory Academy — Business Fundamentals for Entrepreneurs
+IIT Madras X CodeFab Academy — Business Fundamentals for Entrepreneurs
 (66 Video Lectures, Study Notes, 66 Post-Video Quizzes, Practice Bank, Capstone Lab & Exam).
 Built from verified playlist PLZ2ps__7DhBaLi6KQP_MHx_oGQHnqlTji.
 """
@@ -18,8 +18,8 @@ from .course_catalog_shared import (
 BIZ_PLAYLIST_ID = "PLZ2ps__7DhBaLi6KQP_MHx_oGQHnqlTji"
 BIZ_PLAYLIST_URL = f"https://www.youtube.com/playlist?list={BIZ_PLAYLIST_ID}"
 BIZ_COURSE_ID = "course-iitm-ctf-biz-66"
-BIZ_COURSE_TITLE = "[IIT Madras X Coding Task Factory Academy] Business Fundamentals for Entrepreneurs"
-BIZ_INSTRUCTOR = "IIT Madras Faculty • Curated Coding Task Factory LMS"
+BIZ_COURSE_TITLE = "[IIT Madras X CodeFab Academy] Business Fundamentals for Entrepreneurs"
+BIZ_INSTRUCTOR = "IIT Madras Faculty • Curated CodeFab LMS"
 BIZ_THUMBNAIL_URL = "/thumbnails/iitm-ctf-biz-thumbnail.svg"
 
 BIZ_MODULES: List[Dict[str, Any]] = [
@@ -1054,7 +1054,7 @@ def get_biz_course_catalog() -> Dict[str, Any]:
         modules=BIZ_MODULES,
         quiz_specs=BIZ_LESSON_QUIZ_SPECS,
         id_prefix="biz",
-        curriculum_label="IIT Madras X Coding Task Factory Academy",
+        curriculum_label="IIT Madras X CodeFab Academy",
         capstone_projects=BIZ_CAPSTONE_PROJECTS,
         concept_heading="Analytical Decision Principle & Formulation",
         takeaway_guidance="Validate managerial assumptions (elasticity range, VIF collinearity, frontier convexity, expected cell counts >= 5) before committing capital.",

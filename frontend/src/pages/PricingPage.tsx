@@ -11,7 +11,7 @@ export const PricingPage: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'Pricing & Plans — Coding Task Factory';
+    document.title = 'Pricing & Plans — CodeFab';
   }, []);
 
   return (
@@ -30,7 +30,7 @@ export const PricingPage: React.FC = () => {
             </Link>
             <div className="inline-flex items-center gap-2 text-xs font-mono text-[#85858b]">
               <Globe strokeWidth={1.5} className="w-3.5 h-3.5 text-[#4cc38a]" />
-              <span>https://coding-task-factory.vercel.app/pricing</span>
+              <span>https://www.codefab.xyz/pricing</span>
             </div>
           </div>
 
