@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a reproducible issue in the Coding Task Factory web app, API, or TaskForge pipeline
+about: Report a reproducible issue in the CodeFab web app, API, or TaskForge pipeline
 title: "[Bug]: "
 labels: bug
 ---
@@ -14,5 +14,5 @@ Clear description of what happened vs. what you expected.
 3. Observed error or behavior:
 
 ## Environment
-- Deployment: Local / Vercel (`https://coding-task-factory.vercel.app`)
+- Deployment: Local / Production (`https://www.codefab.xyz`)
 - Language / Browser:

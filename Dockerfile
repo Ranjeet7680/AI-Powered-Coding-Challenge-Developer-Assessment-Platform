@@ -1,4 +1,4 @@
-# Multi-stage Production Container for Coding Task Factory (React 19 SPA + FastAPI)
+# Multi-stage Production Container for CodeFab (React 19 SPA + FastAPI)
 FROM node:22-alpine AS frontend-builder
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
@@ -8,7 +8,7 @@ RUN npm run build
 
 FROM python:3.11-slim
 LABEL org.opencontainers.image.source="https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform"
-LABEL org.opencontainers.image.title="Coding Task Factory"
+LABEL org.opencontainers.image.title="CodeFab"
 LABEL org.opencontainers.image.description="AI-Powered Coding Challenge & Developer Assessment Platform with 368+ Challenges and Vector PDF Credentials"
 LABEL org.opencontainers.image.licenses="MIT"
 

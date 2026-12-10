@@ -20,7 +20,7 @@ jobs:
       - name: Set lowercase GHCR image name
         run: |
           OWNER_LOWER="${GITHUB_REPOSITORY_OWNER,,}"
-          echo "IMAGE_NAME=ghcr.io/${OWNER_LOWER}/coding-task-factory" >> "$GITHUB_ENV"
+          echo "IMAGE_NAME=ghcr.io/${OWNER_LOWER}/codefab" >> "$GITHUB_ENV"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

@@ -4,7 +4,9 @@
 
 # CodeFab & TaskForge — Official Wiki
 
-Welcome to the technical wiki for the **AI-Powered Coding Challenge & Developer Assessment Platform** (Innodata AI Hackathon). This platform combines an **autonomous SWE benchmark synthesis pipeline (TaskForge)** with a **Graphite & Signal Amber web workbench spanning algorithmic challenges, a multi-language IDE, AI Copilot, 9 certified LMS academies (401 lectures across ML, Stanford DL, Data Science, IIT Madras Business & Managerial Economics, Agentic AI, Building LLMs from Scratch, R Programming & Java DSA) with Thumbnail Social Sharing & MediaPipe proctoring, and verifiable PDF/Social credentials**.
+**Live Platform:** [https://www.codefab.xyz](https://www.codefab.xyz)
+
+Welcome to the technical wiki for **CodeFab** (AI-Powered Coding Challenge & Developer Assessment Platform, Innodata AI Hackathon). This platform combines an **autonomous SWE benchmark synthesis pipeline (TaskForge)** with a **Graphite & Signal Amber web workbench spanning algorithmic challenges, a multi-language IDE, AI Copilot, 9 certified LMS academies (401 lectures across ML, Stanford DL, Data Science, IIT Madras Business & Managerial Economics, Agentic AI, Building LLMs from Scratch, R Programming & Java DSA) with Thumbnail Social Sharing & MediaPipe proctoring, and verifiable PDF/Social credentials**.
 
 ---
 
@@ -48,8 +50,8 @@ flowchart LR
 These documentation pages live cleanly inside `wiki/` for version-controlled PR review alongside code. Publish or refresh GitHub's companion `.wiki.git` remote directly with:
 
 ```bash
-git clone https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform.wiki.git ../ctf-wiki
-cp wiki/*.md ../ctf-wiki/
-cp -r docs ../ctf-wiki/
-cd ../ctf-wiki && git add . && git commit -m "docs(wiki): sync updated wiki and Graphite UI documentation" && git push
+git clone https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform.wiki.git ../codefab-wiki
+cp wiki/*.md ../codefab-wiki/
+cp -r docs ../codefab-wiki/
+cd ../codefab-wiki && git add . && git commit -m "docs(wiki): sync updated wiki and Graphite UI documentation" && git push
 ```
