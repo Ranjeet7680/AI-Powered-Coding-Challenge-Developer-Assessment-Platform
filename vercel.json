@@ -1,7 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
-  "trailingSlash": false,
   "buildCommand": "cd frontend && npm install && npm run build",
   "outputDirectory": "frontend/dist",
   "functions": {
@@ -83,6 +81,31 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.py" },
     { "source": "/share/(.*)", "destination": "/api/index.py" },
+    { "source": "/challenges", "destination": "/challenges.html" },
+    { "source": "/code-editor", "destination": "/code-editor.html" },
+    { "source": "/assessment", "destination": "/assessment.html" },
+    { "source": "/practice", "destination": "/practice.html" },
+    { "source": "/interview-preparation", "destination": "/interview-preparation.html" },
+    { "source": "/certificates", "destination": "/certificates.html" },
+    { "source": "/features", "destination": "/features.html" },
+    { "source": "/pricing", "destination": "/pricing.html" },
+    { "source": "/blog", "destination": "/blog.html" },
+    { "source": "/blog/:slug", "destination": "/blog/:slug.html" },
+    { "source": "/help", "destination": "/help.html" },
+    { "source": "/security", "destination": "/security.html" },
+    { "source": "/wiki", "destination": "/wiki.html" },
+    { "source": "/about-us", "destination": "/about-us.html" },
+    { "source": "/contact-us", "destination": "/contact-us.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/terms-and-conditions", "destination": "/terms-and-conditions.html" },
+    { "source": "/cancellations-and-refunds", "destination": "/cancellations-and-refunds.html" },
+    { "source": "/shipping-policy", "destination": "/shipping-policy.html" },
+    { "source": "/cookie-policy", "destination": "/cookie-policy.html" },
+    { "source": "/disclaimer", "destination": "/disclaimer.html" },
+    { "source": "/grievance-redressal", "destination": "/grievance-redressal.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/register", "destination": "/register.html" },
+    { "source": "/forgot-password", "destination": "/forgot-password.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
