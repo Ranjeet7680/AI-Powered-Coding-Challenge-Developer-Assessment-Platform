@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useContexts';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { Footer } from '../components/layout/Footer';
+import { trackEvent } from '../utils/analytics';
 import {
   User,
   Mail,
@@ -88,6 +89,7 @@ export const RegisterPage: React.FC = () => {
     setLoading(true);
     try {
       await register(fullName.trim(), email.trim().toLowerCase(), password);
+      trackEvent('sign_up', { method: 'password' });
       navigate('/onboarding');
     } catch (err: unknown) {
       const msg =

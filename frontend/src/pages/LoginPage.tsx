@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/useContexts';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { Footer } from '../components/layout/Footer';
+import { trackEvent } from '../utils/analytics';
 import { Mail, Lock, Eye, EyeOff, ArrowRight, Terminal, Shield } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
@@ -32,6 +33,7 @@ export const LoginPage: React.FC = () => {
     setLoading(true);
     try {
       await login(normalizedEmail, password);
+      trackEvent('login', { method: 'password' });
       navigate(from, { replace: true });
     } catch (err: unknown) {
       const msg =

@@ -591,3 +591,29 @@ def test_razorpay_order_creation_and_signature_verification(client: TestClient, 
         db.close()
 
 
+def test_seo_sitemap_robots_and_platform_stats(client: TestClient):
+    sitemap_res = client.get("/api/sitemap.xml")
+    assert sitemap_res.status_code == 200
+    assert "application/xml" in sitemap_res.headers.get("content-type", "")
+    assert "https://www.codefab.xyz/" in sitemap_res.text
+    assert "/challenges" in sitemap_res.text
+    assert "/app/" not in sitemap_res.text
+
+    robots_res = client.get("/robots.txt")
+    assert robots_res.status_code == 200
+    assert "Disallow: /app/" in robots_res.text
+    assert "Sitemap:" in robots_res.text
+
+    seo_routes = client.get("/api/seo/routes")
+    assert seo_routes.status_code == 200
+    assert seo_routes.json()["count"] >= 30
+
+    stats_res = client.get("/api/platform-stats")
+    assert stats_res.status_code == 200
+    stats = stats_res.json()
+    assert stats["coding_challenges"].endswith("+")
+    assert stats["active_developers"] != "14,200+"
+    assert stats["successful_submissions"] != "182,500+"
+
+
+

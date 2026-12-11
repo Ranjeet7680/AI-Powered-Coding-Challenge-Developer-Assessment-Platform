@@ -1,4 +1,4 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
@@ -7,6 +7,9 @@ import { PreferencesProvider } from './context/PreferencesContext';
 import { useAuth } from './context/useContexts';
 import { AppLayout } from './components/layout/AppLayout';
 import { PageLoader } from './components/common/Preloader';
+import { SeoHead } from './components/common/SeoHead';
+import { CookieConsentBanner } from './components/common/CookieConsentBanner';
+import { trackPageView } from './utils/analytics';
 import { COURSE_TRACK_META, resolveCourseTrack } from './constants/courseTracks';
 
 // Code-split pages for fast initial load and smaller chunks
@@ -72,6 +75,26 @@ const LegalPolicyPage = lazy(() =>
 const PricingPage = lazy(() =>
   import('./pages/PricingPage').then((m) => ({ default: m.PricingPage }))
 );
+const PublicFeatureHubPage = lazy(() =>
+  import('./pages/PublicFeatureHubPage').then((m) => ({ default: m.PublicFeatureHubPage }))
+);
+const BlogPage = lazy(() =>
+  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
+);
+const BlogPostPage = lazy(() =>
+  import('./pages/BlogPostPage').then((m) => ({ default: m.BlogPostPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
+
+const RouteSeoAndAnalytics: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    trackPageView(pathname);
+  }, [pathname]);
+  return <SeoHead />;
+};
 
 const CourseShareRedirect: React.FC = () => {
   const { track } = useParams<{ track?: string }>();
@@ -105,10 +128,22 @@ export const App: React.FC = () => {
         <ToastProvider>
           <PreferencesProvider>
             <AuthProvider>
+              <RouteSeoAndAnalytics />
               <Suspense fallback={<PageLoader />}>
               <Routes>
                 {/* Public Routes */}
                 <Route path="/" element={<LandingPage />} />
+                <Route path="/challenges" element={<PublicFeatureHubPage hub="challenges" />} />
+                <Route path="/code-editor" element={<PublicFeatureHubPage hub="code-editor" />} />
+                <Route path="/assessment" element={<PublicFeatureHubPage hub="assessment" />} />
+                <Route path="/practice" element={<PublicFeatureHubPage hub="practice" />} />
+                <Route path="/interview-preparation" element={<PublicFeatureHubPage hub="interview-preparation" />} />
+                <Route path="/certificates" element={<PublicFeatureHubPage hub="certificates" />} />
+                <Route path="/features" element={<PublicFeatureHubPage hub="features" />} />
+                <Route path="/help" element={<PublicFeatureHubPage hub="help" />} />
+                <Route path="/security" element={<PublicFeatureHubPage hub="security" />} />
+                <Route path="/blog" element={<BlogPage />} />
+                <Route path="/blog/:slug" element={<BlogPostPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -117,22 +152,22 @@ export const App: React.FC = () => {
                 <Route path="/wiki" element={<WikiPage />} />
                 <Route path="/wiki/:section" element={<WikiPage />} />
                 <Route path="/privacy-policy" element={<LegalPolicyPage policy="privacy" />} />
-                <Route path="/privacy" element={<LegalPolicyPage policy="privacy" />} />
+                <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
                 <Route path="/terms-and-conditions" element={<LegalPolicyPage policy="terms" />} />
-                <Route path="/terms" element={<LegalPolicyPage policy="terms" />} />
+                <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
                 <Route path="/cancellations-and-refunds" element={<LegalPolicyPage policy="refunds" />} />
-                <Route path="/refund-policy" element={<LegalPolicyPage policy="refunds" />} />
+                <Route path="/refund-policy" element={<Navigate to="/cancellations-and-refunds" replace />} />
                 <Route path="/shipping-policy" element={<LegalPolicyPage policy="shipping" />} />
-                <Route path="/shipping" element={<LegalPolicyPage policy="shipping" />} />
+                <Route path="/shipping" element={<Navigate to="/shipping-policy" replace />} />
                 <Route path="/contact-us" element={<LegalPolicyPage policy="contact" />} />
-                <Route path="/contact" element={<LegalPolicyPage policy="contact" />} />
+                <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
                 <Route path="/about-us" element={<LegalPolicyPage policy="about" />} />
-                <Route path="/about" element={<LegalPolicyPage policy="about" />} />
+                <Route path="/about" element={<Navigate to="/about-us" replace />} />
                 <Route path="/cookie-policy" element={<LegalPolicyPage policy="cookies" />} />
-                <Route path="/cookies" element={<LegalPolicyPage policy="cookies" />} />
+                <Route path="/cookies" element={<Navigate to="/cookie-policy" replace />} />
                 <Route path="/disclaimer" element={<LegalPolicyPage policy="disclaimer" />} />
                 <Route path="/grievance-redressal" element={<LegalPolicyPage policy="grievance" />} />
-                <Route path="/grievance" element={<LegalPolicyPage policy="grievance" />} />
+                <Route path="/grievance" element={<Navigate to="/grievance-redressal" replace />} />
                 <Route path="/pricing" element={<PricingPage />} />
                 <Route
                   path="/onboarding"
@@ -188,10 +223,11 @@ export const App: React.FC = () => {
                   <Route path="settings" element={<SettingsPage />} />
                 </Route>
 
-                {/* Fallback */}
-                <Route path="*" element={<Navigate to="/" replace />} />
+                {/* Fallback 404 */}
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
+            <CookieConsentBanner />
           </AuthProvider>
         </PreferencesProvider>
       </ToastProvider>

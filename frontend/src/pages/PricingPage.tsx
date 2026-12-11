@@ -1,33 +1,40 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { PricingControls, PricingPlansGrid } from '../components/pricing/PricingPlansGrid';
+import { Breadcrumbs } from '../components/common/Breadcrumbs';
+import { SeoHead } from '../components/common/SeoHead';
+import { buildPricingOfferCatalogSchema } from '../seo/structuredData';
 import { ArrowLeft, Globe } from 'lucide-react';
 
 export const PricingPage: React.FC = () => {
   const [annualBilling, setAnnualBilling] = useState(false);
   const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
+  const schemas = useMemo(() => [buildPricingOfferCatalogSchema()], []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    document.title = 'Pricing & Plans — CodeFab';
   }, []);
 
   return (
     <div className="min-h-screen bg-[#141415] text-[#ededed] flex flex-col">
+      <SeoHead schemas={schemas} />
       <Navbar />
 
       <main className="flex-1 pt-24 pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#85858b] hover:text-[#ededed] transition-colors"
-            >
-              <ArrowLeft strokeWidth={1.5} className="w-4 h-4" />
-              <span>Back to home</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#85858b] hover:text-[#ededed] transition-colors"
+              >
+                <ArrowLeft strokeWidth={1.5} className="w-4 h-4" />
+                <span>Back to home</span>
+              </Link>
+              <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Pricing & Plans', path: '/pricing' }]} />
+            </div>
             <div className="inline-flex items-center gap-2 text-xs font-mono text-[#85858b]">
               <Globe strokeWidth={1.5} className="w-3.5 h-3.5 text-[#4cc38a]" />
               <span>https://www.codefab.xyz/pricing</span>

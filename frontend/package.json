@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender-seo.mjs",
     "lint": "oxlint src",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.0.0",
     "@mediapipe/tasks-vision": "^1.2.3",
     "@monaco-editor/react": "^4.7.0",
     "@tanstack/react-query": "^5.108.2",
@@ -22,6 +24,8 @@
     "recharts": "^3.11.0"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^24.19.2",

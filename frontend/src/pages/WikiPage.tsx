@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
+import { SeoHead } from '../components/common/SeoHead';
 import { PipelineDiagrams } from '../components/wiki/PipelineDiagrams';
 import { SolutionWireframesAndArch } from '../components/wiki/SolutionWireframesAndArch';
 import { ChallengeExecutionDiagrams } from '../components/wiki/ChallengeExecutionDiagrams';
@@ -132,6 +133,11 @@ export const WikiPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#141415] text-[#ededed] flex flex-col">
+      <SeoHead
+        title={`${currentMeta.title} — CodeFab Wiki`}
+        description={currentMeta.subtitle}
+        canonicalPath={section ? `/wiki/${activeSection}` : '/wiki'}
+      />
       <Navbar />
 
       <main className="flex-1 pt-24 pb-20">

@@ -116,76 +116,49 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
                 <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
               </svg>
             </a>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-9 h-9 rounded-lg bg-[#19191b] border border-white/[0.08] flex items-center justify-center text-[#85858b] hover:text-[#ededed] transition-colors"
-              aria-label="X / Twitter"
-            >
-              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              className="w-9 h-9 rounded-lg bg-[#19191b] border border-white/[0.08] flex items-center justify-center text-[#85858b] hover:text-[#ededed] transition-colors"
-              aria-label="LinkedIn"
-            >
-              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg>
-            </a>
           </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 mb-12">
           <div>
-            <h4 className="text-xs font-medium text-[#ededed] mb-3">Workspace</h4>
+            <h4 className="text-xs font-medium text-[#ededed] mb-3">Platform</h4>
             <ul className="space-y-2 text-sm text-[#85858b]">
               <li><Link to="/" className="hover:text-[#ededed] transition-colors">Home</Link></li>
+              <li><Link to="/challenges" className="hover:text-[#ededed] transition-colors">Explore coding challenges</Link></li>
+              <li><Link to="/code-editor" className="hover:text-[#ededed] transition-colors">AI code editor</Link></li>
+              <li><Link to="/assessment" className="hover:text-[#ededed] transition-colors">Developer assessment</Link></li>
+              <li><Link to="/practice" className="hover:text-[#ededed] transition-colors">Practice &amp; 9 academies</Link></li>
+              <li><Link to="/interview-preparation" className="hover:text-[#ededed] transition-colors">Interview preparation</Link></li>
+              <li><Link to="/certificates" className="hover:text-[#ededed] transition-colors">Explore certificates</Link></li>
+              <li><Link to="/features" className="hover:text-[#ededed] transition-colors">All features</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-medium text-[#ededed] mb-3">Workbench</h4>
+            <ul className="space-y-2 text-sm text-[#85858b]">
               <li><Link to="/app/dashboard" className="hover:text-[#ededed] transition-colors">Dashboard</Link></li>
-              <li><Link to="/app/challenges" className="hover:text-[#ededed] transition-colors">368+ Challenges</Link></li>
-              <li><Link to="/app/workspace/c2-lru-cache" className="hover:text-[#ededed] transition-colors">Coding IDE</Link></li>
-              <li><Link to="/app/generator" className="hover:text-[#ededed] transition-colors">Task generator</Link></li>
-              <li><Link to="/app/ml-course" className="hover:text-[#ededed] transition-colors">ML course (106)</Link></li>
-              <li><Link to="/app/dl-course" className="hover:text-[#ededed] transition-colors">Stanford DL (21)</Link></li>
-              <li><Link to="/app/ds-course" className="hover:text-[#ededed] transition-colors">Data Science (14)</Link></li>
-              <li><Link to="/app/biz-course" className="hover:text-[#ededed] transition-colors">IITM Business (66)</Link></li>
-              <li><Link to="/app/agentic-course" className="hover:text-[#ededed] transition-colors">Agentic AI (23)</Link></li>
-              <li><Link to="/app/llm-course" className="hover:text-[#ededed] transition-colors">LLMs from Scratch (43)</Link></li>
-              <li><Link to="/app/econ-course" className="hover:text-[#ededed] transition-colors">IITM Economics (54)</Link></li>
-              <li><Link to="/app/r-course" className="hover:text-[#ededed] transition-colors">R Programming (35)</Link></li>
-              <li><Link to="/app/javadsa-course" className="hover:text-[#ededed] transition-colors">Java &amp; DSA (39)</Link></li>
-              <li><Link to="/app/videos" className="hover:text-[#ededed] transition-colors">Video library</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xs font-medium text-[#ededed] mb-3">Credentials</h4>
-            <ul className="space-y-2 text-sm text-[#85858b]">
-              <li><Link to="/app/submissions" className="hover:text-[#ededed] transition-colors">Submissions</Link></li>
-              <li><Link to="/app/assessments" className="hover:text-[#ededed] transition-colors">Assessments</Link></li>
+              <li><Link to="/app/challenges" className="hover:text-[#ededed] transition-colors">368+ Challenge bank</Link></li>
+              <li><Link to="/app/workspace/c2-lru-cache" className="hover:text-[#ededed] transition-colors">Monaco IDE</Link></li>
+              <li><Link to="/app/lms" className="hover:text-[#ededed] transition-colors">Academies hub (401)</Link></li>
+              <li><Link to="/app/assessments" className="hover:text-[#ededed] transition-colors">Timed screeners</Link></li>
               <li><Link to="/app/leaderboard" className="hover:text-[#ededed] transition-colors">Leaderboard</Link></li>
-              <li><Link to="/app/analytics" className="hover:text-[#ededed] transition-colors">Analytics</Link></li>
-              <li><Link to="/app/certificates" className="hover:text-[#ededed] transition-colors">PDF certificates</Link></li>
-              <li><Link to="/onboarding" className="hover:text-[#ededed] transition-colors">Onboarding</Link></li>
+              <li><Link to="/app/certificates" className="hover:text-[#ededed] transition-colors">My PDF certificates</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-xs font-medium text-[#ededed] mb-3">Platform wiki</h4>
+            <h4 className="text-xs font-medium text-[#ededed] mb-3">Resources &amp; wiki</h4>
             <ul className="space-y-2 text-sm text-[#85858b]">
+              <li><Link to="/blog" className="hover:text-[#ededed] transition-colors">Engineering blog</Link></li>
+              <li><Link to="/help" className="hover:text-[#ededed] transition-colors">Help center &amp; FAQ</Link></li>
+              <li><Link to="/security" className="hover:text-[#ededed] transition-colors">Security architecture</Link></li>
               <li><Link to="/wiki" className="hover:text-[#ededed] transition-colors">Wiki overview</Link></li>
               <li><Link to="/wiki/architecture" className="hover:text-[#ededed] transition-colors">Architecture &amp; schema</Link></li>
-              <li><Link to="/wiki/challenge-bank" className="hover:text-[#ededed] transition-colors">Challenge bank &amp; runner</Link></li>
-              <li><Link to="/wiki/security-credentials" className="hover:text-[#ededed] transition-colors">Security &amp; PDFs</Link></li>
               <li><Link to="/wiki/taskforge" className="hover:text-[#ededed] transition-colors">TaskForge Harbor 0.25</Link></li>
               <li>
                 <a
-                  href="https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform/tree/main/wiki"
+                  href="https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform/wiki"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-[#ededed] transition-colors"
@@ -197,20 +170,20 @@ export const Footer: React.FC<FooterProps> = ({ compact = false }) => {
           </div>
 
           <div>
-            <h4 className="text-xs font-medium text-[#ededed] mb-3">Account</h4>
+            <h4 className="text-xs font-medium text-[#ededed] mb-3">Account &amp; plans</h4>
             <ul className="space-y-2 text-sm text-[#85858b]">
+              <li><Link to="/register" className="hover:text-[#ededed] transition-colors">Create free account</Link></li>
               <li><Link to="/login" className="hover:text-[#ededed] transition-colors">Sign in</Link></li>
-              <li><Link to="/register" className="hover:text-[#ededed] transition-colors">Create account</Link></li>
               <li><Link to="/forgot-password" className="hover:text-[#ededed] transition-colors">Reset password</Link></li>
+              <li><Link to="/pricing" className="hover:text-[#ededed] transition-colors">Pricing &amp; plans</Link></li>
+              <li><Link to="/about-us" className="hover:text-[#ededed] transition-colors">About CodeFab</Link></li>
+              <li><Link to="/contact-us" className="hover:text-[#ededed] transition-colors">Contact support</Link></li>
               <li>
                 <Link to="/app/settings" className="hover:text-[#ededed] transition-colors inline-flex items-center gap-1.5">
                   <Terminal strokeWidth={1.5} className="w-3.5 h-3.5" />
                   <span>API &amp; key settings</span>
                 </Link>
               </li>
-              <li><a href="/#features" className="hover:text-[#ededed] transition-colors">Features</a></li>
-              <li><Link to="/pricing" className="hover:text-[#ededed] transition-colors">Pricing &amp; plans</Link></li>
-              <li><Link to="/about-us" className="hover:text-[#ededed] transition-colors">About us</Link></li>
             </ul>
           </div>
 

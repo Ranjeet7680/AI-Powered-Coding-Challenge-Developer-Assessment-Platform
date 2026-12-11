@@ -1,0 +1,27 @@
+# CodeFab
+
+> AI-powered coding challenge workbench, multi-language code editor, developer assessment platform, certified engineering academies, and SHA-256 verifiable PDF credential registry.
+
+- Website: https://www.codefab.xyz
+- Alternate Brand Name: CodeFab AI
+- Support: support@codefab.xyz
+- Repository: https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform
+
+## Core Public Pages
+- [Home](https://www.codefab.xyz/): Platform overview, live LRU cache multi-language code preview, capabilities, pricing, and FAQ.
+- [Coding Challenges](https://www.codefab.xyz/challenges): 368+ multi-language problems across 10 CS and ML domains (Python 3, JavaScript, TypeScript, C++20).
+- [AI Code Editor](https://www.codefab.xyz/code-editor): Monaco-powered workspace, isolated subprocess test execution, and Gemini / AST complexity review.
+- [Developer Assessments](https://www.codefab.xyz/assessment): Timed multi-problem technical evaluations, custom threshold configuration, and proctoring integrity.
+- [Programming Practice & Academies](https://www.codefab.xyz/practice): 9 structured academies totaling 401 lectures across ML, Stanford Deep Learning, Data Science, Agentic AI & MCP, LLMs from Scratch, IIT Madras Business & Economics, R, and Java DSA.
+- [Interview Preparation](https://www.codefab.xyz/interview-preparation): Algorithms, data structures, systems design, and 30-day placement preparation.
+- [Verified Certificates](https://www.codefab.xyz/certificates): ReportLab vector A4 PDF diplomas with 15x15 QR matrices, SHA-256 verification digests, and public `/verify/:credentialId` registry.
+- [Platform Features](https://www.codefab.xyz/features): Full technical breakdown including Harbor 0.25 TaskForge benchmark pipeline.
+- [Pricing & Plans](https://www.codefab.xyz/pricing): Free, Pro, Team, and Enterprise tiers in INR and USD.
+- [Engineering Blog](https://www.codefab.xyz/blog): Technical guides on coding interviews, Python practice, AI assessments, and automated evaluation.
+- [Help Center](https://www.codefab.xyz/help): Frequently asked questions on runtimes, proctoring, billing, and verification.
+- [Security & Responsible Disclosure](https://www.codefab.xyz/security): PBKDF2-HMAC-SHA256 (100k rounds), HS256 JWT, subprocess isolation, and client-side MediaPipe privacy.
+- [Documentation Wiki](https://www.codefab.xyz/wiki): Architecture diagrams, ER schema, and API documentation.
+- [About CodeFab](https://www.codefab.xyz/about-us) · [Contact Support](https://www.codefab.xyz/contact-us)
+
+## Private / Non-Indexed Surfaces
+Authenticated user workspaces (`/app/*`), account authentication pages (`/login`, `/register`, `/forgot-password`, `/onboarding`), and backend API endpoints (`/api/*`) are disallowed from search indexing.

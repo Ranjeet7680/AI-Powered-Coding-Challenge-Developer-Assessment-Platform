@@ -1,9 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { CodeGlyphField } from '../components/common/CodeGlyphField';
+import { SeoHead } from '../components/common/SeoHead';
+import { buildFaqSchema, buildSoftwareApplicationSchema } from '../seo/structuredData';
 import { api } from '../services/api';
 import { PricingControls, PricingPlansGrid } from '../components/pricing/PricingPlansGrid';
 import {
@@ -252,8 +254,18 @@ public:
     },
   ];
 
+  const homeSchemas = useMemo(
+    () => [
+      buildSoftwareApplicationSchema(),
+      buildFaqSchema(faqs.map((f) => ({ question: `${f.q}?`, answer: f.a }))),
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
   return (
     <div className="min-h-screen bg-[#141415] text-[#ededed] flex flex-col overflow-x-hidden">
+      <SeoHead schemas={homeSchemas} />
       <Navbar />
 
       {/* Hero Section: Calm space on left for headline, code-glyph field on right, live IDE rising from bottom */}
@@ -295,11 +307,11 @@ public:
               </Link>
 
               <Link
-                to="/login"
+                to="/challenges"
                 className="inline-flex items-center justify-center gap-2 h-11 px-5 text-sm font-medium text-[#ededed] bg-[#222225] hover:bg-[#2a2a2e] rounded-lg border border-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[background-color,transform] duration-150 active:scale-[0.98]"
               >
                 <Code2 strokeWidth={1.5} className="w-4 h-4 text-[#a1a1a6]" />
-                <span>Sign in</span>
+                <span>Explore challenges</span>
               </Link>
             </motion.div>
 
@@ -880,6 +892,10 @@ public:
                     <img
                       src={item.image}
                       alt={item.title}
+                      width={600}
+                      height={338}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity duration-200"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#141415]/90 via-[#141415]/20 to-transparent" />

@@ -137,10 +137,11 @@ export const Navbar: React.FC = () => {
   }, []);
 
   const primaryLinks = [
-    { name: 'Features', href: '/#features', isRoute: false },
-    { name: 'Workbench', href: '/#challenges', isRoute: false },
-    { name: 'Solutions', href: '/#solutions', isRoute: false },
-    { name: 'Pricing', href: '/#pricing', isRoute: false },
+    { name: 'Challenges', href: '/challenges', isRoute: true },
+    { name: 'Editor', href: '/code-editor', isRoute: true },
+    { name: 'Assessments', href: '/assessment', isRoute: true },
+    { name: 'Pricing', href: '/pricing', isRoute: true },
+    { name: 'Blog', href: '/blog', isRoute: true },
     { name: 'Wiki', href: '/wiki', isRoute: true },
   ];
 
@@ -168,23 +169,22 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-8">
           <BrandLogo size="md" />
 
-          {/* Desktop Navigation: quiet links without floating pills */}
-          <nav className="hidden lg:flex items-center gap-1 whitespace-nowrap">
-            {primaryLinks.slice(0, 2).map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={(e) => {
-                  if (location.pathname === '/' && link.href.startsWith('/#')) {
-                    e.preventDefault();
-                    handleNavClick(link.href);
-                  }
-                }}
-                className="px-3 py-2 text-sm text-[#a1a1a6] hover:text-[#ededed] rounded-lg transition-colors duration-150"
-              >
-                {link.name}
-              </a>
-            ))}
+          {/* Desktop Navigation: crawlable route links */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 whitespace-nowrap">
+            {primaryLinks.slice(0, 2).map((link) => {
+              const isActive = link.isRoute && location.pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  className={`px-3 py-2 text-sm rounded-lg transition-colors duration-150 ${
+                    isActive ? 'text-[#ededed] bg-[#222225]' : 'text-[#a1a1a6] hover:text-[#ededed]'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
 
             {/* Academies Dropdown */}
             <div ref={academiesRef} className="relative">
@@ -213,6 +213,14 @@ export const Navbar: React.FC = () => {
                     transition={{ duration: 0.18, ease: EASE_UI }}
                     className="absolute left-0 top-full mt-2 w-80 p-2 rounded-xl bg-[#19191b] border border-white/[0.1] shadow-2xl shadow-black/60 z-50"
                   >
+                    <Link
+                      to="/practice"
+                      onClick={() => setAcademiesOpen(false)}
+                      className="flex items-center justify-between px-2.5 py-2 mb-1 rounded-lg bg-[#141415] border border-white/[0.08] text-xs font-medium text-[#e5a00d] hover:text-white transition-colors"
+                    >
+                      <span>All 9 Academies Overview (401 lectures)</span>
+                      <ArrowRight strokeWidth={1.5} className="w-3.5 h-3.5" />
+                    </Link>
                     {ACADEMY_ITEMS.map((item) => {
                       const Icon = item.icon;
                       return (

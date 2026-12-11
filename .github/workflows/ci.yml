@@ -32,6 +32,9 @@ jobs:
           npx tsc --noEmit
           npm run build
 
+      - name: Verify Technical SEO, Sitemap, Robots & Structured Data
+        run: python scripts/seo_check.py
+
       - name: Install Backend Dependencies & Test Runner
         run: |
           cd backend

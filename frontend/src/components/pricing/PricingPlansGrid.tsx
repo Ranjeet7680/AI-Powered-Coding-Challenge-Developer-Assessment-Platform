@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useAuth, useToast } from '../../context/useContexts';
 import { api } from '../../services/api';
 import { ensureRazorpayLoaded } from '../../utils/razorpay';
+import { trackEvent } from '../../utils/analytics';
 import {
   AlertCircle,
   ArrowRight,
@@ -224,6 +225,11 @@ export const PricingPlansGrid: React.FC<PricingPlansGridProps> = ({
 
     try {
       await ensureRazorpayLoaded();
+      trackEvent('subscription_started', {
+        plan_id: plan.id,
+        currency,
+        billing_cycle: annualBilling ? 'annual' : 'monthly',
+      });
       const order = await api.createOrder({
         amount: amountMinor,
         currency,
@@ -274,6 +280,12 @@ export const PricingPlansGrid: React.FC<PricingPlansGridProps> = ({
               razorpay_signature: response.razorpay_signature,
             });
             if (verification.verified) {
+              trackEvent('purchase', {
+                plan_id: plan.id,
+                currency: order.currency,
+                value: Number((order.amount / 100).toFixed(2)),
+                billing_cycle: annualBilling ? 'annual' : 'monthly',
+              });
               setVerifiedReceipt({
                 planName: plan.name,
                 orderId: verification.order_id,

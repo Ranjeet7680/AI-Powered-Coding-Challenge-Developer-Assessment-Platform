@@ -5,6 +5,7 @@ import { api } from '../services/api';
 import { Challenge, ExecutionResult, Submission, VideoLesson } from '../types';
 import { useAuth, useToast, usePreferences } from '../context/useContexts';
 import { MarkdownRenderer } from '../components/common/MarkdownRenderer';
+import { trackEvent } from '../utils/analytics';
 import confetti from 'canvas-confetti';
 import {
   Play,
@@ -96,6 +97,11 @@ export const WorkspacePage: React.FC = () => {
         setExecutionResult(null);
         setSubmissionResult(null);
         setChallenge(c);
+        trackEvent('challenge_started', {
+          challenge_id: c.id,
+          category: c.category,
+          difficulty: c.difficulty,
+        });
         const savedDraft = localStorage.getItem(draftStorageKey(c.id, targetLang));
         const starter = stateObj?.initialCode || savedDraft || c.starter_code?.[targetLang] || c.starter_code?.python || '';
         setCode(starter);
@@ -233,6 +239,11 @@ export const WorkspacePage: React.FC = () => {
       });
 
       if (sub.status === 'Accepted') {
+        trackEvent('challenge_completed', {
+          challenge_id: challenge.id,
+          language: selectedLanguage,
+          score: sub.score,
+        });
         showToast('Solution accepted. Review generated.', 'success');
         refreshUser().catch(() => {});
         try {

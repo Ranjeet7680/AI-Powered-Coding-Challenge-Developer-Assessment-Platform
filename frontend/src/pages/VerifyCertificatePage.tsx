@@ -12,6 +12,8 @@ import {
 import { api } from '../services/api';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { Footer } from '../components/layout/Footer';
+import { SeoHead } from '../components/common/SeoHead';
+import { trackEvent } from '../utils/analytics';
 import { CertificateVerification } from '../types';
 import { useToast } from '../context/useContexts';
 import { VerificationQrCode } from '../components/common/VerificationQrCode';
@@ -34,7 +36,10 @@ export const VerifyCertificatePage: React.FC = () => {
     let active = true;
     api.verifyCertificate(credentialId)
       .then((data) => {
-        if (active) setCert(data);
+        if (active) {
+          setCert(data);
+          trackEvent('certificate_viewed', { category: data.category });
+        }
       })
       .catch((err: unknown) => {
         if (active) {
@@ -70,6 +75,14 @@ export const VerifyCertificatePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#141415] text-[#ededed] flex flex-col">
+      <SeoHead
+        title={cert ? `Verified Credential ${cert.credential_id} — CodeFab` : undefined}
+        description={
+          cert
+            ? `Public SHA-256 verification for ${cert.title} earned by ${cert.recipient_name} on CodeFab.`
+            : undefined
+        }
+      />
       <header className="border-b border-white/[0.08] bg-[#0f0f10]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">

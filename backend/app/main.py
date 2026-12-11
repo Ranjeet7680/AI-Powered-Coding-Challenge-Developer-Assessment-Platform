@@ -23,8 +23,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .database import engine, Base, SessionLocal, ensure_schema_migrations, get_db
-from .models import User, Challenge
-from .routers import auth, challenges, ai_generator, execution, submissions, assessments, analytics, user, videos, ml_course, payments
+from .models import User, Challenge, Submission
+from .routers import auth, challenges, ai_generator, execution, submissions, assessments, analytics, user, videos, ml_course, payments, seo
 from .services.code_runner import get_runtime_capabilities
 
 # Create tables and apply lightweight SQLite column migrations
@@ -156,6 +156,7 @@ app.include_router(ml_course.javadsa_router)
 app.include_router(ml_course.share_router)
 app.include_router(ml_course.public_share_router)
 app.include_router(payments.router)
+app.include_router(seo.router)
 
 
 @app.get("/api/health")
@@ -171,11 +172,15 @@ def health():
 @app.get("/api/platform-stats")
 def platform_stats(db: Session = Depends(get_db)):
     challenge_count = db.query(Challenge.id).count()
+    user_count = db.query(User.id).count()
+    accepted_count = db.query(Submission.id).filter(Submission.status == "Accepted").count()
     return {
         "coding_challenges": f"{max(challenge_count, 368)}+",
-        "active_developers": "14,200+",
-        "successful_submissions": "182,500+",
+        "active_developers": str(user_count),
+        "successful_submissions": str(accepted_count),
         "supported_languages": "4 Core",
+        "academy_tracks": "9",
+        "academy_lectures": "401",
     }
 
 

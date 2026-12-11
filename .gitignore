@@ -52,3 +52,4 @@ repos/click/__pycache__/
 repos/
 .vercel
 .env*
+!.env.example

@@ -5,6 +5,7 @@ import { api } from '../services/api';
 import { Assessment, AssessmentCompleteResponse, Challenge } from '../types';
 import { useToast, useAuth } from '../context/useContexts';
 import { MarkdownRenderer } from '../components/common/MarkdownRenderer';
+import { trackEvent } from '../utils/analytics';
 import confetti from 'canvas-confetti';
 import {
   Award,
@@ -109,6 +110,10 @@ export const AssessmentsPage: React.FC = () => {
     setCompletionResult(null);
     setRemainingSeconds(assessment.duration_minutes * 60);
     setActiveAssessment(assessment);
+    trackEvent('assessment_started', {
+      assessment_id: assessment.id,
+      duration_minutes: assessment.duration_minutes,
+    });
   };
 
   const handleRunProblemTests = async () => {
@@ -156,6 +161,11 @@ export const AssessmentsPage: React.FC = () => {
         elapsed_seconds: elapsed,
       });
       setCompletionResult(res);
+      trackEvent('assessment_completed', {
+        assessment_id: activeAssessment.id,
+        passed: res.passed,
+        score: res.score,
+      });
       setAssessments((prev) =>
         prev.map((a) => (a.id === activeAssessment.id ? { ...a, candidates_count: a.candidates_count + 1 } : a))
       );
