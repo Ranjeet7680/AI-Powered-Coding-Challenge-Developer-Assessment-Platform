@@ -140,7 +140,7 @@ def main() -> int:
             if not h1:
                 errors.append(f"{rel}: missing <h1> fallback")
 
-            if rel in ("login.html", "register.html", "forgot-password.html", "404.html"):
+            if rel in ("login.html", "register.html", "forgot-password.html"):
                 if "noindex" not in robots:
                     errors.append(f"{rel}: expected noindex directive, got {robots!r}")
             else:

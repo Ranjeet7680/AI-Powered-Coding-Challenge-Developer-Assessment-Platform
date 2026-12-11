@@ -410,17 +410,6 @@ const STATIC_ROUTES = [
     h1: 'Reset password',
     summary: 'Recover access to your CodeFab account.',
   },
-  {
-    path: '/404',
-    file: '404.html',
-    title: 'Page Not Found (404) — CodeFab',
-    description: 'The requested page could not be found on CodeFab.',
-    robots: 'noindex, nofollow',
-    ogType: 'website',
-    pageType: 'WebPage',
-    h1: 'Page not found',
-    summary: 'Return to CodeFab home, challenges, or blog.',
-  },
 ];
 
 function escapeHtml(str) {
