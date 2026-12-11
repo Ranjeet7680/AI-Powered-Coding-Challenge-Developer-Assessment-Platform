@@ -1,12 +1,14 @@
 /**
  * Privacy-conscious GA4, Google Tag Manager & Google Ads conversion helper.
- * Reads tracking IDs strictly from build-time env vars (VITE_GA_MEASUREMENT_ID,
- * VITE_GTM_ID, VITE_GOOGLE_ADS_ID) and strips PII/code/secret keys before sending.
+ * Reads tracking IDs from build-time env vars (VITE_GA_MEASUREMENT_ID,
+ * VITE_GTM_ID, VITE_GOOGLE_ADS_ID), with a default GTM container for CodeFab.
+ * Strips PII/code/secret keys before sending.
  */
 
 export type AnalyticsConsentState = 'granted' | 'denied' | 'unset';
 
 const CONSENT_STORAGE_KEY = 'codefab_analytics_consent';
+const DEFAULT_GTM_ID = 'GTM-PB6PH9CW';
 const SENSITIVE_PARAM_KEYS = new Set([
   'email',
   'password',
@@ -77,7 +79,7 @@ export function setAnalyticsConsent(state: 'granted' | 'denied'): void {
 
 function getMeasurementIds() {
   const gaId = (import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim() || '';
-  const gtmId = (import.meta.env.VITE_GTM_ID as string | undefined)?.trim() || '';
+  const gtmId = (import.meta.env.VITE_GTM_ID as string | undefined)?.trim() ?? DEFAULT_GTM_ID;
   const adsId = (import.meta.env.VITE_GOOGLE_ADS_ID as string | undefined)?.trim() || '';
   return { gaId, gtmId, adsId };
 }
@@ -96,8 +98,8 @@ export function initAnalytics(): void {
   initialized = true;
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+    window.gtag = function gtag() {
+      window.dataLayer?.push(arguments);
     };
   }
 
