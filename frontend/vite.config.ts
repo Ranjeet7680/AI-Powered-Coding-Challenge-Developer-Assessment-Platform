@@ -1,12 +1,40 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin, type ResolvedConfig } from 'vite'
+import { normalizeAdSensePublisherId } from './src/utils/adSensePublisher.ts'
+
+function adSenseVerification(): Plugin {
+  let config: ResolvedConfig
+  let publisherId: string | null
+
+  return {
+    name: 'codefab-adsense-verification',
+    configResolved(resolvedConfig) {
+      config = resolvedConfig
+      publisherId = normalizeAdSensePublisherId(config.env.VITE_ADSENSE_PUBLISHER_ID)
+    },
+    transformIndexHtml() {
+      if (!publisherId) return
+      return [{ tag: 'meta', attrs: { name: 'google-adsense-account', content: publisherId }, injectTo: 'head' }]
+    },
+    generateBundle() {
+      if (!publisherId) return
+      const existing = readFileSync(join(config.publicDir, 'ads.txt'), 'utf8').trimEnd()
+      const entry = `google.com, ${publisherId.slice(3)}, DIRECT, f08c47fec0942fa0`
+      if (existing.includes(entry)) return
+      this.emitFile({ type: 'asset', fileName: 'ads.txt', source: `${existing}\n${entry}\n` })
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     tailwindcss(),
     react(),
+    adSenseVerification(),
   ],
   build: {
     target: 'es2020',
