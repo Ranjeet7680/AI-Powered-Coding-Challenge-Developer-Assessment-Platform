@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useAuth, useToast } from '../../context/useContexts';
-import { api } from '../../services/api';
-import { ensureRazorpayLoaded } from '../../utils/razorpay';
-import { trackEvent } from '../../utils/analytics';
+import { useAuth } from '../../context/useContexts';
+import { useRazorpayCheckout } from './useRazorpayCheckout';
 import {
   AlertCircle,
   ArrowRight,
@@ -76,6 +74,7 @@ const PRICING_PLANS: PlanSpec[] = [
       'Camera-proctored exams & SHA-256 PDF diplomas',
       'LinkedIn/IG/FB/WA 1200×630 & 1080×1080 cards',
       'Custom Google Gemini API key support',
+      'Ad-free experience across CodeFab',
     ],
   },
   {
@@ -99,6 +98,7 @@ const PRICING_PLANS: PlanSpec[] = [
       'Custom timed technical assessment builder',
       'Cohort analytics & gradebook exports',
       'Priority email & billing support',
+      'Ad-free experience for every member',
     ],
   },
   {
@@ -118,6 +118,7 @@ const PRICING_PLANS: PlanSpec[] = [
       'ATS workflow integration & webhooks',
       'Full proctoring audit logs & SLA',
       'Custom Harbor 0.25 task packages',
+      'Zero ads across the entire organization',
     ],
   },
 ];
@@ -191,139 +192,19 @@ export const PricingPlansGrid: React.FC<PricingPlansGridProps> = ({
   annualBilling,
   showDisclosures = true,
 }) => {
-  const [processingPlanId, setProcessingPlanId] = useState<string | null>(null);
-  const [paymentError, setPaymentError] = useState<string | null>(null);
-  const [verifiedReceipt, setVerifiedReceipt] = useState<{
-    planName: string;
-    orderId: string;
-    paymentId: string;
-    amountDisplay: string;
-  } | null>(null);
-
   const { user } = useAuth();
-  const { showToast } = useToast();
+  const {
+    checkout, retryConfirmation, processing, paymentError, verifiedReceipt,
+    awaitingConfirmation, checkoutDisabled, dismissError,
+  } = useRazorpayCheckout();
 
-  const handleCheckout = async (plan: PlanSpec) => {
-    if (processingPlanId) return;
-    const amountMinor =
-      currency === 'INR'
-        ? annualBilling
-          ? plan.annualInrPaise
-          : plan.monthlyInrPaise
-        : annualBilling
-        ? plan.annualUsdCents
-        : plan.monthlyUsdCents;
-
-    if (!amountMinor || amountMinor < 100) {
-      setPaymentError('Minimum payable amount is 100 paise.');
-      return;
-    }
-
-    setPaymentError(null);
-    setVerifiedReceipt(null);
-    setProcessingPlanId(plan.id);
-
-    try {
-      await ensureRazorpayLoaded();
-      trackEvent('subscription_started', {
-        plan_id: plan.id,
-        currency,
-        billing_cycle: annualBilling ? 'annual' : 'monthly',
-      });
-      const order = await api.createOrder({
-        amount: amountMinor,
-        currency,
-        receipt: `ctf_${plan.id}_${Date.now().toString().slice(-8)}`,
-        plan_id: plan.id,
-        billing_cycle: annualBilling ? 'annual' : 'monthly',
-      });
-
-      const checkoutKey =
-        (import.meta.env.VITE_RAZORPAY_KEY_ID as string | undefined)?.trim() || order.key_id;
-      if (!checkoutKey || !window.Razorpay) {
-        throw new Error('Razorpay checkout key is unavailable.');
-      }
-
-      const unitPrice =
-        currency === 'INR'
-          ? `₹${(order.amount / 100).toLocaleString('en-IN')}`
-          : `$${(order.amount / 100).toLocaleString('en-US')}`;
-
-      const rzp = new window.Razorpay({
-        key: checkoutKey,
-        amount: order.amount,
-        currency: order.currency,
-        name: 'CodeFab',
-        description: `${plan.name} Plan (${annualBilling ? 'Annual' : 'Monthly'})`,
-        order_id: order.order_id,
-        prefill: {
-          name: user?.full_name || '',
-          email: user?.email || '',
-        },
-        notes: {
-          plan_id: plan.id,
-          billing_cycle: annualBilling ? 'annual' : 'monthly',
-        },
-        theme: { color: '#e5a00d' },
-        modal: {
-          ondismiss: () => {
-            setProcessingPlanId(null);
-            setPaymentError('Checkout window closed before completing payment.');
-            showToast('Payment cancelled.', 'info');
-          },
-        },
-        handler: async (response) => {
-          try {
-            const verification = await api.verifyPayment({
-              razorpay_order_id: response.razorpay_order_id,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-            });
-            if (verification.verified) {
-              trackEvent('purchase', {
-                plan_id: plan.id,
-                currency: order.currency,
-                value: Number((order.amount / 100).toFixed(2)),
-                billing_cycle: annualBilling ? 'annual' : 'monthly',
-              });
-              setVerifiedReceipt({
-                planName: plan.name,
-                orderId: verification.order_id,
-                paymentId: verification.payment_id,
-                amountDisplay: unitPrice,
-              });
-              showToast(`Payment verified! ${plan.name} plan activated.`, 'success');
-            }
-          } catch (verifyErr: unknown) {
-            const msg =
-              verifyErr instanceof Error
-                ? verifyErr.message
-                : 'Signature verification failed.';
-            setPaymentError(msg);
-            showToast(msg, 'error');
-          } finally {
-            setProcessingPlanId(null);
-          }
-        },
-      });
-
-      rzp.on('payment.failed', (failure) => {
-        const msg =
-          failure.error?.description ||
-          failure.error?.reason ||
-          'Payment failed during Razorpay authorization.';
-        setPaymentError(msg);
-        setProcessingPlanId(null);
-        showToast(msg, 'error');
-      });
-
-      rzp.open();
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Unable to initiate Razorpay checkout.';
-      setPaymentError(msg);
-      showToast(msg, 'error');
-      setProcessingPlanId(null);
-    }
+  const handleCheckout = (plan: PlanSpec) => {
+    if (plan.id !== 'pro' && plan.id !== 'team') return;
+    void checkout({
+      plan_id: plan.id,
+      currency,
+      billing_cycle: annualBilling ? 'annual' : 'monthly',
+    }, plan.name);
   };
 
   const HeadingTag = variant === 'page' ? 'h2' : 'h3';
@@ -355,17 +236,27 @@ export const PricingPlansGrid: React.FC<PricingPlansGridProps> = ({
       )}
 
       {paymentError && (
-        <div className="rounded-xl border border-[#e5484d]/45 bg-[#19191b] p-4 flex items-center justify-between gap-3 text-xs text-[#e5484d]">
+        <div role="alert" className="rounded-xl border border-[#e5484d]/45 bg-[#19191b] p-4 flex items-center justify-between gap-3 text-xs text-[#e5484d]">
           <div className="flex items-center gap-2.5">
             <AlertCircle strokeWidth={1.5} className="w-4 h-4 shrink-0" />
             <span>{paymentError}</span>
           </div>
           <button
             type="button"
-            onClick={() => setPaymentError(null)}
+            onClick={dismissError}
             className="text-[#85858b] hover:text-[#ededed] font-mono shrink-0"
           >
             Dismiss
+          </button>
+        </div>
+      )}
+
+      {awaitingConfirmation && (
+        <div role="status" className="rounded-xl border border-white/15 bg-[#19191b] p-4 text-sm text-[#ededed]">
+          <p>Confirmation pending for order {awaitingConfirmation}.</p>
+          <button type="button" disabled={!!processing} onClick={retryConfirmation}
+            className="mt-3 rounded-md border border-white/20 px-3 py-2 disabled:opacity-60">
+            Check payment status
           </button>
         </div>
       )}
@@ -382,6 +273,7 @@ export const PricingPlansGrid: React.FC<PricingPlansGridProps> = ({
               : plan.monthlyUsd;
 
           const isPaidCheckout = plan.id === 'pro' || plan.id === 'team';
+          const isCurrentPaidPlan = Boolean(user?.ad_free && user?.subscription_plan === plan.id);
 
           return (
             <motion.div
@@ -396,10 +288,14 @@ export const PricingPlansGrid: React.FC<PricingPlansGridProps> = ({
               }`}
             >
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <HeadingTag className="text-base font-medium text-[#ededed]">{plan.name}</HeadingTag>
-                  {plan.featured && (
-                    <span className="font-mono text-xs text-[#e5a00d]">Recommended</span>
+                  {isCurrentPaidPlan ? (
+                    <span className="font-mono text-xs text-[#4cc38a]">Active · Ads off</span>
+                  ) : (
+                    plan.featured && (
+                      <span className="font-mono text-xs text-[#e5a00d]">Recommended</span>
+                    )
                   )}
                 </div>
                 <p className="text-xs text-[#85858b] mt-1 leading-relaxed">{plan.desc}</p>
@@ -429,17 +325,24 @@ export const PricingPlansGrid: React.FC<PricingPlansGridProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCheckout(plan)}
-                  disabled={processingPlanId !== null}
+                  disabled={checkoutDisabled || isCurrentPaidPlan}
                   className={`mt-8 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg font-medium text-xs transition-colors disabled:opacity-60 ${
-                    plan.featured
-                      ? 'bg-[#ededed] hover:bg-white text-[#141415]'
-                      : 'bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08]'
+                    isCurrentPaidPlan
+                      ? 'bg-[#4cc38a]/15 text-[#4cc38a] border border-[#4cc38a]/30'
+                      : plan.featured
+                        ? 'bg-[#ededed] hover:bg-white text-[#141415]'
+                        : 'bg-[#222225] hover:bg-[#2a2a2e] text-[#ededed] border border-white/[0.08]'
                   }`}
                 >
-                  {processingPlanId === plan.id ? (
+                  {processing?.planId === plan.id ? (
                     <>
                       <Loader2 strokeWidth={1.5} className="w-3.5 h-3.5 animate-spin" />
-                      <span>Opening Razorpay...</span>
+                      <span>{processing?.label}</span>
+                    </>
+                  ) : isCurrentPaidPlan ? (
+                    <>
+                      <CheckCircle2 strokeWidth={1.5} className="w-3.5 h-3.5" />
+                      <span>Active pack · Ads off</span>
                     </>
                   ) : (
                     <>

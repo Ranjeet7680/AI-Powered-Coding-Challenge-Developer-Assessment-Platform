@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth, useToast, usePreferences, EditorThemeOption } from '../context/useContexts';
 import { api } from '../services/api';
 import {
@@ -174,9 +175,30 @@ export const SettingsPage: React.FC = () => {
             <div>
               <h2 className="text-base font-medium text-[#ededed]">{user?.full_name}</h2>
               <p className="text-xs text-[#85858b]">{user?.email}</p>
-              <span className="text-xs font-mono text-[#a1a1a6] mt-1 inline-block">
-                Level: {user?.experience || 'Intermediate'}
-              </span>
+              <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                <span className="text-xs font-mono text-[#a1a1a6]">
+                  Level: {user?.experience || 'Intermediate'}
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-medium ${
+                    user?.ad_free
+                      ? 'bg-[#4cc38a]/10 text-[#4cc38a] border-[#4cc38a]/25'
+                      : 'bg-[#222225] text-[#a1a1a6] border-white/[0.08]'
+                  }`}
+                >
+                  {user?.ad_free
+                    ? `${(user.subscription_plan || 'pro').toUpperCase()} pack · Ads off`
+                    : 'Free plan'}
+                </span>
+                {!user?.ad_free && (
+                  <Link
+                    to="/pricing"
+                    className="text-[11px] font-medium text-[#e5a00d] hover:underline"
+                  >
+                    Upgrade to remove ads
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
 

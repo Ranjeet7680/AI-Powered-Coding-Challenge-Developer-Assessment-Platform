@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { User } from '../types';
 import { api } from '../services/api';
 import { AuthContext } from './useContexts';
+import { syncAdFreeState } from '../utils/adSense';
 
 function readStoredUser(): User | null {
   try {
@@ -49,6 +50,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
     initAuth();
   }, [logout]);
+
+  useEffect(() => {
+    syncAdFreeState(Boolean(user?.ad_free));
+  }, [user?.ad_free]);
 
   useEffect(() => {
     const handleUnauthorized = () => logout();

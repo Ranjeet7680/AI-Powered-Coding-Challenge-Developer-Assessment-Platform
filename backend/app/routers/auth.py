@@ -1,3 +1,4 @@
+import datetime
 import os
 import uuid
 import hashlib
@@ -8,10 +9,11 @@ import json
 import time
 import re
 from fastapi import APIRouter, Depends, HTTPException, Header, status
-from sqlalchemy.orm import Session
+from sqlalchemy import desc
+from sqlalchemy.orm import Session, object_session
 from typing import Optional, Dict, Any
 from ..database import get_db
-from ..models import User
+from ..models import PaymentOrder, User
 from ..schemas import (
     UserCreate,
     UserLogin,
@@ -36,11 +38,49 @@ COMMON_WEAK_PASSWORDS = {
 }
 
 
-def serialize_user(user: User) -> UserResponse:
+def can_manage_advertising(user: User) -> bool:
+    """Only allow configured account IDs, excluding the shared public demo."""
+    configured_ids = {value.strip() for value in os.getenv("CODEFAB_ADVERTISING_ADMIN_IDS", "").split(",")}
+    return bool(user.id) and user.id != "user-demo-alex" and user.id in configured_ids
+
+
+PAID_PLAN_IDS = {"pro", "team", "enterprise"}
+
+
+def resolve_user_subscription(user: User, db: Optional[Session] = None) -> tuple[str, Optional[str], bool]:
+    """Return active (plan_id, billing_cycle, ad_free) from verified PaymentOrder records."""
+    session = db or object_session(user)
+    if session is None or not user.id:
+        return "free", None, False
+
+    now = datetime.datetime.utcnow()
+    orders = (
+        session.query(PaymentOrder)
+        .filter(PaymentOrder.user_id == user.id, PaymentOrder.status == "paid")
+        .order_by(desc(PaymentOrder.verified_at), desc(PaymentOrder.created_at))
+        .all()
+    )
+    for order in orders:
+        plan_id = (order.plan_id or "").strip().lower()
+        if plan_id not in PAID_PLAN_IDS:
+            continue
+        cycle = (order.billing_cycle or "monthly").strip().lower()
+        paid_at = order.verified_at or order.created_at
+        if paid_at is None:
+            return plan_id, cycle, True
+        valid_days = 366 if cycle == "annual" else 31
+        if paid_at >= now - datetime.timedelta(days=valid_days):
+            return plan_id, cycle, True
+
+    return "free", None, False
+
+
+def serialize_user(user: User, db: Optional[Session] = None) -> UserResponse:
     raw_key = (user.gemini_api_key or "").strip()
     preview = None
     if raw_key:
         preview = f"{raw_key[:4]}••••{raw_key[-4:]}" if len(raw_key) > 8 else "••••••••"
+    sub_plan, sub_cycle, ad_free = resolve_user_subscription(user, db=db)
     return UserResponse(
         id=user.id,
         email=user.email,
@@ -56,6 +96,10 @@ def serialize_user(user: User) -> UserResponse:
         has_completed_onboarding=user.has_completed_onboarding,
         has_gemini_api_key=bool(raw_key),
         gemini_api_key_preview=preview,
+        can_manage_advertising=can_manage_advertising(user),
+        subscription_plan=sub_plan,
+        subscription_billing_cycle=sub_cycle,
+        ad_free=ad_free,
         created_at=user.created_at,
     )
 

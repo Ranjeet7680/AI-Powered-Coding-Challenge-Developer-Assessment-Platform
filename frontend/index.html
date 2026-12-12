@@ -51,7 +51,29 @@
     />
     <meta name="twitter:image" content="https://www.codefab.xyz/og-card.png" />
 
-    <!-- Google AdSense -->
+    <!-- Google AdSense (automatically paused for paid subscribers) -->
+    <style>
+      html[data-ad-free='1'] ins.adsbygoogle,
+      html[data-ad-free='1'] .google-auto-placed,
+      html[data-ad-free='1'] [data-ad-slot],
+      html[data-ad-free='1'] [aria-label='Advertisements'],
+      html[data-ad-free='1'] [aria-label='Direct sponsorship'] {
+        display: none !important;
+      }
+    </style>
+    <script>
+      try {
+        var _u = localStorage.getItem('ctf_user');
+        var _af = localStorage.getItem('codefab_ad_free') === '1' || Boolean(_u && JSON.parse(_u).ad_free === true);
+        if (_af) {
+          document.documentElement.dataset.adFree = '1';
+          window.adsbygoogle = window.adsbygoogle || [];
+          window.adsbygoogle.pauseAdRequests = 1;
+        }
+      } catch (_err) {
+        // Ignore storage read failures in private browsing modes.
+      }
+    </script>
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7972644926949728"

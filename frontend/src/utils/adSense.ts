@@ -28,8 +28,57 @@ type TcfApi = (
 
 declare global {
   interface Window {
-    adsbygoogle?: { push: (unit: Record<string, never>) => unknown };
+    adsbygoogle?: {
+      push: (unit: Record<string, never>) => unknown;
+      pauseAdRequests?: number;
+    };
     __tcfapi?: TcfApi;
+  }
+}
+
+const AD_FREE_STORAGE_KEY = 'codefab_ad_free';
+
+export function isAdFreeSubscription(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (document.documentElement.dataset.adFree === '1') return true;
+  try {
+    if (localStorage.getItem(AD_FREE_STORAGE_KEY) === '1') return true;
+    const rawUser = localStorage.getItem('ctf_user');
+    if (rawUser) {
+      const parsed = JSON.parse(rawUser) as { ad_free?: boolean };
+      if (parsed?.ad_free === true) return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+export function syncAdFreeState(adFree: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (adFree) {
+      localStorage.setItem(AD_FREE_STORAGE_KEY, '1');
+    } else {
+      localStorage.removeItem(AD_FREE_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage write failures.
+  }
+
+  if (adFree) {
+    document.documentElement.dataset.adFree = '1';
+    const emptyQueue: Record<string, never>[] & { pauseAdRequests?: number } = [];
+    const adsQueue = (window.adsbygoogle ??= emptyQueue);
+    adsQueue.pauseAdRequests = 1;
+    document
+      .querySelectorAll('ins.adsbygoogle, .google-auto-placed, [data-ad-slot]')
+      .forEach((node) => node.remove());
+  } else {
+    delete document.documentElement.dataset.adFree;
+    if (window.adsbygoogle) {
+      window.adsbygoogle.pauseAdRequests = 0;
+    }
   }
 }
 
@@ -54,6 +103,7 @@ export function isNativeApp(): boolean {
 }
 
 export function getCmpScriptUrl(): string | null {
+  if (isAdFreeSubscription()) return null;
   if (!import.meta.env.PROD || import.meta.env.VITE_ADSENSE_ENABLED !== 'true' || !adSensePublisher || isNativeApp()) return null;
   if (!['codefab.xyz', 'www.codefab.xyz'].includes(window.location.hostname)) return null;
   if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return null;
@@ -176,6 +226,9 @@ export function getAdSenseDocumentPath(): string | undefined {
 }
 
 export function loadAdSense(publisher: string, pathname: string): Promise<void> {
+  if (isAdFreeSubscription()) {
+    return Promise.reject(new Error('Ads disabled for active subscription'));
+  }
   if (scriptReady) return scriptReady;
   adSenseDocumentPath = pathname;
   advertisingDocumentPath = pathname;

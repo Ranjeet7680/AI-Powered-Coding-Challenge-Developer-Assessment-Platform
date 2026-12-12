@@ -64,6 +64,10 @@ class UserResponse(BaseModel):
     has_completed_onboarding: bool
     has_gemini_api_key: bool = False
     gemini_api_key_preview: Optional[str] = None
+    can_manage_advertising: bool = False
+    subscription_plan: str = "free"
+    subscription_billing_cycle: Optional[str] = None
+    ad_free: bool = False
     created_at: datetime.datetime
 
 

@@ -11,6 +11,10 @@ export interface User {
   streak: number;
   solved_count: number;
   has_completed_onboarding: boolean;
+  can_manage_advertising?: boolean;
+  subscription_plan?: 'free' | 'pro' | 'team' | 'enterprise';
+  subscription_billing_cycle?: 'monthly' | 'annual' | null;
+  ad_free?: boolean;
   has_gemini_api_key?: boolean;
   gemini_api_key_preview?: string | null;
   created_at?: string;
