@@ -37,9 +37,9 @@ const STATIC_ROUTES = [
   {
     path: '/',
     file: 'index.html',
-    title: 'CodeFab — AI Coding Challenges & Developer Assessment Platform',
+    title: 'CodeFab — AI Coding Challenges & Developer Assessments',
     description:
-      'Practice programming across 368+ multi-language coding challenges, use the AI code editor, complete developer assessments, and earn SHA-256 verified PDF certificates.',
+      'Solve 368+ coding challenges in Python, JS, TypeScript & C++. Code in an AI editor, pass assessments & earn SHA-256 certificates free.',
     robots: 'index, follow',
     ogType: 'website',
     pageType: 'WebPage',
@@ -376,6 +376,20 @@ const STATIC_ROUTES = [
     h1: 'Grievance Redressal Policy',
     summary: '48-hour complaint acknowledgment and dedicated Grievance Officer escalation.',
   },
+  {
+    path: '/register',
+    file: 'register.html',
+    title: 'Create Free Account — Start Coding on CodeFab',
+    description:
+      'Sign up free on CodeFab for 368+ coding challenges, Monaco AI code editor access, timed assessments, and SHA-256 PDF credentials.',
+    robots: 'index, follow',
+    ogType: 'website',
+    pageType: 'WebPage',
+    priority: '0.95',
+    changefreq: 'weekly',
+    h1: 'Create your CodeFab developer account',
+    summary: 'Sign up free to access 368+ coding challenges, Monaco IDE execution, timed assessments, and SHA-256 PDF certificates.',
+  },
   // Non-indexed auth & error templates
   {
     path: '/login',
@@ -387,17 +401,6 @@ const STATIC_ROUTES = [
     pageType: 'WebPage',
     h1: 'Sign in to CodeFab',
     summary: 'Sign in to access your CodeFab developer workbench.',
-  },
-  {
-    path: '/register',
-    file: 'register.html',
-    title: 'Create Free Account — CodeFab',
-    description: 'Create a free CodeFab account to access 368+ coding challenges, Monaco IDE execution, and verified PDF credentials.',
-    robots: 'noindex, nofollow',
-    ogType: 'website',
-    pageType: 'WebPage',
-    h1: 'Create your CodeFab account',
-    summary: 'Register free for coding challenges, Monaco execution, and verified credentials.',
   },
   {
     path: '/forgot-password',
@@ -423,14 +426,24 @@ function escapeHtml(str) {
 function buildJsonLdScripts(route) {
   if (!route.robots.startsWith('index')) return '';
 
+  const rootUrl = `${CANONICAL_ORIGIN}/`;
   const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${CANONICAL_ORIGIN}/#organization`,
     name: 'CodeFab',
     alternateName: 'CodeFab AI',
-    url: CANONICAL_ORIGIN,
-    logo: { '@type': 'ImageObject', url: `${CANONICAL_ORIGIN}/logo.svg`, width: 256, height: 256 },
-    sameAs: ['https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform'],
+    url: rootUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${CANONICAL_ORIGIN}/android-chrome-512x512.png`,
+      width: 512,
+      height: 512,
+    },
+    sameAs: [
+      'https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform',
+      rootUrl,
+    ],
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -442,16 +455,21 @@ function buildJsonLdScripts(route) {
     ],
   };
 
-  const siteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'CodeFab',
-    alternateName: 'CodeFab AI',
-    url: CANONICAL_ORIGIN,
-    inLanguage: 'en',
-  };
+  const schemas = [orgSchema];
 
-  const schemas = [orgSchema, siteSchema];
+  // Google Site Name specification: place WebSite structured data strictly on the homepage
+  if (route.path === '/') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${CANONICAL_ORIGIN}/#website`,
+      name: 'CodeFab',
+      alternateName: ['CodeFab AI', 'codefab.xyz'],
+      url: rootUrl,
+      publisher: { '@id': `${CANONICAL_ORIGIN}/#organization` },
+      inLanguage: 'en',
+    });
+  }
 
   if (route.post) {
     schemas.push({
@@ -462,12 +480,12 @@ function buildJsonLdScripts(route) {
       datePublished: route.post.publishedAt,
       dateModified: route.post.modifiedAt,
       mainEntityOfPage: { '@type': 'WebPage', '@id': `${CANONICAL_ORIGIN}${route.path}` },
-      image: `${CANONICAL_ORIGIN}/og-card.svg`,
+      image: `${CANONICAL_ORIGIN}/og-card.png`,
       author: { '@type': 'Person', name: 'Ranjeet Kumar', jobTitle: 'Platform Architect, CodeFab' },
       publisher: {
         '@type': 'Organization',
         name: 'CodeFab',
-        logo: { '@type': 'ImageObject', url: `${CANONICAL_ORIGIN}/logo.svg` },
+        logo: { '@type': 'ImageObject', url: `${CANONICAL_ORIGIN}/android-chrome-512x512.png` },
       },
     });
   } else {
@@ -477,7 +495,12 @@ function buildJsonLdScripts(route) {
       name: route.title,
       description: route.description,
       url: `${CANONICAL_ORIGIN}${route.path}`,
-      isPartOf: { '@type': 'WebSite', name: 'CodeFab', url: CANONICAL_ORIGIN },
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${CANONICAL_ORIGIN}/#website`,
+        name: 'CodeFab',
+        url: rootUrl,
+      },
     });
   }
 
@@ -489,8 +512,8 @@ function buildJsonLdScripts(route) {
       alternateName: 'CodeFab AI',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Web, Linux, macOS, Windows',
-      url: CANONICAL_ORIGIN,
-      image: `${CANONICAL_ORIGIN}/og-card.svg`,
+      url: rootUrl,
+      image: `${CANONICAL_ORIGIN}/og-card.png`,
       description: route.description,
       offers: {
         '@type': 'Offer',
@@ -576,16 +599,17 @@ function renderHtml(template, route) {
     html = html.replace('</head>', `    ${headInject}\n  </head>`);
   }
 
-  // Provide clean semantic HTML fallback inside #root for non-JS crawlers (React replaces #root on mount)
+  // Provide clean semantic HTML fallback inside #root for crawlers with structured sitelink candidates
   const navLinks = [
     ['/', 'Home'],
+    ['/register', 'Create Free Account'],
     ['/challenges', 'Coding Challenges'],
     ['/code-editor', 'AI Code Editor'],
-    ['/assessment', 'Developer Assessment'],
+    ['/assessment', 'Developer Assessments'],
     ['/practice', 'Programming Practice'],
     ['/interview-preparation', 'Interview Prep'],
     ['/certificates', 'Certificates'],
-    ['/pricing', 'Pricing'],
+    ['/pricing', 'Pricing & Plans'],
     ['/blog', 'Blog'],
     ['/help', 'Help Center'],
     ['/about-us', 'About CodeFab'],
@@ -594,7 +618,12 @@ function renderHtml(template, route) {
     .map(([href, label]) => `<a href="${href}">${label}</a>`)
     .join(' · ');
 
-  const fallbackHtml = `<div id="root"><main style="max-width:960px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;color:#ededed"><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(route.summary)}</p><nav aria-label="Primary links">${navLinks}</nav></main></div>`;
+  const featuredDestinations =
+    route.path === '/'
+      ? `<section aria-label="Key CodeFab destinations"><h2>Explore CodeFab</h2><ul><li><a href="/register">Create Free Account</a> — Start building free with 368+ challenges and isolated code execution.</li><li><a href="/challenges">Coding Challenges</a> — Practice Python 3, JavaScript, TypeScript, and C++20 interview tasks.</li><li><a href="/code-editor">AI Code Editor</a> — Write, debug, and benchmark solutions with Big-O complexity audits.</li><li><a href="/assessment">Developer Assessments</a> — Timed multi-problem screeners with local MediaPipe proctoring.</li><li><a href="/certificates">Verified Certificates</a> — Earn SHA-256 verified landscape PDF diplomas with QR check links.</li><li><a href="/pricing">Pricing &amp; Plans</a> — Compare Free, Pro, Team, and Enterprise tiers in INR and USD.</li></ul></section>`
+      : '';
+
+  const fallbackHtml = `<div id="root"><header><span>CodeFab</span><nav aria-label="Primary links">${navLinks}</nav></header><main style="max-width:960px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;color:#ededed"><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(route.summary)}</p>${featuredDestinations}</main></div>`;
   html = html.replace('<div id="root"></div>', fallbackHtml);
 
   return html;

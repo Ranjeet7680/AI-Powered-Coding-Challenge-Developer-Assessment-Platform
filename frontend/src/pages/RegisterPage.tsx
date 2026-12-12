@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useContexts';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { Footer } from '../components/layout/Footer';
+import { SeoHead } from '../components/common/SeoHead';
 import { trackEvent } from '../utils/analytics';
 import {
   User,
@@ -102,6 +103,7 @@ export const RegisterPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#141415] flex flex-col text-[#ededed]">
+      <SeoHead />
       <div className="flex-1 flex">
         <div className="hidden lg:flex lg:w-1/2 flex-col justify-between p-12 bg-[#0f0f10] border-r border-white/[0.08]">
           <div>

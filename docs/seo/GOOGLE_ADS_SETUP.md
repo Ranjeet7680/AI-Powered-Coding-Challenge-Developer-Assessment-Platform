@@ -24,44 +24,44 @@
 ### Headlines (15 max · Limit: 30 characters)
 | # | Headline | Chars |
 | :-: | :--- | :-: |
-| 1 | `CodeFab AI Coding Platform` | 26 |
-| 2 | `Practice Coding Challenges` | 26 |
-| 3 | `AI Developer Assessment` | 23 |
-| 4 | `Improve Your Coding Skills` | 26 |
-| 5 | `Online Coding Practice` | 22 |
-| 6 | `Explore CodeFab Today` | 21 |
+| 1 | `CodeFab — Code With AI Free` | 27 |
+| 2 | `368+ Free Coding Challenges` | 27 |
+| 3 | `AI Coding Editor & Sandbox` | 26 |
+| 4 | `Developer Skill Assessments` | 27 |
+| 5 | `Create Free Account Today` | 25 |
+| 6 | `Practice Python, JS & C++20` | 27 |
 | 7 | `AI-Powered Coding Tests` | 23 |
-| 8 | `Technical Skill Assessment` | 26 |
+| 8 | `SHA-256 Verified Certificates` | 29 |
 | 9 | `Prepare for Coding Interviews` | 29 |
-| 10 | `Build Your Coding Skills` | 24 |
+| 10 | `9 Free AI & DSA Academies` | 25 |
 | 11 | `Test Your Programming Skills` | 28 |
 | 12 | `Smart Developer Assessment` | 26 |
-| 13 | `Explore AI Coding Tools` | 23 |
-| 14 | `Practice. Learn. Build.` | 23 |
+| 13 | `Start Coding Free in Seconds` | 28 |
+| 14 | `Practice. Assess. Verify.` | 25 |
 | 15 | `CodeFab Developer Platform` | 26 |
 
 ### Descriptions (4 max · Limit: 90 characters)
 | # | Description | Chars |
 | :-: | :--- | :-: |
-| 1 | `Practice coding challenges and improve your technical skills with CodeFab.` | 74 |
-| 2 | `Explore AI-powered coding assessments and programming practice tools.` | 69 |
-| 3 | `Build programming confidence through practical developer challenges.` | 68 |
-| 4 | `Discover a smarter approach to coding practice and technical assessment.` | 72 |
+| 1 | `Solve 368+ coding challenges in Python, JS & C++. Start free in our AI code editor.` | 83 |
+| 2 | `Pass timed developer assessments and earn SHA-256 verified PDF certificates free.` | 81 |
+| 3 | `Explore 9 structured AI, ML & DSA academies with 401 lectures and sandbox labs.` | 79 |
+| 4 | `Write code with inline Big-O complexity reviews. No local setup required to start.` | 82 |
 
 ---
 
-## 3. Sitelink Assets (All Verified Live Destinations)
+## 3. Sitelink Assets (All Verified Live Destinations — Google Cloud Parity)
 
 | Sitelink Text (<=25) | Description Line 1 (<=35) | Description Line 2 (<=35) | Destination URL |
 | :--- | :--- | :--- | :--- |
-| `Coding Challenges` | `Explore 368+ multi-language tasks` | `Python, JS, TS & C++20 harnesses` | `https://www.codefab.xyz/challenges` |
-| `Create Free Account` | `Start practicing free in seconds` | `Access Monaco IDE & problem bank` | `https://www.codefab.xyz/register` |
-| `AI Code Editor` | `Monaco IDE with isolated runner` | `Inline Big-O complexity audits` | `https://www.codefab.xyz/code-editor` |
-| `Developer Assessment` | `Timed multi-problem screeners` | `Automated grading & proctoring` | `https://www.codefab.xyz/assessment` |
-| `Explore Certificates` | `SHA-256 verified PDF diplomas` | `QR codes & public /verify pages` | `https://www.codefab.xyz/certificates` |
-| `Interview Preparation` | `Master DSA & algorithmic patterns` | `30-day Java DSA & timed mocks` | `https://www.codefab.xyz/interview-preparation` |
-| `Pricing and Plans` | `Free, Pro, Team & Enterprise tiers` | `Instant INR & USD checkout` | `https://www.codefab.xyz/pricing` |
-| `About CodeFab` | `Learn about the CodeFab platform` | `Built for devs, cohorts & teams` | `https://www.codefab.xyz/about-us` |
+| `Create Free Account` | `Kick start your coding workflow.` | `Start free with 368+ challenges.` | `https://www.codefab.xyz/register` |
+| `Coding Challenges` | `Learn & build across 4 languages.` | `Python, JS, TypeScript & C++20.` | `https://www.codefab.xyz/challenges` |
+| `Developer Assessments` | `Evaluate real coding skills fast.` | `Timed exams & complexity audits.` | `https://www.codefab.xyz/assessment` |
+| `AI Code Editor & Labs` | `Monaco IDE with isolated runner.` | `9 academies & SHA-256 PDF certs.` | `https://www.codefab.xyz/code-editor` |
+| `Explore Certificates` | `SHA-256 verified PDF diplomas.` | `QR codes & public /verify links.` | `https://www.codefab.xyz/certificates` |
+| `Interview Preparation` | `Master DSA & algorithmic patterns.` | `30-day Java DSA & timed mocks.` | `https://www.codefab.xyz/interview-preparation` |
+| `Pricing and Plans` | `Free, Pro, Team & Enterprise tiers.` | `Instant INR & USD checkout.` | `https://www.codefab.xyz/pricing` |
+| `About CodeFab` | `Learn about the CodeFab platform.` | `Built for devs, cohorts & teams.` | `https://www.codefab.xyz/about-us` |
 
 ---
 

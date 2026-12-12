@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { SITE_CONFIG, resolveRouteSeo } from '../../seo/seoConfig';
+import { SITE_CONFIG, resolveRouteSeo, type BreadcrumbItem } from '../../seo/seoConfig';
 import {
   buildBreadcrumbSchema,
   buildOrganizationSchema,
@@ -15,8 +15,11 @@ interface SeoHeadProps {
   robots?: 'index, follow' | 'noindex, nofollow' | 'noindex, follow';
   ogType?: 'website' | 'article';
   ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
   schemas?: Record<string, unknown>[];
 }
+
+const EMPTY_SCHEMAS: Record<string, unknown>[] = [];
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
   if (typeof document === 'undefined') return;
@@ -51,7 +54,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   robots,
   ogType,
   ogImage,
-  schemas = [],
+  breadcrumbs,
+  schemas = EMPTY_SCHEMAS,
 }) => {
   const { pathname } = useLocation();
 
@@ -64,6 +68,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     const finalRobots = robots || baseMeta.robots;
     const finalOgType = ogType || baseMeta.ogType || 'website';
     const finalImage = ogImage || SITE_CONFIG.ogImageUrl;
+    const finalBreadcrumbs = breadcrumbs ?? baseMeta.breadcrumbs;
 
     document.title = finalTitle;
     document.documentElement.lang = SITE_CONFIG.language;
@@ -71,6 +76,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     upsertMeta('name', 'description', finalDesc);
     upsertMeta('name', 'robots', finalRobots);
     upsertMeta('name', 'theme-color', SITE_CONFIG.themeColor);
+    upsertMeta('name', 'application-name', SITE_CONFIG.brandName);
+    upsertMeta('name', 'apple-mobile-web-app-title', SITE_CONFIG.brandName);
 
     upsertLink('canonical', finalCanonicalUrl);
     upsertLink('alternate', finalCanonicalUrl, 'en');
@@ -100,14 +107,16 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       .forEach((node) => node.remove());
 
     if (finalRobots.startsWith('index')) {
-      const payloadList: Record<string, unknown>[] = [
-        buildOrganizationSchema(),
-        buildWebsiteSchema(),
-        buildWebPageSchema({ ...baseMeta, title: finalTitle, description: finalDesc, canonicalPath: finalCanonicalPath }),
-      ];
+      const payloadList: Record<string, unknown>[] = [buildOrganizationSchema()];
+      if (finalCanonicalPath === '/') {
+        payloadList.push(buildWebsiteSchema());
+      }
+      payloadList.push(
+        buildWebPageSchema({ ...baseMeta, title: finalTitle, description: finalDesc, canonicalPath: finalCanonicalPath })
+      );
 
-      if (baseMeta.breadcrumbs && baseMeta.breadcrumbs.length > 0) {
-        payloadList.push(buildBreadcrumbSchema(baseMeta.breadcrumbs));
+      if (finalBreadcrumbs?.length) {
+        payloadList.push(buildBreadcrumbSchema(finalBreadcrumbs));
       }
       for (const extra of schemas) {
         payloadList.push(extra);
@@ -121,7 +130,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         document.head.appendChild(script);
       });
     }
-  }, [pathname, title, description, canonicalPath, robots, ogType, ogImage, schemas]);
+  }, [pathname, title, description, canonicalPath, robots, ogType, ogImage, breadcrumbs, schemas]);
 
   return null;
 };

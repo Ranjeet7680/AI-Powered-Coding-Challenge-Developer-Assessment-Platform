@@ -80,11 +80,13 @@ def main() -> int:
         "favicon.svg",
         "favicon-48x48.png",
         "favicon-96x96.png",
+        "favicon-144x144.png",
         "apple-touch-icon.png",
         "android-chrome-192x192.png",
         "android-chrome-512x512.png",
         "logo.svg",
         "og-card.svg",
+        "og-card.png",
     ]
     for fname in required_public:
         p = PUBLIC_DIR / fname
@@ -109,7 +111,7 @@ def main() -> int:
     for loc in locs:
         if not loc.startswith("https://www.codefab.xyz"):
             errors.append(f"Invalid non-canonical sitemap URL: {loc}")
-        if any(bad in loc for bad in ("/app/", "/login", "/register", "/forgot-password")):
+        if any(bad in loc for bad in ("/app/", "/login", "/forgot-password", "/onboarding")):
             errors.append(f"Private/auth route leaked into sitemap.xml: {loc}")
 
     if not DIST_DIR.is_dir():
@@ -140,7 +142,7 @@ def main() -> int:
             if not h1:
                 errors.append(f"{rel}: missing <h1> fallback")
 
-            if rel in ("login.html", "register.html", "forgot-password.html"):
+            if rel in ("login.html", "forgot-password.html"):
                 if "noindex" not in robots:
                     errors.append(f"{rel}: expected noindex directive, got {robots!r}")
             else:
@@ -148,13 +150,20 @@ def main() -> int:
                     errors.append(f"{rel}: expected index directive, got {robots!r}")
                 if not inspector.ld_chunks:
                     errors.append(f"{rel}: missing JSON-LD structured data")
+                has_website_schema = False
                 for raw_ld in inspector.ld_chunks:
                     try:
                         parsed_ld = json.loads(raw_ld)
                         if "@context" not in parsed_ld or "@type" not in parsed_ld:
                             errors.append(f"{rel}: JSON-LD missing @context or @type")
+                        if parsed_ld.get("@type") == "WebSite":
+                            has_website_schema = True
                     except json.JSONDecodeError as exc:
                         errors.append(f"{rel}: invalid JSON-LD ({exc})")
+                if rel == "index.html" and not has_website_schema:
+                    errors.append("index.html: missing WebSite JSON-LD schema for Google Site Name")
+                if rel != "index.html" and has_website_schema:
+                    errors.append(f"{rel}: WebSite JSON-LD should only appear on homepage")
 
                 if title in seen_titles:
                     errors.append(f"Duplicate <title> between {seen_titles[title]} and {rel}: {title}")

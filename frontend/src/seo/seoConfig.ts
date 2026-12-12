@@ -1,13 +1,11 @@
-import { BLOG_POSTS } from '../data/blogPosts';
-
 export const SITE_CONFIG = {
   brandName: 'CodeFab',
   alternateName: 'CodeFab AI',
   canonicalOrigin: 'https://www.codefab.xyz',
   apexDomain: 'codefab.xyz',
   supportEmail: 'support@codefab.xyz',
-  logoUrl: 'https://www.codefab.xyz/logo.svg',
-  ogImageUrl: 'https://www.codefab.xyz/og-card.svg',
+  logoUrl: 'https://www.codefab.xyz/android-chrome-512x512.png',
+  ogImageUrl: 'https://www.codefab.xyz/og-card.png',
   githubUrl: 'https://github.com/Ranjeet7680/AI-Powered-Coding-Challenge-Developer-Assessment-Platform',
   locale: 'en_IN',
   language: 'en',
@@ -34,9 +32,9 @@ export interface RouteSeoMeta {
 export const PUBLIC_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/': {
     path: '/',
-    title: 'CodeFab — AI Coding Challenges & Developer Assessment Platform',
+    title: 'CodeFab — AI Coding Challenges & Developer Assessments',
     description:
-      'Practice programming across 368+ multi-language coding challenges, use the AI code editor, complete developer assessments, and earn SHA-256 verified PDF certificates.',
+      'Solve 368+ coding challenges in Python, JS, TypeScript & C++. Code in an AI editor, pass assessments & earn SHA-256 certificates free.',
     canonicalPath: '/',
     robots: 'index, follow',
     ogType: 'website',
@@ -353,11 +351,16 @@ export const PUBLIC_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   },
   '/register': {
     path: '/register',
-    title: 'Create Free Account — CodeFab',
+    title: 'Create Free Account — Start Coding on CodeFab',
     description:
-      'Create a free CodeFab account to access 368+ coding challenges, Monaco IDE execution, and verified PDF credentials.',
+      'Sign up free on CodeFab for 368+ coding challenges, Monaco AI code editor access, timed assessments, and SHA-256 PDF credentials.',
     canonicalPath: '/register',
-    robots: 'noindex, nofollow',
+    robots: 'index, follow',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Create Free Account', path: '/register' },
+    ],
+    pageType: 'WebPage',
   },
   '/forgot-password': {
     path: '/forgot-password',
@@ -372,26 +375,6 @@ export function resolveRouteSeo(pathname: string): RouteSeoMeta {
   const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   if (clean in PUBLIC_SEO_ROUTES) {
     return PUBLIC_SEO_ROUTES[clean];
-  }
-  if (clean.startsWith('/blog/')) {
-    const slug = clean.replace('/blog/', '');
-    const post = BLOG_POSTS.find((p) => p.slug === slug);
-    if (post) {
-      return {
-        path: clean,
-        title: `${post.title} — CodeFab Blog`,
-        description: post.description,
-        canonicalPath: `/blog/${post.slug}`,
-        robots: 'index, follow',
-        ogType: 'article',
-        keywords: post.keywords,
-        breadcrumbs: [
-          { name: 'Home', path: '/' },
-          { name: 'Blog', path: '/blog' },
-          { name: post.title, path: `/blog/${post.slug}` },
-        ],
-      };
-    }
   }
   if (clean.startsWith('/wiki/')) {
     return {

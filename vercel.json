@@ -42,12 +42,6 @@
       ]
     },
     {
-      "source": "/register",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
-      ]
-    },
-    {
       "source": "/forgot-password",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
@@ -73,6 +67,12 @@
     },
     {
       "source": "/thumbnails/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png|android-chrome-.*\\.png|logo\\.svg|og-card\\.png)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
       ]

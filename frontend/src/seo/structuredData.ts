@@ -5,16 +5,17 @@ export function buildOrganizationSchema(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${SITE_CONFIG.canonicalOrigin}/#organization`,
     name: SITE_CONFIG.brandName,
     alternateName: SITE_CONFIG.alternateName,
-    url: SITE_CONFIG.canonicalOrigin,
+    url: `${SITE_CONFIG.canonicalOrigin}/`,
     logo: {
       '@type': 'ImageObject',
       url: SITE_CONFIG.logoUrl,
-      width: 256,
-      height: 256,
+      width: 512,
+      height: 512,
     },
-    sameAs: [SITE_CONFIG.githubUrl],
+    sameAs: [SITE_CONFIG.githubUrl, `${SITE_CONFIG.canonicalOrigin}/`],
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -31,9 +32,13 @@ export function buildWebsiteSchema(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${SITE_CONFIG.canonicalOrigin}/#website`,
     name: SITE_CONFIG.brandName,
-    alternateName: SITE_CONFIG.alternateName,
-    url: SITE_CONFIG.canonicalOrigin,
+    alternateName: [SITE_CONFIG.alternateName, SITE_CONFIG.apexDomain],
+    url: `${SITE_CONFIG.canonicalOrigin}/`,
+    publisher: {
+      '@id': `${SITE_CONFIG.canonicalOrigin}/#organization`,
+    },
     inLanguage: 'en',
   };
 }
@@ -68,8 +73,9 @@ export function buildWebPageSchema(meta: RouteSeoMeta): Record<string, unknown> 
     url: `${SITE_CONFIG.canonicalOrigin}${meta.canonicalPath}`,
     isPartOf: {
       '@type': 'WebSite',
+      '@id': `${SITE_CONFIG.canonicalOrigin}/#website`,
       name: SITE_CONFIG.brandName,
-      url: SITE_CONFIG.canonicalOrigin,
+      url: `${SITE_CONFIG.canonicalOrigin}/`,
     },
   };
 }
