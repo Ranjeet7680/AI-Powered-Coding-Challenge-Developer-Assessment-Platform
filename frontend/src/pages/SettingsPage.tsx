@@ -10,14 +10,16 @@ import {
   CheckCircle2,
   ExternalLink,
   Trash2,
+  ShieldCheck,
 } from 'lucide-react';
+import { BrowserPermissionsPanel } from '../components/common/BrowserPermissionsPanel';
 
 export const SettingsPage: React.FC = () => {
   const { user, updateProfile } = useAuth();
   const { showToast } = useToast();
   const { preferences, updatePreferences, resetPreferences } = usePreferences();
 
-  const [activeTab, setActiveTab] = useState<'profile' | 'api' | 'security' | 'appearance'>('profile');
+  const [activeTab, setActiveTab] = useState<'profile' | 'api' | 'security' | 'permissions' | 'appearance'>('profile');
 
   const [fullName, setFullName] = useState(user?.full_name || '');
   const [role, setRole] = useState(user?.role || 'Developer');
@@ -138,6 +140,7 @@ export const SettingsPage: React.FC = () => {
           { id: 'profile', label: 'Profile', icon: User },
           { id: 'api', label: 'Gemini API key', icon: Key },
           { id: 'security', label: 'Security', icon: Shield },
+          { id: 'permissions', label: 'Browser permissions', icon: ShieldCheck },
           { id: 'appearance', label: 'IDE preferences', icon: Palette },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -443,6 +446,8 @@ export const SettingsPage: React.FC = () => {
           </label>
         </div>
       )}
+
+      {activeTab === 'permissions' && <BrowserPermissionsPanel variant="full" />}
     </div>
   );
 };

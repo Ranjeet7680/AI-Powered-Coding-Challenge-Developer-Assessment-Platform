@@ -17,6 +17,10 @@ import {
   ensureProctorVisionReady,
   ProctorFrameAnalysis,
 } from './proctorVision';
+import { BrowserPermissionsPanel } from '../common/BrowserPermissionsPanel';
+import { BrowserPermissionId } from '../../utils/browserPermissions';
+
+const PROCTOR_PERMISSION_IDS: BrowserPermissionId[] = ['camera', 'fullscreen', 'clipboard'];
 
 export type CameraStatus = 'idle' | 'requesting' | 'active' | 'denied' | 'disconnected';
 
@@ -833,6 +837,10 @@ export const ProctorCameraGuard: React.FC<ProctorCameraGuardProps> = ({
             </>
           )}
         </div>
+
+        {(cameraStatus !== 'active' || !isFullscreen) && (
+          <BrowserPermissionsPanel variant="compact" filterIds={PROCTOR_PERMISSION_IDS} />
+        )}
 
         {/* Active Cheat Rules Checklist */}
         <div className="rounded-lg bg-[#141415] border border-white/[0.08] p-3 space-y-1.5 text-xs text-[#a1a1a6]">
