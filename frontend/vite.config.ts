@@ -15,8 +15,8 @@ function adSenseVerification(): Plugin {
       config = resolvedConfig
       publisherId = normalizeAdSensePublisherId(config.env.VITE_ADSENSE_PUBLISHER_ID)
     },
-    transformIndexHtml() {
-      if (!publisherId) return
+    transformIndexHtml(html) {
+      if (!publisherId || html.includes('name="google-adsense-account"')) return
       return [{ tag: 'meta', attrs: { name: 'google-adsense-account', content: publisherId }, injectTo: 'head' }]
     },
     generateBundle() {
